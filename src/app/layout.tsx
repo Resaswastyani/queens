@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Anton, Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { Analytics } from '@/components/Analytics';
+import { SEO_KEYWORDS, SEO_TITLE, SITE_URL } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -7,32 +9,41 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakart
 const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' });
 const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['italic', 'normal'], variable: '--font-instrument', display: 'swap' });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
+const title = `${SITE.name} | ${SEO_TITLE}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: `${SITE.name} | Jasa Pembuatan Website dan Aplikasi`,
+  metadataBase: new URL(SITE_URL),
+  title: { default: title, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  keywords: [
-    'jasa pembuatan website',
-    'jasa landing page',
-    'company profile',
-    'toko online',
-    'aplikasi kasir',
-    'HRIS',
-    'aplikasi absensi',
-    'CRM',
-    'sistem manajemen perusahaan',
-  ],
+  applicationName: SITE.name,
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: SITE.name, url: SITE_URL }],
+  creator: SITE.name,
+  publisher: SITE.name,
+  category: 'technology',
+  alternates: { canonical: '/' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  },
   openGraph: {
-    title: `${SITE.name} | Jasa Pembuatan Website dan Aplikasi`,
+    title,
     description: SITE.description,
+    url: '/',
+    siteName: SITE.name,
     type: 'website',
     locale: 'id_ID',
-    images: [{ url: '/brand/logo.png', width: 900, height: 324, alt: SITE.name }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description: SITE.description,
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? 'rPcTRsFX7mfQgOHqf1O2AFrKReG1FqbW-U-zsxAhjv0',
+  },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -42,7 +53,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${jakarta.variable} ${anton.variable} ${instrument.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

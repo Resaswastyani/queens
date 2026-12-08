@@ -13,10 +13,15 @@ import { Services } from '@/components/Services';
 import { Statement } from '@/components/Statement';
 import { Terms } from '@/components/Terms';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { jsonLd } from '@/lib/seo';
 
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }}
+      />
       <Nav />
       <main>
         <Hero />
