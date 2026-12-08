@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<title>Queendev, slide Threads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --forest: #12301f; --forest2: #1c4a31; --lime: #c4e538; --leaf: #7cb518;
+    --sun: #ffd000; --cream: #f5f2ea; --paper: #fbfaf6; --ink: #10140f; --muted: #6d7268;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #000; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; display: none; padding: 72px 76px; }
+  .slide.on { display: flex; flex-direction: column; }
+  .display { font-family: 'Anton', Impact, sans-serif; text-transform: uppercase; line-height: .88; letter-spacing: -.005em; font-weight: 400; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+  .eyebrow { font-size: 20px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
+  .eyebrow::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+
+  /* bilah atas dan bawah */
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .logo-pill { background: #fff; border-radius: 999px; padding: 14px 26px; display: inline-flex; box-shadow: 0 10px 30px -12px rgba(0,0,0,.35); }
+  .logo-pill img { height: 46px; width: auto; display: block; }
+  .count { font-size: 20px; font-weight: 700; letter-spacing: .08em; opacity: .55; }
+  .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 22px; font-weight: 700; }
+  .foot .url { display: flex; align-items: center; gap: 12px; }
+  .foot .dot { width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+  .swipe { display: flex; align-items: center; gap: 12px; opacity: .8; }
+
+  /* perangkat */
+  .laptop { position: relative; }
+  .laptop .lid { background: #0b0d0a; border-radius: 26px 26px 8px 8px; padding: 16px 16px 24px; box-shadow: 0 50px 90px -40px rgba(0,0,0,.7); }
+  .laptop .screen { border-radius: 8px; overflow: hidden; aspect-ratio: 16/10; background: #fff; }
+  .laptop .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .laptop .base { height: 22px; margin: 0 -50px; border-radius: 0 0 26px 26px; background: linear-gradient(180deg,#e6e9e2,#b9beb4 45%,#8b9187); position: relative; }
+  .laptop .base::after { content: ''; position: absolute; left: 50%; top: 0; width: 140px; height: 8px; transform: translateX(-50%); background: #9ca196; border-radius: 0 0 10px 10px; }
+  .phone { background: #0b0d0a; border-radius: 44px; padding: 10px; box-shadow: 0 40px 70px -25px rgba(0,0,0,.6); }
+  .phone .screen { border-radius: 36px; overflow: hidden; aspect-ratio: 9/19.5; position: relative; }
+  .phone .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .phone .screen::before { content: ''; position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 34%; height: 22px; border-radius: 99px; background: #000; z-index: 2; }
+
+  .check { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+  .check svg { width: 18px; height: 18px; }
+
+  /* ---------- 1. sampul ---------- */
+  #s1 { background: var(--forest); color: #fff; }
+  #s1 .glow { position: absolute; right: -260px; top: -200px; width: 760px; height: 760px; border-radius: 50%; background: rgba(196,229,56,.13); filter: blur(60px); }
+  #s1 .glow2 { position: absolute; left: -300px; bottom: -300px; width: 800px; height: 800px; border-radius: 50%; background: rgba(255,208,0,.08); filter: blur(70px); }
+  #s1 h1 { font-size: 112px; position: relative; }
+  #s1 h1 .l { color: var(--lime); }
+  #s1 .sub { margin-top: 30px; font-size: 30px; line-height: 1.45; color: rgba(255,255,255,.75); max-width: 930px; position: relative; }
+  #s1 .badge { position: absolute; right: 46px; top: 585px; width: 196px; height: 196px; border-radius: 50%; background: var(--sun); color: #2a1f00; display: grid; place-items: center; text-align: center; transform: rotate(10deg); box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); z-index: 3; }
+  #s1 .badge small { display: block; font-size: 22px; font-weight: 700; }
+  #s1 .badge b { display: block; white-space: nowrap; font-family: 'Anton'; font-weight: 400; font-size: 50px; line-height: 1; margin-top: 4px; }
+  #s1 .devices { position: absolute; left: 170px; right: 90px; bottom: 150px; }
+  #s1 .devices .phone { position: absolute; left: -100px; bottom: -30px; width: 200px; transform: rotate(-6deg); }
+
+  /* ---------- 2. layanan ---------- */
+  #s2 { background: var(--cream); color: var(--ink); }
+  #s2 h2 { font-size: 88px; font-weight: 700; letter-spacing: -.045em; line-height: 1; margin-top: 84px; }
+  #s2 h2 .serif { color: var(--leaf); font-size: 96px; }
+  #s2 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 66px; }
+  #s2 .card { border-radius: 40px; padding: 52px 42px 56px; }
+  #s2 .card .tag { font-family: 'Anton'; font-size: 66px; line-height: .9; text-transform: uppercase; }
+  #s2 .card ul { list-style: none; margin-top: 36px; display: grid; gap: 26px; }
+  #s2 .card li { display: flex; align-items: center; gap: 16px; font-size: 31px; font-weight: 600; letter-spacing: -.02em; }
+  #s2 .web { background: var(--lime); color: var(--forest); }
+  #s2 .web .check { background: var(--forest); color: var(--lime); }
+  #s2 .app { background: var(--forest); color: #fff; }
+  #s2 .app .check { background: var(--lime); color: var(--forest); }
+  #s2 .note { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  #s2 .chip { background: #fff; border-radius: 999px; padding: 14px 24px; font-size: 22px; font-weight: 700; color: var(--forest); }
+
+  /* ---------- 3. harga ---------- */
+  #s3 { background: var(--paper); color: var(--ink); }
+  #s3 h2 { font-size: 76px; font-weight: 700; letter-spacing: -.045em; line-height: 1; margin-top: 46px; }
+  #s3 h2 .serif { font-size: 86px; }
+  #s3 .plans { margin-top: 36px; display: grid; gap: 12px; }
+  #s3 .plan { display: grid; grid-template-columns: 1fr auto; align-items: center; background: #fff; border-radius: 30px; padding: 22px 34px; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  #s3 .plan .n { font-size: 22px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+  #s3 .plan .f { font-size: 26px; color: var(--muted); margin-top: 4px; }
+  #s3 .plan .p { text-align: right; }
+  #s3 .plan .p small { font-size: 20px; font-weight: 700; color: var(--leaf); display: block; }
+  #s3 .plan .p b { font-size: 56px; font-weight: 700; letter-spacing: -.05em; line-height: 1; }
+  #s3 .plan .p b span { font-size: 26px; letter-spacing: 0; margin-right: 6px; color: #3c4238; }
+  #s3 .plan.feat { background: var(--forest); color: #fff; }
+  #s3 .plan.feat .f { color: rgba(255,255,255,.6); }
+  #s3 .plan.feat .p b span { color: rgba(255,255,255,.7); }
+  #s3 .rec { display: inline-block; margin-left: 12px; background: var(--lime); color: var(--forest); font-size: 15px; letter-spacing: .1em; padding: 6px 12px; border-radius: 999px; vertical-align: 3px; }
+  #s3 .plan.custom { background: var(--lime); color: var(--forest); }
+  #s3 .plan.custom .f { color: rgba(18,48,31,.75); }
+  #s3 .plan.custom .p b { font-size: 36px; letter-spacing: -.03em; }
+  #s3 .perks { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 26px; }
+  #s3 .perks div { display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 600; color: #3c4238; }
+  #s3 .perks .check { width: 30px; height: 30px; background: var(--cream); color: var(--forest); }
+
+  /* ---------- 4. bukti ---------- */
+  #s4 { background: #0a0c0a; color: #fff; }
+  #s4 .glow { position: absolute; left: 50%; bottom: -380px; width: 1200px; height: 800px; transform: translateX(-50%); border-radius: 50%; background: rgba(196,229,56,.12); filter: blur(80px); }
+  #s4 .real { margin-top: 58px; display: inline-flex; align-self: flex-start; background: var(--lime); color: var(--forest); font-size: 20px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; padding: 10px 20px; border-radius: 999px; }
+  #s4 h2 { font-size: 210px; color: var(--lime); margin-top: 22px; }
+  #s4 .sub { font-size: 34px; font-weight: 600; letter-spacing: -.03em; line-height: 1.25; max-width: 800px; margin-top: 18px; }
+  #s4 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; max-width: 900px; }
+  #s4 .chips span { background: rgba(255,255,255,.08); border-radius: 999px; padding: 12px 20px; font-size: 21px; font-weight: 600; color: rgba(255,255,255,.85); }
+  #s4 .shots { position: relative; margin-top: 46px; height: 520px; }
+  #s4 .shots .laptop { position: absolute; left: 60px; right: 150px; top: 0; }
+  #s4 .shots .phone { position: absolute; right: 30px; top: 40px; width: 210px; transform: rotate(5deg); }
+
+  /* ---------- 5. ajakan ---------- */
+  #s5 { background: var(--lime); color: var(--forest); }
+  #s5 .crown { position: absolute; right: 86px; top: 372px; width: 220px; transform: rotate(12deg); filter: drop-shadow(0 24px 30px rgba(0,0,0,.18)); }
+  #s5 h2 { font-size: 186px; margin-top: 64px; }
+  #s5 h2 .w { color: #fff; -webkit-text-stroke: 0; }
+  #s5 .sub { font-size: 32px; line-height: 1.4; margin-top: 26px; max-width: 820px; color: rgba(18,48,31,.82); font-weight: 500; }
+  #s5 .steps { margin-top: 36px; display: grid; gap: 14px; }
+  #s5 .step { display: flex; align-items: center; gap: 24px; background: rgba(255,255,255,.45); border-radius: 30px; padding: 18px 28px; }
+  #s5 .step .num { font-family: 'Anton'; font-size: 54px; line-height: 1; width: 74px; }
+  #s5 .step b { font-size: 31px; letter-spacing: -.02em; display: block; }
+  #s5 .step span { font-size: 23px; color: rgba(18,48,31,.72); }
+  #s5 .wa { margin-top: 32px; display: flex; align-items: center; gap: 22px; background: var(--forest); color: #fff; border-radius: 999px; padding: 14px 40px 14px 14px; align-self: flex-start; }
+  #s5 .wa .ic { width: 84px; height: 84px; border-radius: 50%; background: #25d366; display: grid; place-items: center; }
+  #s5 .wa .ic svg { width: 46px; height: 46px; }
+  #s5 .wa small { display: block; font-size: 20px; color: rgba(255,255,255,.6); font-weight: 600; }
+  #s5 .wa b { display: block; font-size: 44px; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+
+<!-- 1. SAMPUL -->
+<section class="slide" id="s1">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="top" style="position:relative">
+    <span class="logo-pill"><img src="../../../public/brand/logo.png" alt="" /></span>
+    <span class="count">01 / 05</span>
+  </div>
+  <p class="eyebrow" style="color:var(--lime);margin-top:58px;position:relative">Jasa website &amp; aplikasi bisnis</p>
+  <h1 class="display" style="margin-top:26px">Bisnis tampil <span class="l">pro,</span><br/>kerja lebih <span class="l">rapi.</span></h1>
+  <p class="sub">Landing page, company profile, toko online, sampai aplikasi kasir, HRIS, dan CRM. Dibuat khusus untuk bisnis Anda.</p>
+  <div class="badge"><div><small>mulai</small><b>Rp 1,5 jt</b></div></div>
+  <div class="devices">
+    <div class="laptop">
+      <div class="lid"><div class="screen"><img src="../../../public/work/kasira2.webp" alt="" /></div></div>
+      <div class="base"></div>
+    </div>
+    <div class="phone"><div class="screen"><img src="../../../public/work/kasira-m-kasir.webp" alt="" /></div></div>
+  </div>
+  <div class="foot" style="position:relative">
+    <span class="url"><span class="dot" style="color:var(--lime)"></span>queendev.my.id</span>
+    <span class="swipe">Geser untuk lihat
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </div>
+</section>
+
+<!-- 2. LAYANAN -->
+<section class="slide" id="s2">
+  <div class="top">
+    <span class="logo-pill"><img src="../../../public/brand/logo.png" alt="" /></span>
+    <span class="count">02 / 05</span>
+  </div>
+  <h2>Apa yang bisa<br/>kami <span class="serif">buatkan?</span></h2>
+  <div class="cols">
+    <div class="card web">
+      <p class="tag">Website</p>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Landing page</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Company profile</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Toko online</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Reservasi online</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Website custom</li>
+      </ul>
+    </div>
+    <div class="card app">
+      <p class="tag">Aplikasi</p>
+      <ul>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Kasir (POS)</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>HRIS &amp; absensi</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>CRM penjualan</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Inventori gudang</li>
+        <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Dashboard bisnis</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note">
+    <span class="chip">Responsif di HP, tablet, laptop</span>
+    <span class="chip">Source code jadi milik Anda</span>
+    <span class="chip">Garansi perbaikan bug</span>
+  </div>
+  <div class="foot">
+    <span class="url"><span class="dot" style="color:var(--leaf)"></span>queendev.my.id</span>
+    <span class="swipe">Lihat harga
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </span>
+  </div>
+</section>
+
+<!-- 3. HARGA -->
+<section class="slide" id="s3">
+  <div class="top">
+    <span class="logo-pill"><img src="../../../public/brand/logo.png" alt="" /></span>
+    <span class="count">03 / 05</span>
+  </div>
+  <h2>Harga jelas,<br/><span class="serif">tanpa biaya tersembunyi.</span></h2>
+  <div class="plans">
+    <div class="plan"><div><p class="n">Starter</p><p class="f">Landing page · 5 sampai 7 hari</p></div><div class="p"><b><span>Rp</span>1,5 jt</b></div></div>
+    <div class="plan feat"><div><p class="n">Bisnis <span class="rec">REKOMENDASI</span></p><p class="f">Company profile · 10 sampai 14 hari</p></div><div class="p"><b><span>Rp</span>3,5 jt</b></div></div>
+    <div class="plan"><div><p class="n">Commerce</p><p class="f">Toko online · 21 sampai 30 hari</p></div><div class="p"><b><span>Rp</span>6,5 jt</b></div></div>
+    <div class="plan"><div><p class="n">Sistem</p><p class="f">Aplikasi bisnis · sesuai modul</p></div><div class="p"><small>mulai</small><b><span>Rp</span>12 jt</b></div></div>
+    <div class="plan custom"><div><p class="n">Custom</p><p class="f">Website atau aplikasi sesuai kebutuhan</p></div><div class="p"><b>Sesuai scope</b></div></div>
+  </div>
+  <div class="perks">
+    <div><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Gratis domain + hosting 1 tahun*</div>
+    <div><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Bayar DP 50% di awal</div>
+    <div><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Konsultasi gratis</div>
+    <div><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Revisi sesuai paket</div>
+  </div>
+  <div class="foot">
+    <span class="url" style="font-size:19px;font-weight:600;color:var(--muted)">*untuk paket website, tahun pertama</span>
+    <span class="count">queendev.my.id</span>
+  </div>
+</section>
+
+<!-- 4. BUKTI -->
+<section class="slide" id="s4">
+  <div class="glow"></div>
+  <div class="top" style="position:relative">
+    <span class="logo-pill"><img src="../../../public/brand/logo.png" alt="" /></span>
+    <span class="count">04 / 05</span>
+  </div>
+  <span class="real" style="position:relative">Proyek nyata</span>
+  <h2 class="display" style="position:relative">Kasira</h2>
+  <p class="sub" style="position:relative">Aplikasi kasir untuk toko modern. Kami rancang dan bangun dari nol, dari layar kasir sampai laporan.</p>
+  <div class="chips" style="position:relative">
+    <span>Scan barcode</span><span>Struk thermal</span><span>Stok otomatis</span><span>Laporan penjualan</span><span>Bisa di HP</span>
+  </div>
+  <div class="shots">
+    <div class="laptop">
+      <div class="lid"><div class="screen"><img src="../../../public/work/kasira3.webp" alt="" /></div></div>
+      <div class="base"></div>
+    </div>
+    <div class="phone"><div class="screen"><img src="../../../public/work/kasira-m-dashboard.webp" alt="" /></div></div>
+  </div>
+  <div class="foot" style="position:relative">
+    <span class="url"><span class="dot" style="color:var(--lime)"></span>Lihat portofolio lain di queendev.my.id</span>
+  </div>
+</section>
+
+<!-- 5. AJAKAN -->
+<section class="slide" id="s5">
+  <div class="top">
+    <span class="logo-pill"><img src="../../../public/brand/logo.png" alt="" /></span>
+    <span class="count">05 / 05</span>
+  </div>
+  <img class="crown" src="../../../public/brand/crown.webp" alt="" />
+  <h2 class="display">Konsultasi<br/><span class="w">gratis.</span></h2>
+  <p class="sub">Ceritakan kebutuhan bisnis Anda. Kami bantu pilih solusi yang pas, tanpa komitmen.</p>
+  <div class="steps">
+    <div class="step"><span class="num">01</span><div><b>Chat via WhatsApp</b><span>Ceritakan ide dan target Anda</span></div></div>
+    <div class="step"><span class="num">02</span><div><b>Terima penawaran</b><span>Ruang lingkup, timeline, dan harga final</span></div></div>
+    <div class="step"><span class="num">03</span><div><b>Desain, bangun, go live</b><span>Anda bisa beri masukan di setiap tahap</span></div></div>
+  </div>
+  <div class="wa">
+    <span class="ic"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16.04 3C9 3 3.3 8.68 3.3 15.7c0 2.24.6 4.43 1.72 6.36L3.2 28.8l6.92-1.8a12.7 12.7 0 0 0 5.92 1.5h.01c7.03 0 12.74-5.68 12.75-12.7A12.72 12.72 0 0 0 16.04 3zm0 23.33h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.1 1.07 1.1-4-.26-.41a10.5 10.5 0 0 1-1.62-5.6C5.36 9.86 10.15 5.1 16.05 5.1a10.6 10.6 0 0 1 10.63 10.6c0 5.86-4.790 10.63-10.640 10.63zm5.83-7.950c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.58-.95-.85-1.59-1.89-1.78-2.2-.19-.32-.02-.5.14-.65.14-.15.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.72-.98-2.36-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.56.08-.85.4-.29.31-1.12 1.09-1.12 2.66 0 1.570 1.14 3.08 1.3 3.3.16.2 2.25 3.43 5.45 4.8.76.33 1.36.53 1.82.67.77.25 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.51.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></span>
+    <span><small>WhatsApp</small><b>0856 4052 4736</b></span>
+  </div>
+  <div class="foot">
+    <span class="url"><span class="dot"></span>queendev.my.id</span>
+  </div>
+</section>
+
+<script>
+  const n = (location.hash || '#1').slice(1);
+  document.getElementById('s' + n).classList.add('on');
+</script>
+</body>
+</html>
