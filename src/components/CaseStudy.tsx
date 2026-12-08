@@ -1,8 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { motion, useScroll, useTransform } from 'motion/react';
-import { useRef } from 'react';
+import { motion } from 'motion/react';
 import { Laptop, Phone } from './devices';
 import { KasiraDesktop, KasiraMobile } from './screens';
 import { Icon, PillLink, waConsult } from './ui';
@@ -21,19 +20,10 @@ const GALLERY = [
 ];
 
 export function CaseStudy() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
-  const laptopY = useTransform(scrollYProgress, [0, 1], [60, -40]);
-  const phoneY = useTransform(scrollYProgress, [0, 1], [140, -90]);
-
-  const rowRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: rowP } = useScroll({ target: rowRef, offset: ['start end', 'end start'] });
-  const rowX = useTransform(rowP, [0, 1], ['4%', '-22%']);
-
   return (
     <section id="portofolio" className="bg-cream pb-24 sm:pb-32">
       <div className="container-x">
-        <div ref={ref} className="relative overflow-hidden rounded-[32px] bg-forest text-white sm:rounded-[40px]">
+        <div className="relative overflow-hidden rounded-[32px] bg-forest text-white sm:rounded-[40px]">
           <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-lime/10 blur-3xl" />
           <div className="relative grid gap-12 p-7 pb-0 sm:p-12 sm:pb-0 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-6 lg:p-16 lg:pr-0">
             <div className="lg:pb-16">
@@ -69,12 +59,12 @@ export function CaseStudy() {
             </div>
 
             <div className="relative -mr-7 h-[min(92vw,520px)] sm:-mr-12 sm:h-[560px] lg:mr-0 lg:h-[640px]">
-              <motion.div style={{ y: laptopY }} className="absolute left-0 top-[6%] w-[118%] sm:w-[104%] lg:left-[4%] lg:w-[118%]">
+              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="absolute left-0 top-[6%] w-[118%] sm:w-[104%] lg:left-[4%] lg:w-[118%]">
                 <Laptop shadow={false}>
                   <KasiraDesktop src="/work/kasira2.webp" />
                 </Laptop>
               </motion.div>
-              <motion.div style={{ y: phoneY }} className="absolute bottom-[-6%] left-[2%] w-[34%] sm:w-[28%] lg:left-[-2%] lg:w-[30%]">
+              <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }} className="absolute bottom-[2%] left-[2%] w-[34%] sm:w-[28%] lg:left-[-2%] lg:w-[30%]">
                 <Phone>
                   <KasiraMobile />
                 </Phone>
@@ -83,10 +73,10 @@ export function CaseStudy() {
           </div>
         </div>
 
-        <div ref={rowRef} className="mt-6 overflow-hidden sm:mt-8">
-          <motion.div style={{ x: rowX }} className="flex w-max gap-4 sm:gap-5">
+        <div className="no-scrollbar -mx-5 mt-6 snap-x snap-mandatory overflow-x-auto px-5 sm:-mx-8 sm:mt-8 sm:px-8 lg:-mx-12 lg:px-12">
+          <div className="flex w-max gap-4 sm:gap-5">
             {GALLERY.map((g) => (
-              <figure key={g.src} className="w-[78vw] max-w-[440px] shrink-0 sm:w-[44vw]">
+              <figure key={g.src} className="snap-start w-[78vw] max-w-[440px] shrink-0 sm:w-[44vw]">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-white ring-1 ring-line">
                   <Image src={g.src} alt={`KASIRA, ${g.label.toLowerCase()}`} fill sizes="(max-width: 640px) 78vw, 440px" className="object-cover object-top" />
                 </div>
@@ -96,8 +86,9 @@ export function CaseStudy() {
                 </figcaption>
               </figure>
             ))}
-          </motion.div>
+          </div>
         </div>
+        <p className="mt-4 text-[12px] font-medium text-muted sm:hidden">Geser untuk melihat tampilan lainnya</p>
       </div>
     </section>
   );

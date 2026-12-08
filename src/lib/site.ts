@@ -6,8 +6,8 @@ export const SITE = {
   description:
     'Queensdev membuat landing page, company profile, toko online, dashboard, aplikasi kasir, HRIS, absensi, CRM, dan sistem manajemen perusahaan. Paket mulai Rp 1,5 juta, responsif di semua layar.',
   /** nomor WhatsApp format internasional tanpa tanda + */
-  whatsapp: '6285702212770',
-  waDisplay: '0857 0221 2770',
+  whatsapp: '6285640524736',
+  waDisplay: '0856 4052 4736',
 };
 
 export function waLink(message: string) {

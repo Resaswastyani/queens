@@ -42,102 +42,39 @@ function StatusBar({ light = false }: { light?: boolean }) {
   );
 }
 
-/* ---------- ilustrasi kecil ---------- */
-function CupArt({ className = '' }: { className?: string }) {
+/* ---------- foto nyata (Unsplash, bebas dipakai komersial) ---------- */
+const PHOTOS = {
+  latte: '1541167760496-1628856ab772',
+  coffeeCheers: '1495474472287-4d71bcdd2085',
+  house: '1600585154340-be6161a56a0c',
+  tower: '1486406146926-c627a92ad1ab',
+  plans: '1503387762-592deb58ef4e',
+  kitchen: '1507089947368-19c1da9775ae',
+  interior: '1600607687939-ce8a6c25118c',
+  livingRoom: '1618221195710-dd6b41faaea6',
+  lamp: '1513506003901-1e6a229e2d15',
+  sofa: '1555041469-a586c61ea9bc',
+  chair: '1592078615290-033ee584e267',
+  pillow: '1584100936595-c0654b55a2e2',
+} as const;
+
+function Photo({ name, className = '', sizes = '40vw', alt = '' }: { name: keyof typeof PHOTOS; className?: string; sizes?: string; alt?: string }) {
   return (
-    <svg viewBox="0 0 200 200" className={className} aria-hidden="true">
-      <g fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".75">
-        <path d="M78 52c-8-10 8-16 0-28" />
-        <path d="M100 48c-8-10 8-16 0-28" />
-        <path d="M122 52c-8-10 8-16 0-28" />
-      </g>
-      <ellipse cx="100" cy="166" rx="74" ry="14" fill="#7a3d16" opacity=".35" />
-      <ellipse cx="100" cy="160" rx="70" ry="13" fill="#f7f1e6" />
-      <path d="M152 92c22 0 26 34 2 38" fill="none" stroke="#f7f1e6" strokeWidth="11" />
-      <path d="M44 74h112v38c0 30-25 48-56 48s-56-18-56-48z" fill="#f7f1e6" />
-      <ellipse cx="100" cy="76" rx="56" ry="10" fill="#4a2410" />
-      <path d="M64 108c10 16 26 22 40 22" fill="none" stroke="#c46a2b" strokeWidth="6" strokeLinecap="round" opacity=".5" />
-    </svg>
+    <Image
+      src={`https://images.unsplash.com/photo-${PHOTOS[name]}?auto=format&fit=crop&w=1200&q=75`}
+      alt={alt}
+      fill
+      sizes={sizes}
+      className={`object-cover ${className}`}
+    />
   );
 }
 
-function SkylineArt({ className = '' }: { className?: string }) {
-  const towers = [
-    { x: 8, w: 40, h: 120 },
-    { x: 52, w: 56, h: 190 },
-    { x: 112, w: 36, h: 150 },
-    { x: 152, w: 62, h: 240 },
-    { x: 218, w: 44, h: 170 },
-    { x: 266, w: 54, h: 210 },
-  ];
-  return (
-    <svg viewBox="0 0 330 260" className={className} aria-hidden="true">
-      {towers.map((t, i) => (
-        <g key={i}>
-          <rect x={t.x} y={260 - t.h} width={t.w} height={t.h} rx="3" fill={i % 2 ? '#2c3a31' : '#34463a'} />
-          {Array.from({ length: Math.floor(t.h / 22) }).map((_, r) =>
-            Array.from({ length: Math.max(2, Math.floor(t.w / 14)) }).map((__, c) => (
-              <rect
-                key={`${r}-${c}`}
-                x={t.x + 6 + c * 12}
-                y={260 - t.h + 10 + r * 22}
-                width="6"
-                height="10"
-                rx="1"
-                fill={(r * 7 + c * 3 + i) % 5 === 0 ? '#e9c46a' : '#ffffff'}
-                opacity={(r * 7 + c * 3 + i) % 5 === 0 ? 0.9 : 0.12}
-              />
-            )),
-          )}
-        </g>
-      ))}
-      <path d="M196 20v-20M188 20h16" stroke="#7cb518" strokeWidth="3" />
-      <rect x="150" y="18" width="70" height="4" fill="#7cb518" />
-    </svg>
-  );
-}
-
-type ProductKind = 'lamp' | 'vase' | 'chair' | 'pillow';
-function ProductArt({ kind, className = '' }: { kind: ProductKind; className?: string }) {
-  return (
-    <svg viewBox="0 0 100 100" className={className} aria-hidden="true">
-      <ellipse cx="50" cy="88" rx="26" ry="4" fill="#000" opacity=".12" />
-      {kind === 'lamp' && (
-        <g>
-          <rect x="48" y="44" width="4" height="40" fill="#3b3428" />
-          <ellipse cx="50" cy="85" rx="14" ry="3.5" fill="#3b3428" />
-          <path d="M30 46c0-16 9-26 20-26s20 10 20 26z" fill="#f2a65a" />
-        </g>
-      )}
-      {kind === 'vase' && (
-        <g>
-          <path d="M42 18h16v8c10 6 14 18 14 32 0 18-10 28-22 28S28 76 28 58c0-14 4-26 14-32z" fill="#6c8f7b" />
-          <path d="M44 34c-6 6-8 14-8 22" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity=".35" fill="none" />
-        </g>
-      )}
-      {kind === 'chair' && (
-        <g fill="#c27b4f">
-          <rect x="30" y="22" width="40" height="34" rx="8" />
-          <rect x="26" y="52" width="48" height="12" rx="5" fill="#a5623a" />
-          <rect x="31" y="62" width="5" height="24" rx="2" fill="#5b3a24" />
-          <rect x="64" y="62" width="5" height="24" rx="2" fill="#5b3a24" />
-        </g>
-      )}
-      {kind === 'pillow' && (
-        <g>
-          <path d="M22 34c10-6 46-6 56 0 4 12 4 30 0 42-10 6-46 6-56 0-4-12-4-30 0-42z" fill="#e3d4bd" />
-          <path d="M30 44h40M30 54h40M30 64h40" stroke="#c9b493" strokeWidth="2" />
-        </g>
-      )}
-    </svg>
-  );
-}
-
-const PRODUCTS: { name: string; price: string; kind: ProductKind; bg: string }[] = [
-  { name: 'Lampu Meja Oval', price: 'Rp 389.000', kind: 'lamp', bg: '#f6e7d3' },
-  { name: 'Vas Keramik Hijau', price: 'Rp 215.000', kind: 'vase', bg: '#e3ece4' },
-  { name: 'Kursi Rotan Mini', price: 'Rp 759.000', kind: 'chair', bg: '#f3e2d6' },
-  { name: 'Bantal Linen', price: 'Rp 149.000', kind: 'pillow', bg: '#efeae0' },
+const PRODUCTS: { name: string; price: string; photo: keyof typeof PHOTOS }[] = [
+  { name: 'Lampu Gantung Nordik', price: 'Rp 389.000', photo: 'lamp' },
+  { name: 'Sofa Velvet Hijau', price: 'Rp 4.590.000', photo: 'sofa' },
+  { name: 'Kursi Scandi Hitam', price: 'Rp 459.000', photo: 'chair' },
+  { name: 'Bantal Bulu Angsa', price: 'Rp 189.000', photo: 'pillow' },
 ];
 
 /* ---------- Landing page ---------- */
@@ -180,9 +117,8 @@ export function LandingDesktop() {
             Dipesan ulang setiap minggu
           </div>
         </div>
-        <div className="relative grid aspect-square place-items-center overflow-hidden rounded-[2.4cqw] bg-[#c46a2b]">
-          <span className="absolute -right-[4cqw] -top-[4cqw] h-[18cqw] w-[18cqw] rounded-full bg-[#e2a36b]/45" />
-          <CupArt className="relative w-[78%]" />
+        <div className="relative aspect-square overflow-hidden rounded-[2.4cqw] bg-[#c46a2b]">
+          <Photo name="latte" sizes="(max-width: 768px) 40vw, 360px" />
           <span className="absolute bottom-[1.6cqw] left-[1.6cqw] rounded-[1cqw] bg-white px-[1.2cqw] py-[0.8cqw] text-[0.9cqw] font-bold shadow-sm">
             Kopi Susu Aren
             <span className="block text-[0.85cqw] font-medium text-[#c46a2b]">Rp 22.000</span>
@@ -216,9 +152,8 @@ export function LandingMobile() {
           Pesan via WhatsApp
         </span>
       </div>
-      <div className="relative mx-[6cqw] mt-[5cqw] grid flex-1 place-items-center overflow-hidden rounded-[6cqw] bg-[#c46a2b]">
-        <span className="absolute -right-[10cqw] -top-[10cqw] h-[40cqw] w-[40cqw] rounded-full bg-[#e2a36b]/45" />
-        <CupArt className="relative w-[70%]" />
+      <div className="relative mx-[6cqw] mt-[5cqw] flex-1 overflow-hidden rounded-[6cqw] bg-[#c46a2b]">
+        <Photo name="coffeeCheers" sizes="200px" />
       </div>
       <div className="h-[7cqw]" />
     </div>
@@ -231,7 +166,8 @@ export function CompanyDesktop() {
     <div className="flex h-full flex-col bg-[#f4f3ee] text-[#1b221d]">
       <Bar url="arsana.co.id" />
       <div className="relative flex-[1.35] overflow-hidden bg-[#1b241f] text-white">
-        <SkylineArt className="absolute -bottom-[0.4cqw] right-[2cqw] w-[44cqw]" />
+        <Photo name="house" sizes="(max-width: 768px) 90vw, 760px" className="object-[50%_60%]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(17,24,20,.92)_0%,rgba(17,24,20,.7)_45%,rgba(17,24,20,.15)_100%)]" />
         <div className="relative flex items-center justify-between px-[4cqw] py-[1.8cqw]">
           <span className="flex items-center gap-[0.7cqw] text-[1.4cqw] font-extrabold tracking-tight">
             <span className="grid h-[2cqw] w-[2cqw] place-items-center rounded-[0.5cqw] bg-[#7cb518] text-[1.1cqw] text-[#1b241f]">A</span>
@@ -255,16 +191,20 @@ export function CompanyDesktop() {
         </div>
       </div>
       <div className="grid flex-1 grid-cols-3 gap-[1.4cqw] px-[4cqw] py-[2cqw]">
-        {[
-          ['Desain dan bangun', 'Perencanaan sampai serah terima kunci.'],
-          ['Renovasi', 'Perbaikan rumah, kantor, dan ruko.'],
-          ['Interior', 'Ruang kerja yang nyaman dan rapi.'],
-        ].map(([t, d], i) => (
-          <div key={t} className="flex flex-col justify-between rounded-[1.2cqw] bg-white p-[1.4cqw] shadow-[0_1px_0_rgba(0,0,0,.04)]">
-            <span className="grid h-[2.4cqw] w-[2.4cqw] place-items-center rounded-full bg-[#eef5df] text-[1cqw] font-bold text-[#4d7a0c]">0{i + 1}</span>
-            <div>
-              <p className="text-[1.15cqw] font-bold">{t}</p>
-              <p className="mt-[0.3cqw] text-[0.85cqw] leading-[1.45] text-black/55">{d}</p>
+        {(
+          [
+            ['Desain dan bangun', 'Perencanaan sampai serah terima kunci.', 'plans'],
+            ['Renovasi', 'Perbaikan rumah, kantor, dan ruko.', 'kitchen'],
+            ['Interior', 'Ruang kerja yang nyaman dan rapi.', 'interior'],
+          ] as const
+        ).map(([t, d, ph]) => (
+          <div key={t} className="flex flex-col overflow-hidden rounded-[1.2cqw] bg-white shadow-[0_1px_0_rgba(0,0,0,.04)]">
+            <div className="relative flex-1">
+              <Photo name={ph} sizes="(max-width: 768px) 30vw, 240px" />
+            </div>
+            <div className="p-[1.1cqw]">
+              <p className="text-[1.1cqw] font-bold">{t}</p>
+              <p className="mt-[0.2cqw] text-[0.8cqw] leading-[1.4] text-black/55">{d}</p>
             </div>
           </div>
         ))}
@@ -292,7 +232,9 @@ export function CompanyMobile() {
         <p className="mt-[2.4cqw] text-[9cqw] font-semibold leading-[1.02] tracking-[-0.035em]">Membangun ruang yang bertahan lama.</p>
         <span className="mt-[5cqw] inline-flex rounded-full bg-[#7cb518] px-[5cqw] py-[2.6cqw] text-[3.6cqw] font-bold text-[#1b241f]">Lihat proyek</span>
       </div>
-      <SkylineArt className="mt-auto w-full" />
+      <div className="relative mx-[5cqw] mb-[6cqw] mt-[6cqw] flex-1 overflow-hidden rounded-[6cqw]">
+        <Photo name="tower" sizes="200px" />
+      </div>
     </div>
   );
 }
@@ -305,7 +247,7 @@ export function ShopDesktop() {
       <div className="bg-[#1d1a14] py-[0.5cqw] text-center text-[0.8cqw] font-semibold text-[#ffd84d]">Gratis ongkir untuk pesanan di atas Rp 300.000</div>
       <div className="flex items-center gap-[2cqw] px-[3cqw] py-[1.4cqw]">
         <span className="text-[1.6cqw] font-extrabold tracking-[-0.04em]">teduh</span>
-        <span className="flex h-[2.6cqw] flex-1 items-center rounded-full bg-[#f3f1ec] px-[1.2cqw] text-[0.9cqw] text-black/40">Cari lampu, vas, kursi</span>
+        <span className="flex h-[2.6cqw] flex-1 items-center rounded-full bg-[#f3f1ec] px-[1.2cqw] text-[0.9cqw] text-black/40">Cari lampu, sofa, kursi</span>
         <span className="relative grid h-[2.6cqw] w-[2.6cqw] place-items-center rounded-full bg-[#f3f1ec]">
           <svg viewBox="0 0 24 24" className="w-[1.3cqw]" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L21 8H6.2" />
@@ -314,7 +256,7 @@ export function ShopDesktop() {
         </span>
       </div>
       <div className="flex gap-[0.7cqw] px-[3cqw]">
-        {['Semua', 'Lampu', 'Dekorasi', 'Kursi', 'Tekstil'].map((c, i) => (
+        {['Semua', 'Lampu', 'Sofa', 'Kursi', 'Tekstil'].map((c, i) => (
           <span key={c} className={`rounded-full px-[1.2cqw] py-[0.5cqw] text-[0.85cqw] font-semibold ${i === 0 ? 'bg-[#1d1a14] text-white' : 'bg-[#f3f1ec] text-black/60'}`}>
             {c}
           </span>
@@ -323,8 +265,8 @@ export function ShopDesktop() {
       <div className="grid grid-cols-4 items-start gap-[1.2cqw] px-[3cqw] py-[1.6cqw]">
         {PRODUCTS.map((p) => (
           <div key={p.name} className="flex flex-col">
-            <div className="relative grid aspect-[4/5] place-items-center rounded-[1.2cqw]" style={{ background: p.bg }}>
-              <ProductArt kind={p.kind} className="w-[70%]" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.2cqw] bg-[#f3f1ec]">
+              <Photo name={p.photo} sizes="(max-width: 768px) 22vw, 180px" />
             </div>
             <p className="mt-[0.8cqw] text-[0.95cqw] font-semibold">{p.name}</p>
             <div className="mt-[0.2cqw] flex items-center justify-between">
@@ -334,12 +276,13 @@ export function ShopDesktop() {
           </div>
         ))}
       </div>
-      <div className="mx-[3cqw] mb-[2.4cqw] flex flex-1 items-center justify-between rounded-[1.2cqw] bg-[#ffd84d] px-[2.6cqw]">
-        <span>
-          <span className="block text-[0.85cqw] font-bold uppercase tracking-[0.14em] text-black/50">Koleksi akhir tahun</span>
+      <div className="relative mx-[3cqw] mb-[2.4cqw] flex flex-1 items-center justify-between overflow-hidden rounded-[1.2cqw] bg-[#1d1a14] px-[2.6cqw] text-white">
+        <Photo name="livingRoom" sizes="(max-width: 768px) 90vw, 760px" className="object-[50%_70%] opacity-70" />
+        <span className="relative">
+          <span className="block text-[0.85cqw] font-bold uppercase tracking-[0.14em] text-[#ffd84d]">Koleksi akhir tahun</span>
           <span className="block text-[1.9cqw] font-extrabold tracking-[-0.03em]">Diskon hingga 30%</span>
         </span>
-        <span className="rounded-full bg-[#1d1a14] px-[1.6cqw] py-[0.8cqw] text-[0.95cqw] font-bold text-white">Belanja sekarang</span>
+        <span className="relative rounded-full bg-[#ffd84d] px-[1.6cqw] py-[0.8cqw] text-[0.95cqw] font-bold text-[#1d1a14]">Belanja sekarang</span>
       </div>
     </div>
   );
@@ -365,8 +308,8 @@ export function ShopMobile() {
       <div className="grid grid-cols-2 gap-[3.4cqw] px-[6cqw] pt-[4cqw]">
         {PRODUCTS.map((p) => (
           <div key={p.name}>
-            <div className="grid aspect-square place-items-center rounded-[4cqw]" style={{ background: p.bg }}>
-              <ProductArt kind={p.kind} className="w-[72%]" />
+            <div className="relative aspect-square overflow-hidden rounded-[4cqw] bg-[#f3f1ec]">
+              <Photo name={p.photo} sizes="120px" />
             </div>
             <p className="mt-[1.6cqw] text-[3.2cqw] font-semibold leading-tight">{p.name}</p>
             <p className="text-[3cqw] text-black/55">{p.price}</p>
@@ -411,8 +354,8 @@ export function PaidDesktop() {
           </div>
           {PRODUCTS.slice(0, 2).map((p) => (
             <div key={p.name} className="mt-[1.56cqw] flex items-center gap-[1.3cqw]">
-              <span className="grid h-[4.68cqw] w-[4.68cqw] place-items-center rounded-[1.04cqw]" style={{ background: p.bg }}>
-                <ProductArt kind={p.kind} className="w-[80%]" />
+              <span className="relative h-[4.68cqw] w-[4.68cqw] shrink-0 overflow-hidden rounded-[1.04cqw] bg-[#f3f1ec]">
+                <Photo name={p.photo} sizes="80px" />
               </span>
               <span className="flex-1 text-[1.23cqw] font-semibold">{p.name}</span>
               <span className="text-[1.17cqw] text-black/55">{p.price}</span>
@@ -430,14 +373,14 @@ export function PaidDesktop() {
           </div>
           <div className="mt-[1.3cqw] flex justify-between text-[1.56cqw] font-extrabold">
             <span>Total</span>
-            <span>Rp 604.000</span>
+            <span>Rp 4.979.000</span>
           </div>
         </div>
         <div className="absolute right-[3.12cqw] top-[2.6cqw] flex items-center gap-[1.17cqw] rounded-[1.3cqw] bg-[#12301f] px-[1.56cqw] py-[1.17cqw] text-white shadow-lg">
           <span className="grid h-[2.86cqw] w-[2.86cqw] place-items-center rounded-full bg-[#c4e538] text-[1.3cqw] font-bold text-[#12301f]">Rp</span>
           <span className="text-[1.1cqw] leading-[1.3]">
             <b className="block text-[1.23cqw]">Pesanan baru masuk</b>
-            Rp 604.000 lewat QRIS
+            Rp 4.979.000 lewat QRIS
           </span>
         </div>
       </div>

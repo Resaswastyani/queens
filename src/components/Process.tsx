@@ -18,19 +18,19 @@ function StepCard({ i, total, progress }: { i: number; total: number; progress: 
   const t = THEMES[i % THEMES.length];
   const scale = useTransform(progress, [i / total, 1], [1, 1 - (total - 1 - i) * 0.035]);
   return (
-    <div className="sticky h-[min(76svh,520px)]" style={{ top: `calc(96px + ${i * 22}px)` }}>
+    <div className="sticky h-[min(62svh,400px)]" style={{ top: `calc(96px + ${i * 22}px)` }}>
       <motion.article
         style={{ scale, background: t.bg, color: t.ink }}
-        className="relative flex h-[min(66svh,440px)] origin-top flex-col overflow-hidden rounded-[32px] p-7 shadow-[0_-20px_50px_-30px_rgba(0,0,0,.35)] sm:rounded-[40px] sm:p-10 lg:p-14"
+        className="relative flex min-h-[280px] origin-top flex-col gap-10 overflow-hidden rounded-[32px] p-7 shadow-[0_-20px_50px_-30px_rgba(0,0,0,.35)] sm:min-h-[320px] sm:rounded-[40px] sm:p-10 lg:px-14 lg:py-12"
       >
         <div className="flex items-start justify-between gap-6">
-          <span className="display text-[clamp(72px,12vw,170px)] leading-[0.8]">{String(i + 1).padStart(2, '0')}</span>
+          <span className="display text-[clamp(64px,8vw,120px)] leading-[0.8]">{String(i + 1).padStart(2, '0')}</span>
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full sm:h-16 sm:w-16" style={{ background: t.chip }}>
             <Icon name={t.icon} size={26} />
           </span>
         </div>
         <div className="mt-auto grid gap-4 md:grid-cols-[1fr_1.1fr] md:items-end md:gap-10">
-          <h3 className="text-[clamp(30px,4.4vw,58px)] font-semibold leading-[1] tracking-[-0.04em]">{s.title}</h3>
+          <h3 className="text-[clamp(28px,3.8vw,52px)] font-semibold leading-[1] tracking-[-0.04em]">{s.title}</h3>
           <p className="max-w-md text-[15.5px] leading-relaxed sm:text-[17px]" style={{ color: t.sub }}>
             {s.text}
           </p>

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { FAQ, SITE } from '@/lib/site';
+import { FAQ } from '@/lib/site';
 import { Icon, PillLink, WhatsAppGlyph, waConsult } from './ui';
 
 export function Faq() {
@@ -23,7 +23,7 @@ export function Faq() {
               <WhatsAppGlyph size={24} />
             </span>
             <p className="mt-5 text-[22px] font-semibold tracking-[-0.03em]">Masih ada pertanyaan?</p>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">Tanyakan langsung ke kami lewat WhatsApp di {SITE.waDisplay}. Konsultasi gratis.</p>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">Tanyakan langsung ke tim kami lewat WhatsApp. Konsultasi gratis, tanpa komitmen.</p>
             <PillLink href={waConsult()} external tone="lime" className="mt-6">
               Chat sekarang
             </PillLink>
