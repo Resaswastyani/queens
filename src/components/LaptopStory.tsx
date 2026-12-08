@@ -4,10 +4,18 @@ import { AnimatePresence, animate, motion, useInView, useMotionValue } from 'mot
 import { useEffect, useRef, useState } from 'react';
 import { Laptop, Phone } from './devices';
 import {
+  ClinicDesktop,
+  ClinicMobile,
   CompanyDesktop,
   CompanyMobile,
+  CrmDesktop,
+  CrmMobile,
   DashboardDesktop,
+  DashboardMobile,
+  HrisDesktop,
   HrisMobile,
+  InventoryDesktop,
+  InventoryMobile,
   KasiraDesktop,
   KasiraMobile,
   LandingDesktop,
@@ -19,13 +27,30 @@ import {
 const EASE = [0.16, 1, 0.3, 1] as const;
 const DURATION = 6; // detik per slide
 
-const STAGES: { tab: string; h: [string, string]; note: string; Screen: React.ComponentType; Mobile: React.ComponentType }[] = [
-  { tab: 'Landing Page', h: ['LANDING', 'PAGE.'], note: 'Paket Starter mulai Rp 1,5 juta', Screen: LandingDesktop, Mobile: LandingMobile },
-  { tab: 'Company Profile', h: ['COMPANY', 'PROFILE.'], note: 'Paket Bisnis mulai Rp 3,5 juta', Screen: CompanyDesktop, Mobile: CompanyMobile },
-  { tab: 'Toko Online', h: ['TOKO', 'ONLINE.'], note: 'Paket Commerce mulai Rp 6,5 juta', Screen: ShopDesktop, Mobile: ShopMobile },
-  { tab: 'Aplikasi Kasir', h: ['APLIKASI', 'KASIR.'], note: 'Proyek nyata: KASIRA', Screen: KasiraDesktop, Mobile: KasiraMobile },
-  { tab: 'Dashboard & HRIS', h: ['DASHBOARD', 'DAN SISTEM.'], note: 'CRM, HRIS, absensi, dan sistem manajemen', Screen: DashboardDesktop, Mobile: HrisMobile },
+type Group = 'Website' | 'Aplikasi';
+type Stage = {
+  group: Group;
+  tab: string;
+  h: [string, string];
+  note: string;
+  real?: boolean;
+  Screen: React.ComponentType;
+  Mobile: React.ComponentType;
+};
+
+const STAGES: Stage[] = [
+  { group: 'Website', tab: 'Landing Page', h: ['LANDING', 'PAGE.'], note: 'Paket Starter mulai Rp 1,5 juta', Screen: LandingDesktop, Mobile: LandingMobile },
+  { group: 'Website', tab: 'Company Profile', h: ['COMPANY', 'PROFILE.'], note: 'Paket Bisnis mulai Rp 3,5 juta', Screen: CompanyDesktop, Mobile: CompanyMobile },
+  { group: 'Website', tab: 'Toko Online', h: ['TOKO', 'ONLINE.'], note: 'Paket Commerce mulai Rp 6,5 juta', Screen: ShopDesktop, Mobile: ShopMobile },
+  { group: 'Website', tab: 'Reservasi Online', h: ['RESERVASI', 'ONLINE.'], note: 'Booking jadwal klinik, salon, atau servis', Screen: ClinicDesktop, Mobile: ClinicMobile },
+  { group: 'Aplikasi', tab: 'Kasir (KASIRA)', h: ['APLIKASI', 'KASIR.'], note: 'KASIRA, dirancang dan dibangun oleh Queensdev', real: true, Screen: KasiraDesktop, Mobile: KasiraMobile },
+  { group: 'Aplikasi', tab: 'Dashboard', h: ['DASHBOARD', 'BISNIS.'], note: 'Penjualan, produk, dan pelanggan dalam satu layar', Screen: DashboardDesktop, Mobile: DashboardMobile },
+  { group: 'Aplikasi', tab: 'HRIS & Absensi', h: ['HRIS &', 'ABSENSI.'], note: 'Absen dengan lokasi, cuti, lembur, sampai payroll', Screen: HrisDesktop, Mobile: HrisMobile },
+  { group: 'Aplikasi', tab: 'CRM', h: ['CRM', 'PENJUALAN.'], note: 'Pipeline prospek dan follow up tim sales', Screen: CrmDesktop, Mobile: CrmMobile },
+  { group: 'Aplikasi', tab: 'Inventori', h: ['INVENTORI', 'GUDANG.'], note: 'Stok, scan barcode, dan barang masuk keluar', Screen: InventoryDesktop, Mobile: InventoryMobile },
 ];
+
+const GROUPS: Group[] = ['Website', 'Aplikasi'];
 
 export function LaptopStory() {
   const ref = useRef<HTMLElement>(null);
@@ -87,34 +112,43 @@ export function LaptopStory() {
         </AnimatePresence>
       </h2>
 
-      {/* tab */}
-      <div className="no-scrollbar relative mt-6 flex justify-start gap-2 overflow-x-auto px-5 sm:justify-center" role="tablist" aria-label="Pilih contoh">
-        {STAGES.map((s, i) => {
-          const active = i === idx;
-          return (
-            <button
-              key={s.tab}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setIdx(i)}
-              className={`relative shrink-0 overflow-hidden rounded-full px-4 py-2.5 text-[13px] font-semibold transition-colors duration-300 ${
-                active ? 'bg-white/[0.12] text-white' : 'text-white/50 hover:text-white/80'
-              }`}
-            >
-              {s.tab}
-              {active && (
-                <motion.span
-                  key={`${idx}-${running}`}
-                  className="absolute bottom-0 left-0 h-[2px] bg-lime"
-                  initial={{ width: '0%' }}
-                  animate={{ width: running ? '100%' : '0%' }}
-                  transition={{ duration: running ? DURATION : 0, ease: 'linear' }}
-                />
-              )}
-            </button>
-          );
-        })}
+      {/* tab, dikelompokkan website dan aplikasi */}
+      <div className="no-scrollbar relative mt-6 overflow-x-auto px-5">
+        <div className="mx-auto flex w-max items-center gap-1" role="tablist" aria-label="Pilih contoh">
+          {GROUPS.map((g, gi) => (
+            <div key={g} className="flex items-center gap-1">
+              {gi > 0 && <span className="mx-3 h-6 w-px bg-white/15" />}
+              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-lime/80">{g}</span>
+              {STAGES.map((s, i) => {
+                if (s.group !== g) return null;
+                const active = i === idx;
+                return (
+                  <button
+                    key={s.tab}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setIdx(i)}
+                    className={`relative shrink-0 overflow-hidden rounded-full px-3.5 py-2.5 text-[13px] font-semibold transition-colors duration-300 ${
+                      active ? 'bg-white/[0.12] text-white' : 'text-white/50 hover:text-white/80'
+                    }`}
+                  >
+                    {s.tab}
+                    {active && (
+                      <motion.span
+                        key={`${idx}-${running}`}
+                        className="absolute bottom-0 left-0 h-[2px] bg-lime"
+                        initial={{ width: '0%' }}
+                        animate={{ width: running ? '100%' : '0%' }}
+                        transition={{ duration: running ? DURATION : 0, ease: 'linear' }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* perangkat */}
@@ -159,8 +193,15 @@ export function LaptopStory() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
-            className="text-[14px] font-medium text-white/70"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 px-5 text-[14px] font-medium text-white/70"
           >
+            <span
+              className={`rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${
+                stage.real ? 'bg-lime text-forest' : 'bg-white/10 text-white/60'
+              }`}
+            >
+              {stage.real ? 'Proyek nyata' : 'Contoh desain'}
+            </span>
             {stage.note}
           </motion.p>
         </AnimatePresence>

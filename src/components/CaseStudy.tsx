@@ -1,12 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Laptop, Phone } from './devices';
 import { KasiraDesktop, KasiraMobile } from './screens';
 import { Icon, PillLink, waConsult } from './ui';
-
-const KASIRA_URL = 'https://kasirapp-theta.vercel.app/login';
 
 const FEATURES = ['Scan barcode', 'Cetak struk thermal', 'Stok otomatis', 'Laporan penjualan', 'Akses admin dan kasir', 'Nyaman di HP'];
 
@@ -19,7 +18,112 @@ const GALLERY = [
   { src: '/work/kasira9.webp', label: 'Struk pembayaran' },
 ];
 
+const PV = { maxWidth: 'min(64rem, calc((100svh - 240px) * 1.5))' };
+
+const PREVIEW = [{ src: '/work/kasira2.webp', label: 'Tampilan utama' }, ...GALLERY];
+
+/** Jendela preview tampilan KASIRA (tanpa membuka aplikasi aslinya). */
+function Preview({ start, onClose }: { start: number; onClose: () => void }) {
+  const [i, setI] = useState(start);
+  const go = useCallback((d: number) => setI((v) => (v + d + PREVIEW.length) % PREVIEW.length), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [go, onClose]);
+
+  const item = PREVIEW[i];
+  return (
+    <motion.div
+      className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-[#050705]/90 p-4 backdrop-blur-sm sm:p-8"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Preview aplikasi KASIRA"
+    >
+      <div className="flex w-full items-center justify-between pb-4 text-white" style={PV} onClick={(e) => e.stopPropagation()}>
+        <p className="text-[14px] font-semibold">
+          <span className="text-lime">KASIRA</span> · {item.label}
+          <span className="ml-3 tabular text-white/40">
+            {i + 1} / {PREVIEW.length}
+          </span>
+        </p>
+        <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20" aria-label="Tutup preview">
+          <Icon name="close" size={18} stroke={2.2} />
+        </button>
+      </div>
+
+      <div className="relative w-full" style={PV} onClick={(e) => e.stopPropagation()}>
+        <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/10">
+          <div className="flex h-8 items-center gap-1.5 bg-[#eceee8] px-3">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+            <span className="mx-auto rounded-md bg-white px-10 py-0.5 text-[11px] text-black/45">kasira · preview</span>
+          </div>
+          <div className="relative aspect-[16/10]">
+            <AnimatePresence initial={false} mode="popLayout">
+              <motion.div key={item.src} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+                <Image src={item.src} alt={`KASIRA, ${item.label.toLowerCase()}`} fill sizes="(max-width: 1024px) 95vw, 1024px" className="object-cover object-top" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest text-lime shadow-lg sm:-left-5"
+          aria-label="Tampilan sebelumnya"
+        >
+          <Icon name="arrow" size={18} stroke={2.2} className="rotate-180" />
+        </button>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest text-lime shadow-lg sm:-right-5"
+          aria-label="Tampilan berikutnya"
+        >
+          <Icon name="arrow" size={18} stroke={2.2} />
+        </button>
+      </div>
+
+      <div className="no-scrollbar mt-5 flex w-full gap-2 overflow-x-auto" style={PV} onClick={(e) => e.stopPropagation()}>
+        {PREVIEW.map((p, n) => (
+          <button
+            key={p.src}
+            type="button"
+            onClick={() => setI(n)}
+            className={`relative aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition ${n === i ? 'ring-lime' : 'opacity-50 ring-transparent hover:opacity-80'}`}
+            aria-label={p.label}
+          >
+            <Image src={p.src} alt="" fill sizes="96px" className="object-cover object-top" />
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 export function CaseStudy() {
+  const [preview, setPreview] = useState<number | null>(null);
+
+  const rowRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: rowP } = useScroll({ target: rowRef, offset: ['start end', 'end start'] });
+  const rowX = useTransform(rowP, [0, 1], ['4%', '-22%']);
+
   return (
     <section id="portofolio" className="bg-cream pb-24 sm:pb-32">
       <div className="container-x">
@@ -51,20 +155,36 @@ export function CaseStudy() {
                 <PillLink href={waConsult('aplikasi kasir seperti KASIRA')} external tone="lime">
                   Buat aplikasi seperti ini
                 </PillLink>
-                <a href={KASIRA_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 text-[14px] font-semibold text-white">
-                  Kunjungi KASIRA
-                  <Icon name="arrowUpRight" size={16} stroke={2} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </a>
+                <button type="button" onClick={() => setPreview(0)} className="group inline-flex items-center gap-2 text-[14px] font-semibold text-white">
+                  <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                    </svg>
+                  </span>
+                  Lihat preview KASIRA
+                </button>
               </div>
             </div>
 
             <div className="relative -mr-7 h-[min(92vw,520px)] sm:-mr-12 sm:h-[560px] lg:mr-0 lg:h-[640px]">
-              <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }} className="absolute left-0 top-[6%] w-[118%] sm:w-[104%] lg:left-[4%] lg:w-[118%]">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute left-0 top-[6%] w-[118%] sm:w-[104%] lg:left-[4%] lg:w-[118%]"
+              >
                 <Laptop shadow={false}>
                   <KasiraDesktop src="/work/kasira2.webp" />
                 </Laptop>
               </motion.div>
-              <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }} className="absolute bottom-[2%] left-[2%] w-[34%] sm:w-[28%] lg:left-[-2%] lg:w-[30%]">
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="absolute bottom-[2%] left-[2%] w-[34%] sm:w-[28%] lg:left-[-2%] lg:w-[30%]"
+              >
                 <Phone>
                   <KasiraMobile />
                 </Phone>
@@ -73,23 +193,36 @@ export function CaseStudy() {
           </div>
         </div>
 
-        <div className="no-scrollbar -mx-5 mt-6 snap-x snap-mandatory overflow-x-auto px-5 sm:-mx-8 sm:mt-8 sm:px-8 lg:-mx-12 lg:px-12">
-          <div className="flex w-max gap-4 sm:gap-5">
-            {GALLERY.map((g) => (
-              <figure key={g.src} className="snap-start w-[78vw] max-w-[440px] shrink-0 sm:w-[44vw]">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[20px] bg-white ring-1 ring-line">
-                  <Image src={g.src} alt={`KASIRA, ${g.label.toLowerCase()}`} fill sizes="(max-width: 640px) 78vw, 440px" className="object-cover object-top" />
-                </div>
+        {/* galeri bergeser mengikuti scroll */}
+        <div ref={rowRef} className="mt-6 overflow-hidden sm:mt-8">
+          <motion.div style={{ x: rowX }} className="flex w-max gap-4 sm:gap-5">
+            {GALLERY.map((g, n) => (
+              <figure key={g.src} className="w-[78vw] max-w-[440px] shrink-0 sm:w-[44vw]">
+                <button
+                  type="button"
+                  onClick={() => setPreview(n + 1)}
+                  className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-white ring-1 ring-line"
+                  aria-label={`Lihat preview ${g.label}`}
+                >
+                  <Image
+                    src={g.src}
+                    alt={`KASIRA, ${g.label.toLowerCase()}`}
+                    fill
+                    sizes="(max-width: 640px) 78vw, 440px"
+                    className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.03]"
+                  />
+                </button>
                 <figcaption className="mt-3 flex items-center justify-between text-[13px] font-medium text-muted">
                   {g.label}
                   <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink/40">KASIRA</span>
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </motion.div>
         </div>
-        <p className="mt-4 text-[12px] font-medium text-muted sm:hidden">Geser untuk melihat tampilan lainnya</p>
       </div>
+
+      <AnimatePresence>{preview !== null && <Preview start={preview} onClose={() => setPreview(null)} />}</AnimatePresence>
     </section>
   );
 }

@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { Bar, Photo, StatusBar, type PhotoName } from './screen-kit';
+import { ClinicDesktop, ClinicMobile, CrmDesktop, CrmMobile, DashboardDesktop, DashboardMobile, HrisDesktop, HrisMobile, InventoryDesktop, InventoryMobile } from './screens-apps';
 
 /*
  * Tampilan layar contoh di dalam perangkat. Semua ukuran memakai cqw
@@ -6,71 +8,7 @@ import Image from 'next/image';
  * Nama brand di sini hanya ilustrasi.
  */
 
-function Bar({ url, dark = false }: { url: string; dark?: boolean }) {
-  return (
-    <div className={`flex h-[3cqw] shrink-0 items-center gap-[0.6cqw] px-[1.4cqw] ${dark ? 'bg-[#0f1411]' : 'bg-[#eceee8]'}`}>
-      <span className="h-[0.8cqw] w-[0.8cqw] rounded-full bg-[#ff5f57]" />
-      <span className="h-[0.8cqw] w-[0.8cqw] rounded-full bg-[#febc2e]" />
-      <span className="h-[0.8cqw] w-[0.8cqw] rounded-full bg-[#28c840]" />
-      <span
-        className={`mx-auto flex h-[1.8cqw] w-[34cqw] items-center justify-center rounded-[0.6cqw] text-[0.9cqw] ${
-          dark ? 'bg-white/10 text-white/60' : 'bg-white text-black/45'
-        }`}
-      >
-        {url}
-      </span>
-      <span className="w-[3cqw]" />
-    </div>
-  );
-}
-
-function StatusBar({ light = false }: { light?: boolean }) {
-  return (
-    <div className={`flex h-[12cqw] shrink-0 items-center justify-between px-[7cqw] pt-[2cqw] text-[3.4cqw] font-semibold ${light ? 'text-white' : 'text-black'}`}>
-      <span>9:41</span>
-      <span className="flex items-center gap-[1.2cqw]">
-        <span className="flex items-end gap-[0.5cqw]">
-          {[1.4, 2, 2.6, 3.2].map((h) => (
-            <span key={h} className="w-[0.8cqw] rounded-[0.3cqw] bg-current" style={{ height: `${h}cqw` }} />
-          ))}
-        </span>
-        <span className="h-[2.8cqw] w-[5.6cqw] rounded-[0.9cqw] border-[0.4cqw] border-current p-[0.35cqw]">
-          <span className="block h-full w-[70%] rounded-[0.3cqw] bg-current" />
-        </span>
-      </span>
-    </div>
-  );
-}
-
-/* ---------- foto nyata (Unsplash, bebas dipakai komersial) ---------- */
-const PHOTOS = {
-  latte: '1541167760496-1628856ab772',
-  coffeeCheers: '1495474472287-4d71bcdd2085',
-  house: '1600585154340-be6161a56a0c',
-  tower: '1486406146926-c627a92ad1ab',
-  plans: '1503387762-592deb58ef4e',
-  kitchen: '1507089947368-19c1da9775ae',
-  interior: '1600607687939-ce8a6c25118c',
-  livingRoom: '1618221195710-dd6b41faaea6',
-  lamp: '1513506003901-1e6a229e2d15',
-  sofa: '1555041469-a586c61ea9bc',
-  chair: '1592078615290-033ee584e267',
-  pillow: '1584100936595-c0654b55a2e2',
-} as const;
-
-function Photo({ name, className = '', sizes = '40vw', alt = '' }: { name: keyof typeof PHOTOS; className?: string; sizes?: string; alt?: string }) {
-  return (
-    <Image
-      src={`https://images.unsplash.com/photo-${PHOTOS[name]}?auto=format&fit=crop&w=1200&q=75`}
-      alt={alt}
-      fill
-      sizes={sizes}
-      className={`object-cover ${className}`}
-    />
-  );
-}
-
-const PRODUCTS: { name: string; price: string; photo: keyof typeof PHOTOS }[] = [
+export const PRODUCTS: { name: string; price: string; photo: PhotoName }[] = [
   { name: 'Lampu Gantung Nordik', price: 'Rp 389.000', photo: 'lamp' },
   { name: 'Sofa Velvet Hijau', price: 'Rp 4.590.000', photo: 'sofa' },
   { name: 'Kursi Scandi Hitam', price: 'Rp 459.000', photo: 'chair' },
@@ -405,164 +343,6 @@ export function KasiraMobile({ src = '/work/kasira-m-kasir.webp' }: { src?: stri
   );
 }
 
-/* ---------- HRIS dan absensi ---------- */
-export function HrisMobile() {
-  return (
-    <div className="flex h-full flex-col bg-[#f2f5ee] text-[#12301f]">
-      <StatusBar />
-      <div className="flex items-center gap-[3cqw] px-[6cqw] py-[3cqw]">
-        <span className="grid h-[10cqw] w-[10cqw] place-items-center rounded-full bg-[#c4e538] text-[4cqw] font-extrabold">D</span>
-        <div className="flex-1">
-          <p className="text-[3cqw] text-black/50">Selamat pagi,</p>
-          <p className="text-[4.4cqw] font-bold leading-tight">Dimas Pratama</p>
-        </div>
-        <span className="h-[9cqw] w-[9cqw] rounded-full border border-black/10 bg-white" />
-      </div>
-      <div className="mx-[5cqw] rounded-[6cqw] bg-[#12301f] p-[5.5cqw] text-white">
-        <div className="flex items-center justify-between text-[3cqw] text-white/60">
-          <span>Senin, 7 Des</span>
-          <span className="rounded-full bg-white/10 px-[2.4cqw] py-[0.8cqw]">Shift pagi</span>
-        </div>
-        <p className="mt-[3cqw] text-[15cqw] font-extrabold leading-none tracking-[-0.04em] tabular">07.52</p>
-        <p className="mt-[1.6cqw] flex items-center gap-[1.6cqw] text-[3.1cqw] text-white/70">
-          <svg viewBox="0 0 24 24" className="w-[3.6cqw]" fill="none" stroke="#c4e538" strokeWidth="2">
-            <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </svg>
-          Kantor pusat, dalam radius
-        </p>
-        <span className="mt-[5cqw] flex h-[12cqw] items-center justify-center rounded-full bg-[#c4e538] text-[4cqw] font-extrabold text-[#12301f]">Absen masuk</span>
-      </div>
-      <div className="mx-[5cqw] mt-[4cqw] grid grid-cols-3 gap-[2.6cqw]">
-        {[
-          ['21', 'Hadir'],
-          ['2', 'Cuti'],
-          ['6j', 'Lembur'],
-        ].map(([n, l]) => (
-          <div key={l} className="rounded-[4cqw] bg-white p-[3.4cqw] text-center">
-            <p className="text-[6cqw] font-extrabold leading-none">{n}</p>
-            <p className="mt-[1cqw] text-[2.8cqw] text-black/50">{l}</p>
-          </div>
-        ))}
-      </div>
-      <div className="mx-[5cqw] mt-[4cqw] space-y-[2.4cqw]">
-        {[
-          ['Jumat', '07.58', '17.04'],
-          ['Kamis', '07.49', '17.10'],
-        ].map(([d, a, b]) => (
-          <div key={d} className="flex items-center justify-between rounded-[4cqw] bg-white px-[4cqw] py-[3cqw] text-[3.2cqw]">
-            <span className="font-semibold">{d}</span>
-            <span className="text-black/50 tabular">
-              {a} sampai {b}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="mx-[5cqw] mt-[4cqw] flex items-center gap-[3cqw] rounded-[4cqw] bg-[#c4e538]/40 px-[4cqw] py-[3.4cqw]">
-        <span className="grid h-[8cqw] w-[8cqw] place-items-center rounded-full bg-[#12301f] text-[3cqw] font-bold text-[#c4e538]">Rp</span>
-        <span className="flex-1 text-[3cqw] leading-[1.35]">
-          <b className="block text-[3.4cqw]">Slip gaji November</b>
-          Sudah bisa diunduh
-        </span>
-      </div>
-      <div className="mt-auto flex justify-around border-t border-black/5 bg-white px-[6cqw] pb-[6cqw] pt-[3cqw]">
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`h-[5cqw] w-[5cqw] rounded-[1.6cqw] ${i === 0 ? 'bg-[#12301f]' : 'bg-black/10'}`} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ---------- Dashboard ---------- */
-export function DashboardDesktop() {
-  const area = [22, 30, 26, 38, 34, 46, 42, 55, 50, 63, 58, 72];
-  const max = 80;
-  const pts = area.map((v, i) => `${(i / (area.length - 1)) * 100},${40 - (v / max) * 40}`).join(' ');
-  return (
-    <div className="flex h-full bg-[#f4f6f1] text-[#14231b]">
-      <div className="flex w-[6cqw] shrink-0 flex-col items-center gap-[1.4cqw] bg-[#12301f] py-[1.8cqw]">
-        <span className="grid h-[2.6cqw] w-[2.6cqw] place-items-center rounded-[0.8cqw] bg-[#ffd000] text-[1.2cqw] font-extrabold text-[#12301f]">Q</span>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <span key={i} className={`h-[2.4cqw] w-[2.4cqw] rounded-[0.7cqw] ${i === 0 ? 'bg-white/20' : 'bg-white/[0.07]'}`} />
-        ))}
-      </div>
-      <div className="flex flex-1 flex-col gap-[1.3cqw] p-[2cqw]">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[0.85cqw] text-black/45">Senin, 7 Desember</p>
-            <p className="text-[1.8cqw] font-extrabold tracking-[-0.03em]">Ringkasan bisnis</p>
-          </div>
-          <div className="flex gap-[0.6cqw]">
-            {['Hari ini', 'Minggu', 'Bulan'].map((t, i) => (
-              <span key={t} className={`rounded-full px-[1.1cqw] py-[0.5cqw] text-[0.8cqw] font-semibold ${i === 2 ? 'bg-[#12301f] text-white' : 'bg-white text-black/55'}`}>
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="grid grid-cols-4 gap-[1cqw]">
-          {[
-            ['Pendapatan', 'Rp 248 jt', '+12%'],
-            ['Pesanan', '1.284', '+8%'],
-            ['Pelanggan baru', '312', '+21%'],
-            ['Tiket selesai', '96%', '+3%'],
-          ].map(([l, v, d], i) => (
-            <div key={l} className={`rounded-[1.1cqw] p-[1.2cqw] ${i === 0 ? 'bg-[#12301f] text-white' : 'bg-white'}`}>
-              <p className={`text-[0.8cqw] ${i === 0 ? 'text-white/60' : 'text-black/45'}`}>{l}</p>
-              <p className="mt-[0.4cqw] text-[1.6cqw] font-extrabold tracking-[-0.03em]">{v}</p>
-              <span className={`mt-[0.4cqw] inline-block rounded-full px-[0.6cqw] py-[0.15cqw] text-[0.7cqw] font-bold ${i === 0 ? 'bg-[#ffd000] text-[#12301f]' : 'bg-[#eef7d6] text-[#4d7a0c]'}`}>
-                {d}
-              </span>
-            </div>
-          ))}
-        </div>
-        <div className="grid flex-1 grid-cols-[1.7fr_1fr] gap-[1cqw]">
-          <div className="flex flex-col rounded-[1.1cqw] bg-white p-[1.3cqw]">
-            <div className="flex items-center justify-between text-[0.9cqw]">
-              <span className="font-bold">Penjualan 12 bulan</span>
-              <span className="text-black/40">Rp juta</span>
-            </div>
-            <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="mt-[0.8cqw] w-full flex-1">
-              <defs>
-                <linearGradient id="dash-area" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stopColor="#7cb518" stopOpacity=".35" />
-                  <stop offset="1" stopColor="#7cb518" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {[10, 20, 30].map((y) => (
-                <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#000" strokeOpacity=".06" strokeWidth=".3" />
-              ))}
-              <polygon points={`0,40 ${pts} 100,40`} fill="url(#dash-area)" />
-              <polyline points={pts} fill="none" stroke="#12301f" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            </svg>
-          </div>
-          <div className="flex flex-col rounded-[1.1cqw] bg-white p-[1.3cqw]">
-            <span className="text-[0.9cqw] font-bold">Pipeline CRM</span>
-            <div className="mt-[1cqw] flex flex-1 flex-col justify-around gap-[0.6cqw]">
-              {[
-                ['Prospek', 86, '#12301f'],
-                ['Negosiasi', 58, '#7cb518'],
-                ['Deal', 34, '#ffd000'],
-              ].map(([l, w, c]) => (
-                <div key={l as string}>
-                  <div className="flex justify-between text-[0.8cqw] text-black/55">
-                    <span>{l}</span>
-                    <span>{w}</span>
-                  </div>
-                  <div className="mt-[0.3cqw] h-[0.8cqw] rounded-full bg-black/5">
-                    <div className="h-full rounded-full" style={{ width: `${w}%`, background: c as string }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ---------- Layar pembuka di cerita laptop ---------- */
 export function WelcomeDesktop() {
   return (
@@ -584,6 +364,11 @@ export const SCREENS = {
   company: { desktop: CompanyDesktop, mobile: CompanyMobile },
   shop: { desktop: ShopDesktop, mobile: ShopMobile },
   kasira: { desktop: KasiraDesktop, mobile: KasiraMobile },
-  hris: { desktop: DashboardDesktop, mobile: HrisMobile },
-  dashboard: { desktop: DashboardDesktop, mobile: HrisMobile },
+  hris: { desktop: HrisDesktop, mobile: HrisMobile },
+  dashboard: { desktop: DashboardDesktop, mobile: DashboardMobile },
+  clinic: { desktop: ClinicDesktop, mobile: ClinicMobile },
+  crm: { desktop: CrmDesktop, mobile: CrmMobile },
+  inventory: { desktop: InventoryDesktop, mobile: InventoryMobile },
 } as const;
+
+export { ClinicDesktop, ClinicMobile, CrmDesktop, CrmMobile, DashboardDesktop, DashboardMobile, HrisDesktop, HrisMobile, InventoryDesktop, InventoryMobile };
