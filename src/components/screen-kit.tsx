@@ -155,7 +155,8 @@ export function AppShell({
   brand: string;
   letter: string;
   accent: string;
-  nav: [string, string][];
+  /** [label, ikon, angka notifikasi opsional] */
+  nav: [string, string, string?][];
   active: number;
   user: PhotoName;
   userName: string;
@@ -175,7 +176,7 @@ export function AppShell({
           </span>
           <p className="mt-[1.8cqw] px-[0.5cqw] text-[0.65cqw] font-bold uppercase tracking-[0.14em] text-white/35">Menu</p>
           <nav className="mt-[0.6cqw] space-y-[0.25cqw]">
-            {nav.map(([label, icon], i) => (
+            {nav.map(([label, icon, badge], i) => (
               <span
                 key={label}
                 className={`flex items-center gap-[0.7cqw] rounded-[0.6cqw] px-[0.6cqw] py-[0.55cqw] text-[0.85cqw] font-medium ${
@@ -186,6 +187,11 @@ export function AppShell({
                   <Ico name={icon} className="h-[1.05cqw] w-[1.05cqw]" />
                 </span>
                 {label}
+                {badge && (
+                  <span className="ml-auto rounded-full px-[0.45cqw] py-[0.05cqw] text-[0.62cqw] font-bold text-[#12301f]" style={{ background: accent }}>
+                    {badge}
+                  </span>
+                )}
               </span>
             ))}
           </nav>
@@ -204,7 +210,7 @@ export function AppShell({
 }
 
 /** Judul halaman di dalam aplikasi. */
-export function AppHeader({ kicker, title, children }: { kicker: string; title: string; children?: React.ReactNode }) {
+export function AppHeader({ kicker, title, children }: { kicker: React.ReactNode; title: string; children?: React.ReactNode }) {
   return (
     <div className="flex shrink-0 items-center justify-between gap-[1cqw]">
       <div>

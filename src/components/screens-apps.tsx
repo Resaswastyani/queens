@@ -8,21 +8,42 @@ import { AppHeader, AppShell, Avatar, Bar, Ico, Photo, Pill, SearchPill, Spark, 
 /* ======================================================================
    Dashboard bisnis
    ====================================================================== */
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const SALES = [142, 158, 151, 176, 168, 190, 184, 205, 198, 221, 214, 248];
-const SALES_LAST = [120, 131, 128, 140, 146, 150, 158, 162, 170, 176, 181, 190];
-
-function line(data: number[], max: number) {
-  return data.map((v, i) => `${(i / (data.length - 1)) * 100},${50 - (v / max) * 50}`).join(' ');
-}
+/*
+ * Pendapatan harian 30 hari terakhir (8 Nov – 7 Des 2026), dalam juta rupiah.
+ * Totalnya Rp 248,6 jt, sama dengan kartu Pendapatan, dan 248,6 jt / 1.284 pesanan
+ * = Rp 193,6 rb per keranjang. Lonjakan 11 Nov adalah promo 11.11, akhir pekan
+ * dan tanggal gajian sedikit lebih tinggi. Angka sengaja dibuat saling cocok
+ * supaya tampilan terasa seperti aplikasi yang sedang dipakai.
+ */
+const DAILY = [8.5, 6.4, 7.1, 17.6, 8.3, 6.9, 8.5, 9.0, 5.8, 6.2, 5.4, 6.7, 7.3, 8.6, 7.9, 5.9, 6.6, 8.8, 8.1, 7.6, 10.1, 9.2, 7.4, 7.3, 7.0, 7.6, 8.1, 11.8, 10.5, 12.4];
+const DAILY_MAX = 20;
+const DAILY_AVG = 248.6 / 30;
+const PROMO = 3; // Rab, 11 Nov
+const HOVER = 27; // Sab, 5 Des
+const TICKS: Record<number, string> = { 0: '8 Nov', 7: '15 Nov', 14: '22 Nov', 21: '29 Nov', 29: '7 Des' };
+const pct = (v: number) => `${(v / DAILY_MAX) * 100}%`;
 
 export function DashboardDesktop() {
-  const top: [PhotoName, string, string, string][] = [
-    ['sofa', 'Sofa Velvet Hijau', '86 terjual', 'Rp 394,7 jt'],
-    ['lamp', 'Lampu Gantung Nordik', '312 terjual', 'Rp 121,4 jt'],
-    ['chair', 'Kursi Scandi Hitam', '204 terjual', 'Rp 93,6 jt'],
-    ['pillow', 'Bantal Bulu Angsa', '451 terjual', 'Rp 85,2 jt'],
+  const top: [PhotoName, string, string, string, string?][] = [
+    ['sofa', 'Sofa Velvet Hijau', '18 terjual', 'Rp 82,6 jt', 'sisa 3'],
+    ['lamp', 'Lampu Gantung Nordik', '97 terjual', 'Rp 37,7 jt'],
+    ['chair', 'Kursi Scandi Hitam', '64 terjual', 'Rp 29,4 jt'],
+    ['pillow', 'Bantal Bulu Angsa', '148 terjual', 'Rp 28,0 jt'],
   ];
+  const channels = [
+    ['Website', 46, '#12301f'],
+    ['Shopee', 27, '#ee4d2d'],
+    ['Tokopedia', 15, '#42b549'],
+    ['Toko offline', 12, '#ffd000'],
+  ] as const;
+  const orders = [
+    ['INV/2612/0421', '10:46', 'Maya Lestari', 'maya', 'BCA Virtual Account', ['Menunggu bayar', 'grey'], 'Rp 1.257.000'],
+    ['INV/2612/0420', '10:31', 'Dimas Pratama', 'dimas', 'GoPay', ['Dibayar', 'green'], 'Rp 512.000'],
+    ['INV/2612/0418', '09:58', 'Rina Wulandari', 'rina', 'QRIS', ['Dikemas', 'yellow'], 'Rp 4.979.000'],
+    ['INV/2612/0417', 'Kemarin, 16:20', 'Budi Hartono', 'budi', 'Transfer BCA', ['Dikirim', 'blue'], 'Rp 848.000'],
+  ] as const;
+  const cols = 'grid grid-cols-[1.15fr_0.8fr_1.5fr_1.25fr_1.05fr_0.9fr] items-center';
+
   return (
     <AppShell
       url="app.teduhliving.com/dashboard"
@@ -35,145 +56,237 @@ export function DashboardDesktop() {
       userRole="Pemilik"
       nav={[
         ['Ringkasan', 'home'],
-        ['Pesanan', 'cart'],
+        ['Pesanan', 'cart', '12'],
         ['Produk', 'box'],
         ['Pelanggan', 'users'],
-        ['Pengiriman', 'truck'],
+        ['Pengiriman', 'truck', '5'],
         ['Laporan', 'file'],
         ['Pengaturan', 'gear'],
       ]}
     >
-      <AppHeader kicker="Senin, 7 Desember 2026" title="Ringkasan bisnis">
-        <SearchPill text="Cari pesanan atau produk" />
-        <span className="grid h-[2.3cqw] w-[2.3cqw] place-items-center rounded-full bg-white">
-          <Ico name="bell" className="h-[1cqw] w-[1cqw]" />
+      <AppHeader
+        kicker={
+          <span className="flex items-center gap-[0.4cqw]">
+            <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#22a447]" />
+            Senin, 7 Desember 2026 · diperbarui 2 menit lalu
+          </span>
+        }
+        title="Ringkasan bisnis"
+      >
+        <SearchPill text="Cari pesanan, produk, pelanggan" />
+        <span className="flex h-[2.3cqw] items-center gap-[0.5cqw] rounded-full bg-white px-[0.9cqw] text-[0.75cqw] font-medium">
+          <Ico name="cal" className="h-[0.95cqw] w-[0.95cqw] text-black/45" />8 Nov – 7 Des 2026
         </span>
-        <span className="rounded-full bg-[#12301f] px-[1cqw] py-[0.55cqw] text-[0.75cqw] font-semibold text-white">Desember</span>
+        <span className="relative grid h-[2.3cqw] w-[2.3cqw] place-items-center rounded-full bg-white">
+          <Ico name="bell" className="h-[1cqw] w-[1cqw]" />
+          <span className="absolute right-[0.55cqw] top-[0.5cqw] h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#e5484d] ring-[0.15cqw] ring-white" />
+        </span>
+        <span className="flex h-[2.3cqw] items-center gap-[0.4cqw] rounded-full bg-[#12301f] px-[1cqw] text-[0.75cqw] font-semibold text-white">
+          <Ico name="down" className="h-[0.9cqw] w-[0.9cqw]" />
+          Unduh laporan
+        </span>
       </AppHeader>
 
       <div className="grid shrink-0 grid-cols-4 gap-[0.9cqw]">
         {(
           [
-            ['Pendapatan', 'Rp 248,6 jt', '+16,2%', [12, 14, 13, 17, 16, 19, 22]],
-            ['Pesanan', '1.284', '+8,4%', [8, 9, 11, 10, 12, 12, 14]],
-            ['Pelanggan baru', '312', '+21%', [4, 6, 5, 7, 9, 8, 11]],
-            ['Rata rata keranjang', 'Rp 193 rb', '+3,1%', [10, 11, 10, 12, 11, 12, 13]],
+            ['Pendapatan', 'Rp 248,6 jt', '+16,2%', true, [7.2, 7.6, 7.4, 8.1, 7.9, 8.6, 8.3]],
+            ['Pesanan', '1.284', '+8,4%', true, [38, 41, 39, 44, 42, 45, 47]],
+            ['Rata-rata keranjang', 'Rp 193,6 rb', '+7,2%', true, [176, 181, 179, 184, 188, 186, 194]],
+            ['Tingkat konversi', '2,38%', '−0,3 poin', false, [2.7, 2.6, 2.65, 2.5, 2.55, 2.42, 2.38]],
           ] as const
-        ).map(([l, v, d, s], i) => (
-          <div key={l} className={`rounded-[1cqw] p-[1cqw] ${i === 0 ? 'bg-[#12301f] text-white' : 'bg-white'}`}>
-            <p className={`text-[0.72cqw] ${i === 0 ? 'text-white/60' : 'text-black/45'}`}>{l}</p>
-            <div className="mt-[0.3cqw] flex items-end justify-between gap-[0.6cqw]">
-              <p className="text-[1.45cqw] font-extrabold tracking-[-0.03em]">{v}</p>
-              <Spark data={[...s]} color={i === 0 ? '#ffd000' : '#7cb518'} className="h-[1.6cqw] w-[4.4cqw]" />
+        ).map(([l, v, d, up, s], i) => {
+          const dark = i === 0;
+          return (
+            <div key={l} className={`rounded-[1cqw] p-[1cqw] ${dark ? 'bg-[#12301f] text-white' : 'bg-white'}`}>
+              <p className={`text-[0.72cqw] ${dark ? 'text-white/60' : 'text-black/45'}`}>{l}</p>
+              <div className="mt-[0.3cqw] flex items-end justify-between gap-[0.6cqw]">
+                <p className="text-[1.45cqw] font-extrabold tracking-[-0.03em]">{v}</p>
+                <Spark data={[...s]} color={dark ? '#ffd000' : up ? '#7cb518' : '#e5484d'} className="h-[1.6cqw] w-[4.4cqw]" />
+              </div>
+              <p className={`mt-[0.35cqw] flex items-center gap-[0.35cqw] text-[0.62cqw] ${dark ? 'text-white/55' : 'text-black/40'}`}>
+                <b
+                  className={`rounded-full px-[0.4cqw] py-[0.05cqw] ${
+                    dark ? 'bg-white/10 text-[#ffd000]' : up ? 'bg-[#eaf6d3] text-[#3f6b08]' : 'bg-[#fde3dc] text-[#b13a17]'
+                  }`}
+                >
+                  {up ? '▲' : '▼'} {d}
+                </b>
+                vs 30 hari sebelumnya
+              </p>
             </div>
-            <p className={`mt-[0.3cqw] text-[0.65cqw] ${i === 0 ? 'text-white/55' : 'text-black/40'}`}>
-              <b className={i === 0 ? 'text-[#ffd000]' : 'text-[#4d7a0c]'}>{d}</b> dari bulan lalu
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-[1.65fr_1fr] gap-[0.9cqw]">
+        {/* Grafik pendapatan harian */}
         <div className="flex min-h-0 flex-col rounded-[1cqw] bg-white p-[1.1cqw]">
-          <div className="flex items-center justify-between text-[0.8cqw]">
-            <span className="font-bold">Penjualan per bulan</span>
-            <span className="flex items-center gap-[1cqw] text-[0.68cqw] text-black/50">
-              <span className="flex items-center gap-[0.35cqw]">
-                <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#12301f]" />
-                2026
-              </span>
-              <span className="flex items-center gap-[0.35cqw]">
-                <span className="h-[0.5cqw] w-[0.5cqw] rounded-full bg-[#c4e538]" />
-                2025
-              </span>
+          <div className="flex items-start justify-between gap-[1cqw]">
+            <div className="leading-tight">
+              <p className="text-[0.8cqw] font-bold">Pendapatan harian</p>
+              <p className="mt-[0.15cqw] text-[0.62cqw] text-black/45">Semua kanal · 8 Nov – 7 Des 2026</p>
+            </div>
+            <span className="flex rounded-full bg-[#f4f6f1] p-[0.2cqw] text-[0.62cqw] font-semibold">
+              {['Harian', 'Mingguan', 'Bulanan'].map((t, i) => (
+                <span key={t} className={`rounded-full px-[0.7cqw] py-[0.22cqw] ${i === 0 ? 'bg-white shadow-[0_1px_2px_rgba(0,0,0,.08)]' : 'text-black/45'}`}>
+                  {t}
+                </span>
+              ))}
             </span>
           </div>
-          <div className="mt-[0.6cqw] flex min-h-0 flex-1 gap-[0.5cqw]">
-            <div className="flex flex-col justify-between pb-[1.2cqw] text-right text-[0.6cqw] text-black/35">
-              <span>300</span>
-              <span>200</span>
-              <span>100</span>
-              <span>0</span>
-            </div>
-            <div className="flex min-w-0 flex-1 flex-col">
-              <svg viewBox="0 0 100 50" preserveAspectRatio="none" className="w-full flex-1">
-                <defs>
-                  <linearGradient id="dash-area-2" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#7cb518" stopOpacity=".3" />
-                    <stop offset="1" stopColor="#7cb518" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                {[0, 16.67, 33.33, 50].map((y) => (
-                  <line key={y} x1="0" x2="100" y1={y} y2={y} stroke="#000" strokeOpacity=".07" strokeWidth=".3" vectorEffect="non-scaling-stroke" />
-                ))}
-                <polyline points={line(SALES_LAST, 300)} fill="none" stroke="#c4e538" strokeWidth="1.6" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
-                <polygon points={`0,50 ${line(SALES, 300)} 100,50`} fill="url(#dash-area-2)" />
-                <polyline points={line(SALES, 300)} fill="none" stroke="#12301f" strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-              </svg>
-              <div className="mt-[0.4cqw] flex justify-between text-[0.6cqw] text-black/35">
-                {MONTHS.map((m) => (
-                  <span key={m}>{m}</span>
+
+          <div className="mt-[1cqw] flex min-h-0 flex-1 flex-col pl-[2.3cqw]">
+            <div className="relative min-h-0 flex-1">
+              {[0, 5, 10, 15, 20].map((v) => (
+                <div key={v} className="absolute inset-x-0 border-t border-black/[0.06]" style={{ bottom: pct(v) }}>
+                  <span className="absolute -left-[2.3cqw] w-[1.8cqw] -translate-y-1/2 text-right text-[0.56cqw] leading-none text-black/35">
+                    {v === 0 ? '0' : `${v} jt`}
+                  </span>
+                </div>
+              ))}
+
+              <div className="absolute inset-0 flex items-end gap-[0.22cqw]">
+                {DAILY.map((v, i) => (
+                  <div key={i} className={`relative flex h-full flex-1 items-end rounded-t-[0.3cqw] ${i === HOVER ? 'bg-[#12301f]/[0.05]' : ''}`}>
+                    <span
+                      className={`block w-full rounded-t-[0.25cqw] ${i === HOVER ? 'bg-[#12301f]' : i === PROMO ? 'bg-[#7cb518]' : 'bg-[#cfe3a4]'}`}
+                      style={{ height: pct(v) }}
+                    />
+                    {i === PROMO && (
+                      <span
+                        className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#eaf6d3] px-[0.4cqw] py-[0.05cqw] text-[0.52cqw] font-bold text-[#3f6b08]"
+                        style={{ bottom: `calc(${pct(v)} + 0.35cqw)` }}
+                      >
+                        Promo 11.11
+                      </span>
+                    )}
+                    {i === HOVER && (
+                      <span
+                        className="absolute left-1/2 w-[9.4cqw] -translate-x-[82%] rounded-[0.5cqw] bg-[#12301f] px-[0.7cqw] py-[0.5cqw] text-[0.58cqw] leading-[1.55] text-white shadow-[0_0.6cqw_1.4cqw_-0.4cqw_rgba(0,0,0,.45)]"
+                        style={{ bottom: `calc(${pct(v)} + 0.6cqw)` }}
+                      >
+                        <span className="block font-bold">Sabtu, 5 Des 2026</span>
+                        <span className="flex justify-between text-white/65">
+                          Pendapatan <b className="text-white">Rp 11,8 jt</b>
+                        </span>
+                        <span className="flex justify-between text-white/65">
+                          Pesanan <b className="text-white">61</b>
+                        </span>
+                      </span>
+                    )}
+                  </div>
                 ))}
               </div>
+
+              <div className="absolute inset-x-0 border-t border-dashed border-[#5f8f12]" style={{ bottom: pct(DAILY_AVG) }}>
+                <span className="absolute left-[0.2cqw] -translate-y-[115%] rounded-[0.3cqw] bg-white/90 px-[0.35cqw] text-[0.52cqw] font-semibold text-[#3f6b08]">
+                  Rata-rata Rp 8,29 jt/hari
+                </span>
+              </div>
+            </div>
+
+            <div className="mt-[0.5cqw] flex h-[0.8cqw] gap-[0.22cqw] text-[0.56cqw] leading-none text-black/35">
+              {DAILY.map((_, i) => (
+                <span key={i} className="relative flex-1">
+                  {TICKS[i] && (
+                    <span className={`absolute whitespace-nowrap ${i === 0 ? 'left-0' : i === DAILY.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}>
+                      {TICKS[i]}
+                    </span>
+                  )}
+                </span>
+              ))}
             </div>
           </div>
         </div>
+
+        {/* Produk terlaris dan kanal penjualan */}
         <div className="flex min-h-0 flex-col rounded-[1cqw] bg-white p-[1.1cqw]">
-          <div className="flex items-center justify-between text-[0.8cqw]">
-            <span className="font-bold">Produk terlaris</span>
-            <span className="text-[0.68cqw] text-black/40">Bulan ini</span>
+          <div className="flex items-center justify-between">
+            <span className="text-[0.8cqw] font-bold">Produk terlaris</span>
+            <span className="text-[0.62cqw] font-semibold text-[#4d7a0c]">Lihat semua</span>
           </div>
-          <div className="mt-[0.5cqw] flex flex-1 flex-col justify-between">
-            {top.map(([ph, n, q, r]) => (
-              <div key={n} className="flex items-center gap-[0.7cqw]">
-                <span className="relative h-[2.4cqw] w-[2.4cqw] shrink-0 overflow-hidden rounded-[0.5cqw] bg-[#f3f1ec]">
+          <div className="mt-[0.4cqw] flex min-h-0 flex-1 flex-col justify-around divide-y divide-black/[0.04]">
+            {top.map(([ph, n, q, r, warn], i) => (
+              <div key={n} className="flex flex-1 items-center gap-[0.6cqw]">
+                <span className="w-[0.7cqw] text-[0.62cqw] font-semibold text-black/30">{i + 1}</span>
+                <span className="relative h-[2.6cqw] w-[2.6cqw] shrink-0 overflow-hidden rounded-[0.5cqw] bg-[#f3f1ec]">
                   <Photo name={ph} sizes="60px" w={200} />
                 </span>
                 <span className="min-w-0 flex-1 leading-tight">
-                  <span className="block truncate text-[0.78cqw] font-semibold">{n}</span>
-                  <span className="block text-[0.65cqw] text-black/45">{q}</span>
+                  <span className="block truncate text-[0.74cqw] font-semibold">{n}</span>
+                  <span className="block text-[0.6cqw] text-black/45">
+                    {q}
+                    {warn && <b className="text-[#c2410c]"> · {warn}</b>}
+                  </span>
                 </span>
-                <span className="text-[0.75cqw] font-bold">{r}</span>
+                <span className="text-[0.72cqw] font-bold">{r}</span>
               </div>
             ))}
+          </div>
+
+          <div className="mt-[0.4cqw] border-t border-black/5 pt-[0.8cqw]">
+            <div className="flex items-center justify-between">
+              <span className="text-[0.8cqw] font-bold">Kanal penjualan</span>
+              <span className="text-[0.6cqw] text-black/40">30 hari</span>
+            </div>
+            <div className="mt-[0.6cqw] flex h-[0.7cqw] gap-[0.15cqw] overflow-hidden rounded-full">
+              {channels.map(([n, p, c]) => (
+                <span key={n} style={{ width: `${p}%`, background: c }} />
+              ))}
+            </div>
+            <div className="mt-[0.65cqw] grid grid-cols-2 gap-x-[1.2cqw] gap-y-[0.4cqw] text-[0.62cqw]">
+              {channels.map(([n, p, c]) => (
+                <span key={n} className="flex items-center gap-[0.4cqw]">
+                  <span className="h-[0.55cqw] w-[0.55cqw] rounded-full" style={{ background: c }} />
+                  <span className="text-black/55">{n}</span>
+                  <b className="ml-auto">{p}%</b>
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Pesanan terbaru */}
       <div className="shrink-0 rounded-[1cqw] bg-white px-[1.1cqw] py-[0.8cqw]">
-        <div className="grid grid-cols-[1.1fr_1.6fr_1fr_1fr_0.9fr] border-b border-black/5 pb-[0.45cqw] text-[0.65cqw] font-semibold text-black/40">
+        <div className="flex items-center justify-between pb-[0.5cqw]">
+          <span className="text-[0.8cqw] font-bold">Pesanan terbaru</span>
+          <span className="text-[0.62cqw] font-semibold text-[#4d7a0c]">Lihat semua pesanan</span>
+        </div>
+        <div className={`${cols} border-b border-black/5 pb-[0.45cqw] text-[0.62cqw] font-semibold text-black/40`}>
           <span>No. pesanan</span>
+          <span>Waktu</span>
           <span>Pelanggan</span>
           <span>Pembayaran</span>
           <span>Status</span>
           <span className="text-right">Total</span>
         </div>
-        {(
-          [
-            ['INV 2612 0418', 'Rina Wulandari', 'rina', 'QRIS', ['Dikirim', 'blue'], 'Rp 4.979.000'],
-            ['INV 2612 0417', 'Budi Hartono', 'budi', 'Transfer BCA', ['Dikemas', 'yellow'], 'Rp 848.000'],
-          ] as const
-        ).map(([no, n, av, pay, [st, tone], tot]) => (
-          <div key={no} className="grid grid-cols-[1.1fr_1.6fr_1fr_1fr_0.9fr] items-center py-[0.45cqw] text-[0.72cqw]">
-            <span className="font-semibold">{no}</span>
-            <span className="flex items-center gap-[0.5cqw]">
-              <Avatar name={av} size={1.6} />
-              {n}
-            </span>
-            <span className="text-black/55">{pay}</span>
-            <span>
-              <Pill tone={tone}>{st}</Pill>
-            </span>
-            <span className="text-right font-bold">{tot}</span>
-          </div>
-        ))}
+        <div className="divide-y divide-black/[0.04]">
+          {orders.map(([no, time, n, av, pay, [st, tone], tot]) => (
+            <div key={no} className={`${cols} py-[0.4cqw] text-[0.7cqw]`}>
+              <span className="font-semibold">{no}</span>
+              <span className="text-black/45">{time}</span>
+              <span className="flex items-center gap-[0.5cqw]">
+                <Avatar name={av} size={1.5} />
+                {n}
+              </span>
+              <span className="text-black/55">{pay}</span>
+              <span>
+                <Pill tone={tone}>{st}</Pill>
+              </span>
+              <span className="text-right font-bold">{tot}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </AppShell>
   );
 }
 
 export function DashboardMobile() {
-  const bars = [38, 52, 44, 61, 57, 72, 84];
+  // Sel 1 Des sampai Sen 7 Des, sama dengan grafik harian versi desktop.
+  const bars = [50, 48, 52, 56, 81, 72, 86];
   return (
     <div className="flex h-full flex-col bg-[#f4f6f1] text-[#14231b]">
       <StatusBar />
