@@ -44,10 +44,10 @@ export function Process() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   return (
-    <section className="bg-paper pt-24 sm:pt-32">
+    <section id="proses" className="bg-paper pt-24 sm:pt-32">
       <div className="container-x">
         <SectionHead
-          eyebrow="Proses"
+          label="Proses kerja"
           title="Lima langkah"
           accent="dari ide sampai online."
           text="Anda selalu tahu proyek sedang di tahap mana, dan bisa memberi masukan di setiap langkah."

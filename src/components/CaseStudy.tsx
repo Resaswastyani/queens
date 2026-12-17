@@ -128,13 +128,9 @@ export function CaseStudy() {
     <section id="portofolio" className="bg-cream pb-24 sm:pb-32">
       <div className="container-x">
         <div className="relative overflow-hidden rounded-[32px] bg-forest text-white sm:rounded-[40px]">
-          <div className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-lime/10 blur-3xl" />
           <div className="relative grid gap-12 p-7 pb-0 sm:p-12 sm:pb-0 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-6 lg:p-16 lg:pr-0">
             <div className="lg:pb-16">
-              <p className="eyebrow flex items-center gap-2 text-lime">
-                <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                Studi kasus
-              </p>
+              <p className="t-label !text-lime">Portofolio: proyek nyata</p>
               <h2 className="display mt-6 text-[clamp(64px,10vw,150px)] text-lime">Kasira</h2>
               <p className="mt-4 max-w-md text-[clamp(22px,2.4vw,30px)] font-semibold leading-[1.15] tracking-[-0.03em]">
                 Aplikasi kasir untuk toko modern, dari layar kasir sampai laporan.

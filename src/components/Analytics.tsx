@@ -30,7 +30,7 @@ export function Analytics() {
           link_text: (a.textContent ?? '').trim().slice(0, 80) || a.getAttribute('aria-label') || 'whatsapp',
           section: a.closest('section[id]')?.id ?? (a.closest('footer') ? 'footer' : a.closest('nav, header') ? 'nav' : 'floating'),
         });
-      } else if (href.startsWith('#')) {
+      } else if (href.startsWith('#') || href.startsWith('/#') || href.startsWith('/layanan')) {
         window.gtag('event', 'select_content', { content_type: 'nav', item_id: href });
       }
     };

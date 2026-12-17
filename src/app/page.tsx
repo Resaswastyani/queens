@@ -4,6 +4,7 @@ import { FinalCta } from '@/components/FinalCta';
 import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Includes } from '@/components/Includes';
+import { JsonLd } from '@/components/JsonLd';
 import { LaptopStory } from '@/components/LaptopStory';
 import { Marquee } from '@/components/Marquee';
 import { Nav } from '@/components/Nav';
@@ -13,15 +14,13 @@ import { Services } from '@/components/Services';
 import { Statement } from '@/components/Statement';
 import { Terms } from '@/components/Terms';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
-import { jsonLd } from '@/lib/seo';
+import { Why } from '@/components/Why';
+import { homeJsonLd } from '@/lib/seo';
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={homeJsonLd()} />
       <Nav />
       <main>
         <Hero />
@@ -30,6 +29,7 @@ export default function Home() {
         <LaptopStory />
         <div className="h-24 bg-cream sm:h-32" />
         <Services />
+        <Why />
         <CaseStudy />
         <Pricing />
         <Includes />

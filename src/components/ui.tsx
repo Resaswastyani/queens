@@ -26,6 +26,10 @@ const PATHS: Record<string, string> = {
   key: 'M8 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 11h10M17 11v3M20 11v2',
   lifebuoy: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6',
   clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  chevron: 'M6 9l6 6 6-6',
+  chevronRight: 'M9 6l6 6-6 6',
+  minus: 'M5 12h14',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
 };
 
 export function Icon({ name, size = 20, stroke = 1.7, className = '' }: { name: string; size?: number; stroke?: number; className?: string }) {
@@ -90,6 +94,49 @@ export function PillLink({
   );
 }
 
+type Tone = 'primary' | 'secondary' | 'lime' | 'light' | 'ghost-dark';
+
+const TONES: Record<Tone, string> = {
+  primary: 'bg-forest text-white hover:bg-forest-2',
+  secondary: 'border border-ink/15 bg-white text-ink hover:border-ink/35 hover:bg-paper',
+  lime: 'bg-lime text-forest hover:bg-[#d3ef5a]',
+  light: 'bg-white text-forest hover:bg-cream',
+  'ghost-dark': 'border border-white/25 text-white hover:border-white/50 hover:bg-white/5',
+};
+
+/** Tombol standar. Satu bentuk untuk semua ajakan bertindak di situs. */
+export function Button({
+  href,
+  children,
+  tone = 'primary',
+  size = 'md',
+  className = '',
+  external = false,
+  icon,
+}: {
+  href: string;
+  children: React.ReactNode;
+  tone?: Tone;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  external?: boolean;
+  /** 'wa' untuk logo WhatsApp di kiri, 'arrow' untuk panah di kanan */
+  icon?: 'wa' | 'arrow';
+}) {
+  const sizes = { sm: 'h-10 px-4 text-[14px]', md: 'h-12 px-5 text-[15px]', lg: 'h-14 px-7 text-[16px]' };
+  return (
+    <a
+      href={href}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      className={`group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full font-semibold transition-colors duration-200 ${sizes[size]} ${TONES[tone]} ${className}`}
+    >
+      {icon === 'wa' && <WhatsAppGlyph size={size === 'sm' ? 17 : 19} />}
+      {children}
+      {icon === 'arrow' && <Icon name="arrow" size={17} stroke={2} className="transition-transform duration-200 group-hover:translate-x-0.5" />}
+    </a>
+  );
+}
+
 export function waConsult(topic?: string) {
   return waLink(
     topic
@@ -98,33 +145,56 @@ export function waConsult(topic?: string) {
   );
 }
 
+/** Judul section: label kecil, judul (bagian `accent` diberi sorotan lime), dan paragraf pendukung. */
 export function SectionHead({
+  label,
   eyebrow,
   title,
   accent,
   text,
   dark = false,
+  center = false,
+  as: Tag = 'h2',
   className = '',
 }: {
-  eyebrow: string;
-  title: string;
+  label?: string;
+  /** nama lama untuk label */
+  eyebrow?: string;
+  title: React.ReactNode;
   accent?: string;
-  text?: string;
+  text?: React.ReactNode;
   dark?: boolean;
+  center?: boolean;
+  as?: 'h1' | 'h2';
   className?: string;
 }) {
+  const kicker = label ?? eyebrow;
   return (
-    <div className={`flex flex-col gap-6 md:flex-row md:items-end md:justify-between ${className}`}>
-      <div className="max-w-3xl">
-        <p className={`eyebrow mb-4 flex items-center gap-2 ${dark ? 'text-lime' : 'text-leaf'}`}>
-          <span className={`h-1.5 w-1.5 rounded-full ${dark ? 'bg-lime' : 'bg-leaf'}`} />
-          {eyebrow}
-        </p>
-        <h2 className={`text-[clamp(34px,5.4vw,68px)] font-semibold leading-[1.02] tracking-[-0.035em] ${dark ? 'text-white' : 'text-ink'}`}>
-          {title} {accent && <span className="serif font-normal">{accent}</span>}
-        </h2>
+    <div
+      className={`flex flex-col gap-5 ${center ? 'mx-auto max-w-[760px] items-center text-center' : 'md:flex-row md:items-end md:justify-between'} ${className}`}
+    >
+      <div className={center ? '' : 'max-w-[760px]'}>
+        {kicker && <p className={`t-label mb-3 ${dark ? '!text-lime' : ''}`}>{kicker}</p>}
+        <Tag className={`${Tag === 'h1' ? 't-h1' : 't-h2'} ${dark ? 'text-white' : 'text-ink'}`}>
+          {title}
+          {accent && (
+            <>
+              {' '}
+              <span className={dark ? 'text-lime' : 'hl'}>{accent}</span>
+            </>
+          )}
+        </Tag>
+        {center && text && <p className={`mt-4 t-lead ${dark ? '!text-white/70' : ''}`}>{text}</p>}
       </div>
-      {text && <p className={`max-w-sm text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-muted'}`}>{text}</p>}
+      {!center && text && <p className={`max-w-sm text-[15.5px] leading-relaxed ${dark ? 'text-white/70' : 'text-muted'}`}>{text}</p>}
     </div>
+  );
+}
+
+export function Check({ className = '' }: { className?: string }) {
+  return (
+    <span className={`mt-[3px] grid h-5 w-5 shrink-0 place-items-center rounded-full bg-forest/[0.07] text-forest ${className}`}>
+      <Icon name="check" size={12} stroke={2.6} />
+    </span>
   );
 }

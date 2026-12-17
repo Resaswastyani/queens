@@ -37,7 +37,7 @@ function Word({ piece, i, total, progress }: { piece: Piece; i: number; total: n
     );
   }
   return (
-    <motion.span style={{ opacity, y }} className={`inline-block ${piece.em ? 'serif text-leaf' : ''}`}>
+    <motion.span style={{ opacity, y }} className={`inline-block ${piece.em ? 'text-leaf-ink' : ''}`}>
       {piece.t}
     </motion.span>
   );
@@ -74,8 +74,7 @@ export function Statement() {
   return (
     <section className="bg-cream py-24 sm:py-32 lg:py-36">
       <div className="container-x">
-        <p className="eyebrow mb-8 flex items-center gap-2 text-leaf sm:mb-10">
-          <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
+        <p className="t-label mb-8 sm:mb-10">
           Tentang Queensdev
         </p>
         <div ref={ref} className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-end lg:gap-16">

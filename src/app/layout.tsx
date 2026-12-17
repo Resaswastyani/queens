@@ -1,15 +1,20 @@
 import type { Metadata, Viewport } from 'next';
-import { Anton, Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { Anton, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
-import { SEO_KEYWORDS, SEO_TITLE, SITE_URL } from '@/lib/seo';
+import { SEO_KEYWORDS, SEO_TITLE, SITE_URL, VERIFICATION } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
+// Plus Jakarta Sans (dirancang di Indonesia) untuk semua teks bacaan: lega dan tetap jelas
+// di ukuran kecil. Anton hanya untuk kata raksasa dan angka besar khas Queendev.
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
 const anton = Anton({ subsets: ['latin'], weight: '400', variable: '--font-anton', display: 'swap' });
-const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['italic', 'normal'], variable: '--font-instrument', display: 'swap' });
 
-const title = `${SITE.name} | ${SEO_TITLE}`;
+const title = `${SEO_TITLE} | ${SITE.name}`;
+
+const otherVerification: Record<string, string> = {};
+if (VERIFICATION.bing) otherVerification['msvalidate.01'] = VERIFICATION.bing;
+if (VERIFICATION.ahrefs) otherVerification['ahrefs-site-verification'] = VERIFICATION.ahrefs;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,6 +30,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    // Bing dan mesin pencari lain membaca aturan umum di atas; Google membaca yang ini.
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   },
   openGraph: {
@@ -41,7 +47,8 @@ export const metadata: Metadata = {
     description: SITE.description,
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? 'rPcTRsFX7mfQgOHqf1O2AFrKReG1FqbW-U-zsxAhjv0',
+    google: VERIFICATION.google,
+    ...(Object.keys(otherVerification).length ? { other: otherVerification } : {}),
   },
   formatDetection: { telephone: false },
 };
@@ -50,9 +57,15 @@ export const viewport: Viewport = {
   themeColor: '#12301f',
 };
 
+const AHREFS_KEY = process.env.NEXT_PUBLIC_AHREFS_ANALYTICS_KEY;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${jakarta.variable} ${anton.variable} ${instrument.variable}`}>
+    <html lang="id" className={`${jakarta.variable} ${anton.variable}`}>
+      <head>
+        {/* Ahrefs Web Analytics: aktif jika NEXT_PUBLIC_AHREFS_ANALYTICS_KEY diisi. Ringan dan tanpa cookie. */}
+        {AHREFS_KEY && <script src="https://analytics.ahrefs.com/analytics.js" data-key={AHREFS_KEY} async />}
+      </head>
       <body>
         {children}
         <Analytics />

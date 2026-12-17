@@ -2,9 +2,11 @@
 
 export const SITE = {
   name: 'Queensdev',
+  /** nama lain yang dipakai di domain dan logo, untuk data terstruktur */
+  alternateNames: ['Queendev', 'queendev.my.id'],
   tagline: 'Jasa pembuatan website dan aplikasi bisnis',
   description:
-    'Queensdev membuat landing page, company profile, toko online, dashboard, aplikasi kasir, HRIS, absensi, CRM, dan sistem manajemen perusahaan. Paket mulai Rp 1,5 juta, responsif di semua layar.',
+    'Jasa pembuatan website profesional: landing page, company profile, toko online, sampai aplikasi kasir, HRIS, absensi, dan CRM. Mulai Rp 1,5 juta, gratis domain dan hosting.',
   /** nomor WhatsApp format internasional tanpa tanda + */
   whatsapp: '6285640524736',
   waDisplay: '0856 4052 4736',
@@ -14,12 +16,12 @@ export function waLink(message: string) {
   return `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
+/** Menu utama. "Layanan" punya dropdown sendiri di Nav. */
 export const NAV = [
-  { href: '#layanan', label: 'Layanan' },
-  { href: '#portofolio', label: 'Portofolio' },
-  { href: '#harga', label: 'Harga' },
-  { href: '#ketentuan', label: 'Ketentuan' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '/#portofolio', label: 'Portofolio' },
+  { href: '/#harga', label: 'Harga' },
+  { href: '/#proses', label: 'Proses' },
+  { href: '/#faq', label: 'FAQ' },
 ];
 
 /* ---------- Hero: satu slide per jenis layanan (gaya carousel warna) ---------- */
@@ -110,24 +112,6 @@ export const SLIDES: Slide[] = [
     screen: 'dashboard',
   },
 ];
-
-/* ---------- Layanan ---------- */
-export const SERVICES = {
-  website: [
-    { icon: 'rocket', title: 'Landing Page', text: 'Halaman promosi produk atau jasa yang fokus pada konversi dan tombol WhatsApp.' },
-    { icon: 'building', title: 'Company Profile', text: 'Website perusahaan lengkap dengan halaman layanan, portofolio, artikel, dan kontak.' },
-    { icon: 'cart', title: 'Toko Online', text: 'E commerce dengan katalog, keranjang, ongkir otomatis, dan payment gateway.' },
-    { icon: 'chart', title: 'Dashboard', text: 'Panel admin dan laporan visual untuk memantau data bisnis secara langsung.' },
-  ],
-  apps: [
-    { icon: 'receipt', title: 'Aplikasi Kasir', text: 'Point of sale dengan scan barcode, struk thermal, stok, dan laporan penjualan.' },
-    { icon: 'users', title: 'HRIS & Payroll', text: 'Data karyawan, cuti, lembur, penggajian, dan slip gaji otomatis.' },
-    { icon: 'pin', title: 'Absensi', text: 'Absen lewat HP dengan validasi lokasi kantor dan foto wajah.' },
-    { icon: 'handshake', title: 'CRM', text: 'Kelola prospek, pelanggan, follow up, dan pipeline penjualan tim.' },
-    { icon: 'layers', title: 'Sistem Manajemen', text: 'ERP ringan untuk pembelian, gudang, produksi, dan keuangan perusahaan.' },
-    { icon: 'code', title: 'Aplikasi Custom', text: 'Punya alur kerja unik? Kami bangun sistem yang mengikuti cara kerja Anda.' },
-  ],
-};
 
 /* ---------- Harga ---------- */
 export type Plan = {
@@ -287,6 +271,8 @@ export const TERMS = [
 
 /* ---------- FAQ ---------- */
 export const FAQ = [
+  { q: 'Berapa biaya jasa pembuatan website di Queensdev?', a: 'Mulai Rp 1,5 juta untuk landing page, Rp 3,5 juta untuk company profile, dan Rp 6,5 juta untuk toko online. Semua paket website sudah termasuk domain .com, hosting, dan SSL untuk tahun pertama. Aplikasi bisnis seperti kasir, HRIS, dan CRM mulai Rp 12 juta.' },
+  { q: 'Apakah Queensdev melayani klien di luar kota?', a: 'Ya. Seluruh proses, dari konsultasi, presentasi desain, sampai serah terima, bisa dilakukan online lewat WhatsApp dan meeting video, jadi kami melayani klien di seluruh Indonesia.' },
   { q: 'Berapa lama website saya selesai?', a: 'Landing page biasanya 5 sampai 7 hari kerja, company profile 10 sampai 14 hari kerja, dan toko online 21 sampai 30 hari kerja. Aplikasi bisnis tergantung jumlah modul.' },
   { q: 'Apakah harga sudah termasuk domain dan hosting?', a: 'Ya, paket website sudah termasuk domain .com dan hosting untuk tahun pertama. Tahun berikutnya Anda cukup membayar perpanjangan.' },
   { q: 'Apakah saya bisa mengubah konten sendiri?', a: 'Bisa. Mulai paket Bisnis, Anda mendapat panel admin untuk mengubah teks, gambar, produk, dan artikel tanpa perlu coding.' },

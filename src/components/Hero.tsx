@@ -36,6 +36,14 @@ function isDark(hex: string) {
   return 0.299 * r + 0.587 * g + 0.114 * b < 140;
 }
 
+/* Lebar tiap huruf Anton dalam em (diukur di browser), untuk menghitung lebar kata raksasa. */
+const ANTON: Record<string, number> = {
+  A: 0.475, B: 0.469, C: 0.464, D: 0.483, E: 0.402, F: 0.389, G: 0.475, H: 0.489, I: 0.217, J: 0.456, K: 0.462, L: 0.387, M: 0.736,
+  N: 0.488, O: 0.476, P: 0.462, Q: 0.484, R: 0.467, S: 0.451, T: 0.386, U: 0.464, V: 0.459, W: 0.702, X: 0.474, Y: 0.436, Z: 0.4,
+  '&': 0.51, ' ': 0.224, '.': 0.219,
+};
+const wordEm = (w: string) => [...w.toUpperCase()].reduce((sum, ch) => sum + (ANTON[ch] ?? 0.48), 0);
+
 /* Kata raksasa: tiap huruf naik dari balik garis. */
 function GiantWord({ text, align }: { text: string; align: 'left' | 'right' }) {
   return (
@@ -178,6 +186,8 @@ export function Hero() {
   };
 
   const chips = CHIPS[slide.id];
+  // Ukuran kata raksasa mengikuti lebar kata terpanjang di slide, supaya selalu proporsional dengan layar.
+  const giant = { '--em': Math.max(wordEm(slide.words[0]), wordEm(slide.words[1])).toFixed(3) } as React.CSSProperties;
 
   return (
     <motion.section
@@ -198,18 +208,18 @@ export function Hero() {
       <div className="container-x relative flex min-h-[100svh] flex-col pb-5 pt-[92px] sm:pb-7 sm:pt-[104px] xl:min-h-[max(100svh,760px)] xl:pt-[112px]">
         <div className="relative flex flex-1 flex-col xl:block">
           {/* panggung visual */}
-          <div className="relative h-[clamp(330px,52svh,560px)] sm:h-[clamp(420px,54svh,620px)] xl:absolute xl:inset-0 xl:h-auto">
+          <div className="relative h-[clamp(330px,52svh,560px)] [container-type:inline-size] sm:h-[clamp(420px,54svh,620px)] xl:absolute xl:inset-0 xl:h-auto">
             <motion.div className="absolute inset-0" animate={{ color: slide.accent }} transition={{ duration: 0.9 }} initial={false}>
-              <div className="absolute left-0 top-0 w-full text-[clamp(64px,20.5vw,148px)] sm:text-[clamp(110px,17vw,200px)] xl:top-[1%] xl:text-[clamp(150px,14.2vw,260px)]">
+              <div className="absolute left-0 top-0 w-full xl:top-[1%]">
                 <AnimatePresence initial={false}>
-                  <div key={slide.id} className="absolute left-0 top-0">
+                  <div key={slide.id} className="giant absolute left-0 top-0" style={giant}>
                     <GiantWord text={slide.words[0]} align="left" />
                   </div>
                 </AnimatePresence>
               </div>
-              <div className="absolute bottom-0 right-0 w-full text-[clamp(64px,20.5vw,148px)] sm:text-[clamp(110px,17vw,200px)] xl:bottom-[1%] xl:text-[clamp(150px,14.2vw,260px)]">
+              <div className="absolute bottom-0 right-0 w-full xl:bottom-[1%]">
                 <AnimatePresence initial={false}>
-                  <div key={slide.id} className="absolute bottom-0 right-0">
+                  <div key={slide.id} className="giant absolute bottom-0 right-0" style={giant}>
                     <GiantWord text={slide.words[1]} align="right" />
                   </div>
                 </AnimatePresence>

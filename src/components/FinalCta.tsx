@@ -31,8 +31,7 @@ export function FinalCta() {
     <section id="kontak" className="relative overflow-hidden bg-[#0a0c0a] pt-24 text-white sm:pt-32">
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-[radial-gradient(55%_60%_at_50%_100%,rgba(196,229,56,.14),transparent_70%)]" />
       <div className="container-x relative text-center">
-        <p className="eyebrow mb-6 inline-flex items-center gap-2 text-lime">
-          <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+        <p className="t-label mb-6 !text-lime">
           Siap mulai?
         </p>
         <h2 className="display text-[clamp(52px,11vw,180px)]">

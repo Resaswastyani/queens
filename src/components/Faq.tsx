@@ -11,12 +11,11 @@ export function Faq() {
     <section id="faq" className="bg-paper py-24 sm:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="eyebrow mb-4 flex items-center gap-2 text-leaf">
-            <span className="h-1.5 w-1.5 rounded-full bg-leaf" />
-            FAQ
+          <p className="t-label mb-3">
+            Pertanyaan umum
           </p>
-          <h2 className="text-[clamp(34px,5.4vw,68px)] font-semibold leading-[1.02] tracking-[-0.035em]">
-            Pertanyaan yang <span className="serif font-normal">sering ditanyakan.</span>
+          <h2 className="t-h2">
+            Pertanyaan yang <span className="hl">sering ditanyakan</span>
           </h2>
           <div className="mt-10 rounded-[28px] bg-forest p-7 text-white sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-[#25d366] text-white">
