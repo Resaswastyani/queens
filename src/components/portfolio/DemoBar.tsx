@@ -11,7 +11,7 @@ import { Ic } from './kit';
 const UI = {
   id: {
     back: 'Portofolio',
-    demo: 'Demo desain · nama dan data ilustrasi',
+    note: 'Karya konsep Queensdev. Nama brand dan data di dalamnya adalah contoh',
     info: 'Tentang proyek',
     make: 'Buat seperti ini',
     features: 'Yang dibangun',
@@ -19,11 +19,11 @@ const UI = {
     next: 'Proyek berikutnya',
     hide: 'Sembunyikan bilah',
     show: 'Tampilkan bilah Queensdev',
-    wa: (n: string) => `Halo ${SITE.name}, saya lihat demo ${n} di portofolio dan ingin dibuatkan yang serupa untuk bisnis saya.`,
+    wa: (n: string) => `Halo ${SITE.name}, saya lihat proyek ${n} di portofolio dan ingin dibuatkan yang serupa untuk bisnis saya.`,
   },
   en: {
     back: 'Portfolio',
-    demo: 'Design demo · names and data are illustrative',
+    note: 'A Queensdev concept project. Brand names and data inside are samples',
     info: 'About this project',
     make: 'Build one like this',
     features: 'What we built',
@@ -31,11 +31,11 @@ const UI = {
     next: 'Next project',
     hide: 'Hide bar',
     show: 'Show Queensdev bar',
-    wa: (n: string) => `Hi ${SITE.name}, I saw the ${n} demo in your portfolio and would like something similar for my business.`,
+    wa: (n: string) => `Hi ${SITE.name}, I saw the ${n} project in your portfolio and would like something similar for my business.`,
   },
 };
 
-/** Bilah melayang di bawah setiap demo: kembali, bahasa, info proyek, dan ajakan WhatsApp. */
+/** Bilah melayang di bawah setiap karya: kembali, bahasa, info proyek, dan ajakan WhatsApp. */
 export function DemoBar({ project }: { project: Project }) {
   const { lang } = useLang();
   const t = UI[lang];
@@ -105,7 +105,7 @@ export function DemoBar({ project }: { project: Project }) {
                   </span>
                 ))}
               </div>
-              <p className="mt-6 rounded-2xl bg-black/[0.04] px-4 py-3 text-[13px] leading-relaxed text-[#5b6358]">{t.demo}.</p>
+              <p className="mt-6 rounded-2xl bg-black/[0.04] px-4 py-3 text-[13px] leading-relaxed text-[#5b6358]">{t.note}.</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a
                   href={waLink(t.wa(project.name))}
@@ -161,7 +161,7 @@ export function DemoBar({ project }: { project: Project }) {
                 <Ic n="info" size={16} stroke={2} className="text-[#c4e538]" />
                 <span className="min-w-0 leading-tight">
                   <span className="block max-w-[120px] truncate text-[13px] font-semibold sm:max-w-[200px]">{project.name}</span>
-                  <span className="hidden text-[11px] text-white/50 md:block">{t.demo}</span>
+                  <span className="hidden text-[11px] text-white/50 md:block">{project.field[lang]}</span>
                 </span>
               </button>
               <LangSwitch tone="dark" />

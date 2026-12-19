@@ -451,4 +451,6 @@ export function getProject(slug: string) {
 
 export const portfolioHref = (slug: string) => `/portofolio/${slug}`;
 
-/** Screenshot halaman demo untuk kartu di halaman daftar portofolio. */
+/** Screenshot karya untuk thumbnail kartu dan gambar share (1280x880, ada versi ID dan EN). */
+export const shotSrc = (slug: string, lang: 'id' | 'en' = 'id') => `/work/portfolio/${slug}${lang === 'en' ? '-en' : ''}.webp`;
+
