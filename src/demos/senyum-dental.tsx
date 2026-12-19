@@ -174,7 +174,7 @@ export default function SenyumDental() {
       </header>
 
       {/* ---------- hero + booking ---------- */}
-      <section className="mx-auto grid max-w-[1320px] gap-8 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-12">
+      <section className="mx-auto grid max-w-[1320px] grid-cols-1 gap-8 px-5 pb-16 pt-8 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pt-12">
         <div className="relative overflow-hidden rounded-[32px]" style={{ background: MINT }}>
           <div className="relative z-10 p-7 sm:p-10">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold">

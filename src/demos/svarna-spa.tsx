@@ -288,7 +288,7 @@ export default function SvarnaSpa() {
 
       {/* ---------- reservasi ---------- */}
       <section id="book" className="bg-[#3b2e22] text-[#efe6d8]">
-        <div className="mx-auto grid max-w-[1360px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="mx-auto grid max-w-[1360px] grid-cols-1 gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-[#e0a07c]">{t.bookLabel}</p>
             <h2 className="mt-4 text-[clamp(40px,5vw,68px)] font-light leading-[1]" style={serif}>
