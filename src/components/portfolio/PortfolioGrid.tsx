@@ -4,9 +4,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { CATEGORIES, CATEGORY_SHORT, PROJECTS, portfolioHref, type Category } from '@/lib/portfolio';
+import { CATEGORIES, CATEGORY_SHORT, PROJECTS, portfolioHref, shotSrc, type Category } from '@/lib/portfolio';
 import { LangSwitch, useLang } from './i18n';
-import { Ic, Pic } from './kit';
+import { Ic } from './kit';
 
 const COPY = {
   id: {
@@ -16,15 +16,15 @@ const COPY = {
         20 karya, <span className="hl">bisa dicoba langsung</span>
       </>
     ),
-    lead: 'Landing page, sistem, dan aplikasi untuk berbagai bidang usaha. Setiap karya adalah demo yang benar-benar bisa diklik, di HP maupun laptop, dalam bahasa Indonesia dan Inggris.',
-    note: 'Nama brand, orang, dan angka di dalam demo adalah ilustrasi.',
+    lead: 'Landing page, sistem, dan aplikasi untuk berbagai bidang usaha. Setiap karya bisa langsung dicoba dan diklik, di HP maupun laptop, dalam bahasa Indonesia dan Inggris.',
+    note: 'Karya konsep: nama brand, orang, dan angka di dalamnya adalah contoh.',
     all: 'Semua',
-    open: 'Buka demo',
+    open: 'Lihat proyek',
     featured: 'Proyek nyata',
     kasiraT: 'KASIRA: aplikasi kasir untuk toko modern',
     kasiraD: 'Studi kasus lengkap aplikasi point of sale yang kami rancang dan bangun dari nol: scan barcode, struk thermal, stok, dan laporan penjualan.',
     kasiraCta: 'Baca studi kasus',
-    lang: 'Bahasa demo',
+    lang: 'Bahasa',
   },
   en: {
     label: 'Portfolio',
@@ -33,15 +33,15 @@ const COPY = {
         20 projects, <span className="hl">ready to try</span>
       </>
     ),
-    lead: 'Landing pages, systems, and apps for many kinds of business. Every project is a demo you can actually click through, on a phone or a laptop, in Indonesian and English.',
-    note: 'Brand names, people, and figures inside the demos are illustrative.',
+    lead: 'Landing pages, systems, and apps for many kinds of business. Every project can be opened and clicked through, on a phone or a laptop, in Indonesian and English.',
+    note: 'Concept projects: brand names, people, and figures inside are samples.',
     all: 'All',
-    open: 'Open demo',
+    open: 'View project',
     featured: 'Real project',
     kasiraT: 'KASIRA: a point of sale app for modern shops',
     kasiraD: 'A full case study of the point of sale app we designed and built from scratch: barcode scanning, thermal receipts, stock, and sales reports.',
     kasiraCta: 'Read the case study',
-    lang: 'Demo language',
+    lang: 'Language',
   },
 };
 
@@ -108,8 +108,13 @@ export function PortfolioGrid() {
             <motion.li key={p.slug} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.35 }}>
               <Link href={`${portfolioHref(p.slug)}${lang === 'en' ? '?lang=en' : ''}`} className="group block">
                 <div className="relative aspect-[16/11] overflow-hidden rounded-[22px] ring-1 ring-black/5" style={{ background: p.bg }}>
-                  <Pic k={p.cover} alt={`${p.name}: ${p.title[lang]}`} sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw" max={1200} className="transition-transform duration-700 group-hover:scale-[1.04]" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
+                  <Image
+                    src={shotSrc(p.slug, lang)}
+                    alt={`${p.name}: ${p.title[lang]}`}
+                    fill
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                    className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
+                  />
                   <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[12px] font-semibold text-ink backdrop-blur">{CATEGORY_SHORT[p.category][lang]}</span>
                   <span className="absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-2 text-[13px] font-semibold text-white opacity-0 transition-all duration-300 group-hover:opacity-100 sm:translate-y-1 sm:group-hover:translate-y-0">
                     {t.open}

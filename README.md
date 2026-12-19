@@ -40,7 +40,7 @@ Halaman `/portofolio` menampilkan KASIRA (proyek nyata) dan 20 demo yang bisa di
 | Isi tiap demo | `src/demos/<slug>.tsx` (teks ada di objek `C` dengan kunci `id` dan `en`) |
 | Kerangka dashboard dan rangka ponsel | `src/components/portfolio/system-kit.tsx` dan `app-kit.tsx` |
 | Foto (Unsplash) dan ikon | `src/components/portfolio/kit.tsx` |
-| Foto sampul kartu | field `cover` di `PROJECTS` |
+| Thumbnail kartu dan gambar share | `public/work/portfolio/<slug>.webp` dan `<slug>-en.webp` (screenshot demo 1280 × 880) |
 
 ## Deploy
 
