@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'motion/react';
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Ic } from './kit';
 
 /*
@@ -130,17 +130,65 @@ export function PhoneStage({
   );
 }
 
-/** Rangka ponsel dengan status bar. Ukurannya menyesuaikan tinggi dan lebar layar. */
+/*
+ * Ukuran iPhone 15 Pro: layar 393 x 852 pt, bingkai 10 pt di setiap sisi (total 413 x 872).
+ * Isi aplikasi selalu ditata pada lebar layar asli, lalu seluruh ponsel diperkecil
+ * sebagai satu kesatuan, jadi proporsinya tidak pernah berubah di layar mana pun.
+ */
+const SCREEN_W = 393;
+const SCREEN_H = 852;
+const BEZEL = 10;
+const DEVICE_W = SCREEN_W + BEZEL * 2;
+const DEVICE_H = SCREEN_H + BEZEL * 2;
+
+/** Tombol samping iPhone: action button dan volume di kiri, power di kanan. */
+const BUTTONS = [
+  { side: 'left', top: 120, h: 32 },
+  { side: 'left', top: 180, h: 62 },
+  { side: 'left', top: 254, h: 62 },
+  { side: 'right', top: 214, h: 96 },
+] as const;
+
+/** Rangka iPhone dengan Dynamic Island dan home indicator. Ukurannya menyesuaikan layar tanpa mengubah proporsi. */
 export function Phone({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(0);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => setScale(el.clientWidth / DEVICE_W);
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <div
-      className="relative shrink-0 rounded-[54px] bg-[#0c0c0e] p-[10px] shadow-[0_60px_120px_-40px_rgba(0,0,0,.55),inset_0_0_0_1.5px_rgba(255,255,255,.12)]"
-      style={{ width: 'min(390px, calc(100vw - 40px))', height: 'min(820px, calc(100svh - 150px), calc((100vw - 40px) * 2.1))', minHeight: 560 }}
+      ref={ref}
+      className="relative shrink-0 w-[min(calc(100vw-48px),clamp(260px,calc((100svh-180px)*0.4736),413px))] md:w-[clamp(280px,calc((100svh-150px)*0.4736),340px)] lg:w-[clamp(300px,calc((100svh-150px)*0.4736),413px)]"
+      style={{ aspectRatio: `${DEVICE_W} / ${DEVICE_H}` }}
     >
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[44px] bg-white text-[#111]" style={{ containerType: 'inline-size' }}>
-        <div className="pointer-events-none absolute left-1/2 top-[10px] z-50 h-[30px] w-[108px] -translate-x-1/2 rounded-full bg-black" />
-        {children}
-        <div className="pointer-events-none absolute bottom-[7px] left-1/2 z-50 h-[5px] w-[126px] -translate-x-1/2 rounded-full bg-black/80" />
+      <div
+        className="absolute left-0 top-0 origin-top-left transition-opacity duration-300"
+        style={{ width: DEVICE_W, height: DEVICE_H, transform: `scale(${scale || 1})`, opacity: scale ? 1 : 0 }}
+      >
+        {BUTTONS.map((btn) => (
+          <span
+            key={btn.side + btn.top}
+            aria-hidden="true"
+            className={`absolute w-[4px] bg-gradient-to-b from-[#3b3b3f] via-[#55555a] to-[#3b3b3f] ${btn.side === 'left' ? '-left-[3px] rounded-l-[2px]' : '-right-[3px] rounded-r-[2px]'}`}
+            style={{ top: btn.top, height: btn.h }}
+          />
+        ))}
+        <div className="relative h-full w-full rounded-[64px] bg-[#0c0c0e] p-[10px] shadow-[0_60px_120px_-40px_rgba(0,0,0,.55),0_0_0_2px_#2c2c30,inset_0_0_0_1.5px_rgba(255,255,255,.14)]">
+          <div className="relative flex h-full flex-col overflow-hidden rounded-[54px] bg-white text-[#111]" style={{ containerType: 'inline-size' }}>
+            <div className="pointer-events-none absolute left-1/2 top-[11px] z-50 h-[36px] w-[124px] -translate-x-1/2 rounded-full bg-black" />
+            {children}
+            <div className="pointer-events-none absolute bottom-[8px] left-1/2 z-50 h-[5px] w-[134px] -translate-x-1/2 rounded-full bg-black/80" />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -149,7 +197,7 @@ export function Phone({ children }: { children: ReactNode }) {
 /** Status bar ponsel; warna mengikuti layar di bawahnya. */
 export function StatusBar({ dark = false }: { dark?: boolean }) {
   return (
-    <div className={`relative z-40 flex h-[50px] shrink-0 items-end justify-between px-8 pb-2 text-[15px] font-semibold ${dark ? 'text-white' : 'text-black'}`}>
+    <div className={`relative z-40 flex h-[54px] shrink-0 items-end justify-between px-8 pb-[9px] text-[15px] font-semibold ${dark ? 'text-white' : 'text-black'}`}>
       <span>9:41</span>
       <span className="flex items-center gap-1.5">
         <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true">
@@ -216,7 +264,7 @@ export function PhoneToast({ show, children, accent }: { show: boolean; children
     <AnimatePresence>
       {show && (
         <motion.div
-          className="absolute left-3 right-3 top-[52px] z-[60] flex items-center gap-2.5 rounded-2xl bg-[#111]/95 px-4 py-3 text-[13.5px] font-medium text-white shadow-xl backdrop-blur"
+          className="absolute left-3 right-3 top-[58px] z-[60] flex items-center gap-2.5 rounded-2xl bg-[#111]/95 px-4 py-3 text-[13.5px] font-medium text-white shadow-xl backdrop-blur"
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -12 }}
