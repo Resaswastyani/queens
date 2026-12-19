@@ -9,7 +9,7 @@ import { NAV, SITE } from '@/lib/site';
 import { Button, Icon, Logo, PillLink, WhatsAppGlyph, waConsult } from './ui';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-const SECTION_IDS = ['layanan', ...NAV.map((n) => n.href.split('#')[1])];
+const SECTION_IDS = ['layanan', ...NAV.map((n) => n.href.split('#')[1]).filter(Boolean)];
 
 /** Menandai section yang sedang terlihat di beranda, untuk menyorot menu yang aktif. */
 function useActiveSection(enabled: boolean) {
@@ -195,7 +195,8 @@ export function Nav() {
                 </AnimatePresence>
               </li>
               {NAV.map((n) => {
-                const on = active === n.href.split('#')[1];
+                const id = n.href.split('#')[1];
+                const on = id ? active === id : pathname.startsWith(n.href);
                 return (
                   <li key={n.href}>
                     <Link href={n.href} className={linkClass(on)} aria-current={on ? 'true' : undefined}>

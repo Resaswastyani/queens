@@ -18,10 +18,11 @@ export function waLink(message: string) {
 
 /** Menu utama. "Layanan" punya dropdown sendiri di Nav. */
 export const NAV = [
-  { href: '/#portofolio', label: 'Portofolio' },
+  { href: '/portofolio', label: 'Portofolio' },
   { href: '/#harga', label: 'Harga' },
   { href: '/#proses', label: 'Proses' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/artikel', label: 'Artikel' },
 ];
 
 /* ---------- Hero: satu slide per jenis layanan (gaya carousel warna) ---------- */

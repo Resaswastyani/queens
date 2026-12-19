@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { ArticleCard } from '@/components/ArticleCard';
 import { Breadcrumb } from '@/components/Breadcrumb';
 import { CtaBand } from '@/components/CtaBand';
 import { Laptop, Phone } from '@/components/devices';
@@ -13,6 +14,7 @@ import { SCREENS } from '@/components/screens';
 import { ServiceCard } from '@/components/Services';
 import { Icon, PillLink, waConsult } from '@/components/ui';
 import { WhatsAppFloat } from '@/components/WhatsAppFloat';
+import { articlesFor } from '@/lib/articles';
 import { serviceJsonLd } from '@/lib/seo';
 import { SERVICE_PAGES, getService, serviceHref } from '@/lib/services';
 import { PLANS, STEPS } from '@/lib/site';
@@ -46,6 +48,7 @@ export default async function ServicePage({ params }: Props) {
   const screen = SCREENS[s.screen];
   const Desk = screen.desktop;
   const Mob = screen.mobile;
+  const guides = articlesFor(s.slug).slice(0, 3);
   const related = s.related.map(getService).filter((r): r is NonNullable<typeof r> => Boolean(r));
   const priceLabel = plan ? `${plan.prefix ? 'Mulai ' : ''}Rp ${plan.price}` : 'Sesuai ruang lingkup';
   const timeLabel = plan ? plan.time : 'Disepakati setelah konsultasi';
@@ -228,6 +231,24 @@ export default async function ServicePage({ params }: Props) {
             </div>
           </div>
         </section>
+
+        {guides.length > 0 && (
+          <section className="section bg-cream">
+            <div className="container-x">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 className="t-h2 text-ink">Panduan sebelum memutuskan</h2>
+                <Link href="/artikel" className="text-[15px] font-semibold text-forest hover:underline">
+                  Semua artikel
+                </Link>
+              </div>
+              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {guides.map((a) => (
+                  <ArticleCard key={a.slug} a={a} />
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <CtaBand topic={s.name} title={`Siap membuat ${s.name} untuk bisnis Anda?`} />
       </main>

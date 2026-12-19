@@ -30,6 +30,18 @@ Teks beranda, harga paket, layanan tambahan, komponen, ketentuan, FAQ, dan nomor
 
 Logo ada di `public/brand/`, ikon tab di `src/app/icon.png` dan `src/app/apple-icon.png`, dan screenshot portofolio KASIRA di `public/work/`.
 
+## Portofolio
+
+Halaman `/portofolio` menampilkan KASIRA (proyek nyata) dan 20 demo yang bisa dicoba langsung di `/portofolio/<slug>`: 8 landing page, 6 sistem dashboard, dan 6 aplikasi mobile. Semua demo responsif dan dwibahasa (Indonesia dan Inggris, tombol ID/EN di bilah bawah, atau tambahkan `?lang=en`). Nama brand, orang, dan angka di dalam demo adalah ilustrasi, dan halaman demo diberi `noindex`.
+
+| Yang diubah | Lokasi |
+| --- | --- |
+| Daftar karya (nama, kategori, ringkasan, fitur) | `PROJECTS` di `src/lib/portfolio.ts` |
+| Isi tiap demo | `src/demos/<slug>.tsx` (teks ada di objek `C` dengan kunci `id` dan `en`) |
+| Kerangka dashboard dan rangka ponsel | `src/components/portfolio/system-kit.tsx` dan `app-kit.tsx` |
+| Foto (Unsplash) dan ikon | `src/components/portfolio/kit.tsx` |
+| Foto sampul kartu | field `cover` di `PROJECTS` |
+
 ## Deploy
 
 Siap di-deploy ke Vercel. Isi variabel lingkungan di Vercel (Project > Settings > Environment Variables) sesuai `.env.example`. `NEXT_PUBLIC_SITE_URL` default-nya `https://queendev.my.id`.
