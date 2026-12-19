@@ -30,9 +30,31 @@ Teks beranda, harga paket, layanan tambahan, komponen, ketentuan, FAQ, dan nomor
 
 Logo ada di `public/brand/`, ikon tab di `src/app/icon.png` dan `src/app/apple-icon.png`, dan screenshot portofolio KASIRA di `public/work/`.
 
+## Dua bahasa
+
+Seluruh situs tersedia dalam bahasa Indonesia dan Inggris. Bahasa Indonesia memakai alamat asli, bahasa Inggris ada di bawah `/en` dengan nama bagian berbahasa Inggris. Tombol ID/EN di menu membuka halaman yang sama dalam bahasa lain.
+
+| Indonesia | Inggris |
+| --- | --- |
+| `/` | `/en` |
+| `/layanan/<slug>` | `/en/services/<slug>` |
+| `/artikel/<slug>` | `/en/articles/<slug>` |
+| `/portofolio`, `/portofolio/kasira`, `/portofolio/<slug>` | `/en/portfolio`, `/en/portfolio/kasira`, `/en/portfolio/<slug>` |
+
+| Yang diubah | Lokasi |
+| --- | --- |
+| Aturan alamat dan tombol bahasa | `src/lib/i18n.ts` (`href(lang, path)` mengubah alamat Indonesia ke alamat bahasa yang diminta) |
+| Teks beranda versi Inggris (slide, paket, komponen, proses, ketentuan, FAQ) | `src/lib/site-en.ts` |
+| Halaman layanan versi Inggris | `src/lib/services-en.ts` |
+| Artikel versi Inggris | `src/lib/articles-en.ts` |
+| Teks kecil di tiap komponen (judul bagian, tombol) | objek `COPY` atau `T` dengan kunci `id` dan `en` di komponen itu |
+| Isi halaman (dipakai rute ID dan EN) | `src/views/` |
+
+Tampilan contoh di dalam bingkai laptop dan ponsel (beranda dan halaman layanan) tetap berbahasa Indonesia.
+
 ## Portofolio
 
-Halaman `/portofolio` menampilkan KASIRA (proyek nyata) dan 20 demo yang bisa dicoba langsung di `/portofolio/<slug>`: 8 landing page, 6 sistem dashboard, dan 6 aplikasi mobile. Semua demo responsif dan dwibahasa (Indonesia dan Inggris, tombol ID/EN di bilah bawah, atau tambahkan `?lang=en`). Nama brand, orang, dan angka di dalam demo adalah ilustrasi, dan halaman demo diberi `noindex`.
+Halaman `/portofolio` menampilkan KASIRA (proyek nyata) dan 20 demo yang bisa dicoba langsung di `/portofolio/<slug>`: 8 landing page, 6 sistem dashboard, dan 6 aplikasi mobile. Semua karya responsif dan dwibahasa: versi Inggris ada di `/en/portfolio/<slug>` (tombol ID/EN di bilah bawah; link lama dengan `?lang=en` diarahkan ke sana). Nama brand, orang, dan angka di dalam demo adalah ilustrasi, dan halaman demo diberi `noindex`.
 
 | Yang diubah | Lokasi |
 | --- | --- |

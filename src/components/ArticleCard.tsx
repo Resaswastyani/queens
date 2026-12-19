@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { articleHref, formatDate, type Article } from '@/lib/articles';
+import { articleHref, formatDateIn, type LocalArticle } from '@/lib/articles';
+import { href, type Lang } from '@/lib/i18n';
 import { Icon } from './ui';
 
 /** Kartu ringkas artikel untuk daftar artikel dan artikel terkait. */
-export function ArticleCard({ a, dark = false }: { a: Article; dark?: boolean }) {
+export function ArticleCard({ a, dark = false, lang = 'id' }: { a: LocalArticle; dark?: boolean; lang?: Lang }) {
   return (
     <Link
-      href={articleHref(a.slug)}
+      href={href(lang, articleHref(a.slug))}
       className={`group flex h-full flex-col rounded-[24px] border p-6 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 sm:p-7 ${
         dark
           ? 'border-white/10 bg-white/[0.04] text-white hover:border-white/25'
@@ -20,7 +21,7 @@ export function ArticleCard({ a, dark = false }: { a: Article; dark?: boolean })
       <p className={`mt-3 line-clamp-3 text-[15px] leading-relaxed ${dark ? 'text-white/65' : 'text-muted'}`}>{a.description}</p>
       <span className={`mt-auto flex items-center justify-between pt-6 text-[13.5px] ${dark ? 'text-white/55' : 'text-muted'}`}>
         <span>
-          {formatDate(a.published)} · {a.minutes} menit baca
+          {formatDateIn(lang, a.published)} · {a.minutes} {lang === 'en' ? 'min read' : 'menit baca'}
         </span>
         <span
           className={`grid h-9 w-9 place-items-center rounded-full transition-colors ${

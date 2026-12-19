@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Anton, Plus_Jakarta_Sans } from 'next/font/google';
 import { Analytics } from '@/components/Analytics';
+import { HtmlLang } from '@/components/HtmlLang';
 import { SEO_KEYWORDS, SEO_TITLE, SITE_URL, VERIFICATION } from '@/lib/seo';
 import { SITE } from '@/lib/site';
 import './globals.css';
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Analytics />
+        <HtmlLang />
       </body>
     </html>
   );

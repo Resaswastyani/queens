@@ -8,10 +8,10 @@ function Spark() {
   );
 }
 
-export function Marquee() {
+export function Marquee({ lang = 'id' }: { lang?: 'id' | 'en' }) {
   const row = [...TECH, ...TECH];
   return (
-    <section aria-label="Teknologi yang kami gunakan" className="relative overflow-hidden border-y border-line bg-paper py-6 sm:py-8">
+    <section aria-label={lang === 'en' ? 'Technology we use' : 'Teknologi yang kami gunakan'} className="relative overflow-hidden border-y border-line bg-paper py-6 sm:py-8">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-paper to-transparent sm:w-32" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-paper to-transparent sm:w-32" />
       <div className="marquee flex w-max items-center gap-8 sm:gap-12">

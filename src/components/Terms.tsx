@@ -1,15 +1,23 @@
-import { TERMS } from '@/lib/site';
+import type { Lang } from '@/lib/i18n';
+import { content } from '@/lib/site';
 import { Reveal } from './Reveal';
 import { SectionHead } from './ui';
 
-export function Terms() {
+const COPY = {
+  id: { label: 'Ketentuan', title: 'Ketentuan kerja sama yang adil', text: 'Kami tulis di depan supaya tidak ada salah paham di tengah jalan. Detail final tercantum di surat penawaran.' },
+  en: { label: 'Terms', title: 'Fair terms of working together', text: 'We put them up front so there are no misunderstandings along the way. Final details are in the written quote.' },
+};
+
+export function Terms({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
+  const TERMS = content(lang).TERMS;
   return (
     <section id="ketentuan" className="section bg-cream">
       <div className="container-x">
         <SectionHead
-          label="Ketentuan"
-          title="Ketentuan kerja sama yang adil"
-          text="Kami tulis di depan supaya tidak ada salah paham di tengah jalan. Detail final tercantum di surat penawaran."
+          label={c.label}
+          title={c.title}
+          text={c.text}
         />
         <ol className="mt-10 grid gap-x-12 md:grid-cols-2">
           {TERMS.map((t, i) => (

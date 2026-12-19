@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion, useAnimationFrame, useMotionValue, type MotionValue } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SLIDES, type Slide } from '@/lib/site';
+import type { Lang } from '@/lib/i18n';
+import { content, type Slide } from '@/lib/site';
 import { Laptop, Phone } from './devices';
 import { SCREENS } from './screens';
 import { Icon, PillLink, waConsult } from './ui';
@@ -10,22 +11,51 @@ import { Icon, PillLink, waConsult } from './ui';
 const DURATION = 6500;
 const EASE = [0.16, 1, 0.3, 1] as const;
 
-const LABELS: Record<string, string> = {
-  landing: 'Landing Page',
-  company: 'Company Profile',
-  shop: 'Toko Online',
-  kasir: 'Aplikasi Kasir',
-  hris: 'HRIS & Absensi',
-  dashboard: 'Dashboard & CRM',
-};
-
-const CHIPS: Record<string, [string, string]> = {
-  landing: ['Tombol WhatsApp', 'Cepat dibuka'],
-  company: ['Panel admin', 'SEO on page'],
-  shop: ['QRIS dan transfer', 'Cek ongkir'],
-  kasir: ['Scan barcode', 'Cetak struk'],
-  hris: ['Absen lokasi', 'Slip gaji'],
-  dashboard: ['Laporan langsung', 'Export Excel'],
+const COPY = {
+  id: {
+    labels: { landing: 'Landing Page', company: 'Company Profile', shop: 'Toko Online', kasir: 'Aplikasi Kasir', hris: 'HRIS & Absensi', dashboard: 'Dashboard & CRM' } as Record<string, string>,
+    chips: {
+      landing: ['Tombol WhatsApp', 'Cepat dibuka'],
+      company: ['Panel admin', 'SEO on page'],
+      shop: ['QRIS dan transfer', 'Cek ongkir'],
+      kasir: ['Scan barcode', 'Cetak struk'],
+      hris: ['Absen lokasi', 'Slip gaji'],
+      dashboard: ['Laporan langsung', 'Export Excel'],
+    } as Record<string, [string, string]>,
+    h1: 'Jasa pembuatan website dan aplikasi',
+    consult: 'Konsultasi gratis',
+    from: 'mulai',
+    plan: 'paket',
+    fromBadge: (b: string) => `Mulai ${b}`,
+    seePlans: 'Lihat paket',
+    region: 'Layanan Queensdev',
+    pick: 'Pilih layanan',
+    prev: 'Slide sebelumnya',
+    next: 'Slide berikutnya',
+    live: (i: number, n: number, l: string) => `Slide ${i} dari ${n}: ${l}`,
+  },
+  en: {
+    labels: { landing: 'Landing Page', company: 'Company Profile', shop: 'Online Store', kasir: 'Point of Sale', hris: 'HRIS & Attendance', dashboard: 'Dashboard & CRM' } as Record<string, string>,
+    chips: {
+      landing: ['WhatsApp button', 'Loads fast'],
+      company: ['Admin panel', 'On-page SEO'],
+      shop: ['QRIS and transfer', 'Shipping rates'],
+      kasir: ['Barcode scan', 'Print receipts'],
+      hris: ['Location check-in', 'Payslips'],
+      dashboard: ['Live reports', 'Excel export'],
+    } as Record<string, [string, string]>,
+    h1: 'Website and app development',
+    consult: 'Free consultation',
+    from: 'from',
+    plan: 'plan',
+    fromBadge: (b: string) => `From ${b}`,
+    seePlans: 'See plans',
+    region: 'Queensdev services',
+    pick: 'Choose a service',
+    prev: 'Previous slide',
+    next: 'Next slide',
+    live: (i: number, n: number, l: string) => `Slide ${i} of ${n}: ${l}`,
+  },
 };
 
 function isDark(hex: string) {
@@ -129,7 +159,11 @@ function Segment({ active, done, progress }: { active: boolean; done: boolean; p
   );
 }
 
-export function Hero() {
+export function Hero({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
+  const SLIDES = content(lang).SLIDES;
+  const LABELS = c.labels;
+  const CHIPS = c.chips;
   const [index, setIndex] = useState(0);
   const [dir, setDir] = useState(1);
   const [running, setRunning] = useState(true);
@@ -194,7 +228,7 @@ export function Hero() {
       id="top"
       ref={ref}
       aria-roledescription="carousel"
-      aria-label="Layanan Queensdev"
+      aria-label={c.region}
       onKeyDown={onKey}
       animate={{ backgroundColor: slide.bg, color: slide.ink }}
       initial={false}
@@ -289,7 +323,7 @@ export function Hero() {
                     </text>
                   </svg>
                   <span>
-                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] opacity-60">{slide.badge.startsWith('Rp') ? 'mulai' : 'paket'}</span>
+                    <span className="block text-[10px] font-bold uppercase tracking-[0.14em] opacity-60">{slide.badge.startsWith('Rp') ? c.from : c.plan}</span>
                     <span className="display block text-[25px] leading-none">{slide.badge}</span>
                   </span>
                 </motion.div>
@@ -302,7 +336,7 @@ export function Hero() {
             <div>
               <h1 className="eyebrow flex items-center gap-2 opacity-70">
                 <span className="h-1.5 w-1.5 rounded-full bg-current" />
-                Jasa pembuatan website dan aplikasi
+                {c.h1}
               </h1>
               <div className="relative mt-3 overflow-hidden">
                 <AnimatePresence mode="wait" initial={false}>
@@ -335,12 +369,12 @@ export function Hero() {
                 </motion.p>
               </AnimatePresence>
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <PillLink href={waConsult(LABELS[slide.id])} external tone={dark ? 'lime' : 'dark'}>
-                  Konsultasi gratis
+                <PillLink href={waConsult(LABELS[slide.id], lang)} external tone={dark ? 'lime' : 'dark'}>
+                  {c.consult}
                 </PillLink>
                 <a href="#harga" className="group inline-flex items-center gap-2 text-[14px] font-semibold">
-                  <span className="xl:hidden">{slide.badge.startsWith('Rp') ? `Mulai ${slide.badge}` : 'Lihat paket'}</span>
-                  <span className="hidden xl:inline">Lihat paket</span>
+                  <span className="xl:hidden">{slide.badge.startsWith('Rp') ? c.fromBadge(slide.badge) : c.seePlans}</span>
+                  <span className="hidden xl:inline">{c.seePlans}</span>
                   <Icon name="arrowUpRight" size={16} stroke={2} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>
@@ -348,7 +382,7 @@ export function Hero() {
           </div>
 
           {/* daftar slide vertikal */}
-          <ol className="absolute right-0 top-[4%] z-30 hidden w-[190px] xl:block" aria-label="Pilih layanan">
+          <ol className="absolute right-0 top-[4%] z-30 hidden w-[190px] xl:block" aria-label={c.pick}>
             {SLIDES.map((s, i) => (
               <li key={s.id}>
                 <button
@@ -371,7 +405,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Slide sebelumnya"
+              aria-label={c.prev}
               className="grid h-11 w-11 place-items-center rounded-full border border-current/25 transition-colors hover:bg-current/10"
             >
               <Icon name="arrow" size={17} stroke={2} className="rotate-180" />
@@ -379,7 +413,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Slide berikutnya"
+              aria-label={c.next}
               className="grid h-11 w-11 place-items-center rounded-full border border-current/25 transition-colors hover:bg-current/10"
             >
               <Icon name="arrow" size={17} stroke={2} />
@@ -395,7 +429,7 @@ export function Hero() {
             ))}
           </div>
           <span className="sr-only" aria-live="polite">
-            {`Slide ${index + 1} dari ${n}: ${LABELS[slide.id]}`}
+            {c.live(index + 1, n, LABELS[slide.id])}
           </span>
         </div>
       </div>

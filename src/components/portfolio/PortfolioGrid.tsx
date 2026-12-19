@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { CATEGORIES, CATEGORY_SHORT, PROJECTS, portfolioHref, shotSrc, type Category } from '@/lib/portfolio';
+import { href } from '@/lib/i18n';
 import { LangSwitch, useLang } from './i18n';
 import { Ic } from './kit';
 
@@ -66,7 +67,7 @@ export function PortfolioGrid() {
       </div>
 
       {/* proyek nyata */}
-      <Link href="/portofolio/kasira" className="group mt-12 grid overflow-hidden rounded-[28px] bg-forest text-white md:grid-cols-[1fr_1.1fr]">
+      <Link href={href(lang, '/portofolio/kasira')} className="group mt-12 grid overflow-hidden rounded-[28px] bg-forest text-white md:grid-cols-[1fr_1.1fr]">
         <div className="flex flex-col p-7 sm:p-10">
           <span className="w-fit rounded-full bg-lime px-3 py-1.5 text-[12.5px] font-semibold text-forest">{t.featured}</span>
           <h2 className="mt-5 text-[clamp(26px,3vw,38px)] font-semibold leading-[1.1] tracking-[-0.02em]">{t.kasiraT}</h2>
@@ -106,7 +107,7 @@ export function PortfolioGrid() {
         <AnimatePresence mode="popLayout">
           {list.map((p) => (
             <motion.li key={p.slug} layout initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.35 }}>
-              <Link href={`${portfolioHref(p.slug)}${lang === 'en' ? '?lang=en' : ''}`} className="group block">
+              <Link href={href(lang, portfolioHref(p.slug))} className="group block">
                 <div className="relative aspect-[16/11] overflow-hidden rounded-[22px] ring-1 ring-black/5" style={{ background: p.bg }}>
                   <Image
                     src={shotSrc(p.slug, lang)}

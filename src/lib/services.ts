@@ -1,6 +1,9 @@
 // Isi halaman /layanan/[slug]. Setiap halaman menargetkan satu kata kunci utama
 // ("jasa pembuatan ...") supaya Google punya halaman yang tepat untuk setiap pencarian.
 
+import type { Lang } from './i18n';
+import { SERVICE_GROUPS_EN, SERVICE_TEXT_EN } from './services-en';
+
 export type ServiceGroup = 'website' | 'aplikasi';
 
 export type ServicePage = {
@@ -520,4 +523,24 @@ export function getService(slug: string) {
 
 export function servicesIn(group: ServiceGroup) {
   return SERVICE_PAGES.filter((s) => s.group === group);
+}
+
+/* ---------- Dua bahasa ---------- */
+
+const SERVICE_PAGES_EN: ServicePage[] = SERVICE_PAGES.map((s) => ({ ...s, ...SERVICE_TEXT_EN[s.slug] }));
+
+export function servicesFor(lang: Lang) {
+  return lang === 'en' ? SERVICE_PAGES_EN : SERVICE_PAGES;
+}
+
+export function getServiceIn(lang: Lang, slug: string) {
+  return servicesFor(lang).find((s) => s.slug === slug);
+}
+
+export function servicesInLang(lang: Lang, group: ServiceGroup) {
+  return servicesFor(lang).filter((s) => s.group === group);
+}
+
+export function serviceGroups(lang: Lang) {
+  return lang === 'en' ? SERVICE_GROUPS.map((g) => ({ ...g, ...SERVICE_GROUPS_EN[g.id] })) : SERVICE_GROUPS;
 }
