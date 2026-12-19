@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Laptop, Phone } from './devices';
@@ -159,6 +160,9 @@ export function CaseStudy() {
                   </span>
                   Lihat preview KASIRA
                 </button>
+                <Link href="/portofolio/kasira" className="text-[14px] font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime">
+                  Baca studi kasus
+                </Link>
               </div>
             </div>
 

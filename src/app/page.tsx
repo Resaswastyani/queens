@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Includes } from '@/components/Includes';
 import { JsonLd } from '@/components/JsonLd';
+import { LatestArticles } from '@/components/LatestArticles';
 import { LaptopStory } from '@/components/LaptopStory';
 import { Marquee } from '@/components/Marquee';
 import { Nav } from '@/components/Nav';
@@ -36,6 +37,7 @@ export default function Home() {
         <Process />
         <Terms />
         <Faq />
+        <LatestArticles />
         <FinalCta />
       </main>
       <Footer />

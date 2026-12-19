@@ -22,6 +22,7 @@ export const NAV = [
   { href: '/#harga', label: 'Harga' },
   { href: '/#proses', label: 'Proses' },
   { href: '/#faq', label: 'FAQ' },
+  { href: '/artikel', label: 'Artikel' },
 ];
 
 /* ---------- Hero: satu slide per jenis layanan (gaya carousel warna) ---------- */

@@ -3,7 +3,7 @@ import { SERVICE_GROUPS, serviceHref, servicesIn } from '@/lib/services';
 import { NAV, SITE } from '@/lib/site';
 import { Logo, WhatsAppGlyph, waConsult } from './ui';
 
-const COMPANY = [...NAV, { href: '/#ketentuan', label: 'Ketentuan' }, { href: '/layanan', label: 'Semua layanan' }];
+const COMPANY = [...NAV, { href: '/#ketentuan', label: 'Ketentuan' }, { href: '/layanan', label: 'Semua layanan' }, { href: '/portofolio/kasira', label: 'Studi kasus KASIRA' }];
 
 export function Footer() {
   const year = new Date().getFullYear();

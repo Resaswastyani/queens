@@ -1,4 +1,5 @@
 import { FAQ, PLANS, SITE } from './site';
+import { ARTICLES, articleHref, type Article } from './articles';
 import { SERVICE_PAGES, serviceHref, type ServicePage } from './services';
 
 /** Alamat publik website. Bisa diganti lewat NEXT_PUBLIC_SITE_URL (misalnya di Vercel). */
@@ -223,6 +224,116 @@ export function serviceJsonLd(s: ServicePage) {
         { name: s.name, path },
       ]),
       faqPage(`${url}#faq`, s.faq),
+    ],
+  };
+}
+
+function publisher() {
+  return { '@id': ORG_ID };
+}
+
+/** Data terstruktur halaman daftar artikel. */
+export function articlesIndexJsonLd() {
+  const url = `${SITE_URL}/artikel`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(),
+      {
+        '@type': 'Blog',
+        '@id': `${url}#blog`,
+        url,
+        name: `Artikel ${SITE.name}: panduan website dan aplikasi bisnis`,
+        inLanguage: 'id-ID',
+        isPartOf: { '@id': WEBSITE_ID },
+        publisher: publisher(),
+        blogPost: ARTICLES.map((a) => ({
+          '@type': 'BlogPosting',
+          headline: a.h1,
+          url: `${SITE_URL}${articleHref(a.slug)}`,
+          datePublished: a.published,
+          dateModified: a.updated,
+        })),
+      },
+      breadcrumb([
+        { name: 'Beranda', path: '/' },
+        { name: 'Artikel', path: '/artikel' },
+      ]),
+    ],
+  };
+}
+
+/** Data terstruktur satu artikel. */
+export function articleJsonLd(a: Article) {
+  const path = articleHref(a.slug);
+  const url = `${SITE_URL}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(),
+      {
+        '@type': 'BlogPosting',
+        '@id': `${url}#article`,
+        headline: a.h1,
+        description: a.description,
+        url,
+        mainEntityOfPage: url,
+        image: `${SITE_URL}/opengraph-image`,
+        datePublished: `${a.published}T08:00:00+07:00`,
+        dateModified: `${a.updated}T08:00:00+07:00`,
+        inLanguage: 'id-ID',
+        keywords: a.keywords.join(', '),
+        articleSection: a.category,
+        timeRequired: `PT${a.minutes}M`,
+        author: { '@type': 'Organization', name: `Tim ${SITE.name}`, url: SITE_URL },
+        publisher: publisher(),
+        isPartOf: { '@id': `${SITE_URL}/artikel#blog` },
+      },
+      breadcrumb([
+        { name: 'Beranda', path: '/' },
+        { name: 'Artikel', path: '/artikel' },
+        { name: a.h1, path },
+      ]),
+      faqPage(`${url}#faq`, a.faq),
+    ],
+  };
+}
+
+/** Data terstruktur studi kasus KASIRA. */
+export function kasiraJsonLd() {
+  const path = '/portofolio/kasira';
+  const url = `${SITE_URL}${path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(),
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: 'Studi kasus KASIRA: aplikasi kasir untuk toko modern',
+        inLanguage: 'id-ID',
+        isPartOf: { '@id': WEBSITE_ID },
+        about: { '@id': `${url}#app` },
+        primaryImageOfPage: `${SITE_URL}/work/kasira1.webp`,
+      },
+      {
+        // CreativeWork, bukan SoftwareApplication: tipe itu mewajibkan rating dan harga
+        // di Google, dan tanpa keduanya Search Console akan menandainya error.
+        '@type': 'CreativeWork',
+        '@id': `${url}#app`,
+        name: 'KASIRA',
+        genre: 'Aplikasi kasir (point of sale) berbasis web',
+        inLanguage: 'id-ID',
+        description: 'Aplikasi kasir (point of sale) untuk toko modern: scan barcode, struk thermal, stok otomatis, riwayat transaksi, dan laporan penjualan.',
+        image: [1, 2, 3, 4, 5, 6, 8, 9].map((n) => `${SITE_URL}/work/kasira${n}.webp`),
+        creator: { '@id': ORG_ID },
+      },
+      breadcrumb([
+        { name: 'Beranda', path: '/' },
+        { name: 'Portofolio', path: '/#portofolio' },
+        { name: 'KASIRA', path },
+      ]),
     ],
   };
 }
