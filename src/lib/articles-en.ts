@@ -1,0 +1,323 @@
+// Teks bahasa Inggris untuk artikel. Tanggal, durasi baca, dan layanan terkait diambil
+// dari ARTICLES di articles.ts lewat articlesIn('en'). Link di dalam teks tetap memakai
+// alamat Indonesia; ArticleBody menerjemahkannya ke /en/... saat menampilkan.
+import type { Article } from './articles';
+
+export type ArticleText = Pick<Article, 'title' | 'description' | 'h1' | 'lead' | 'keywords' | 'body' | 'faq'> & { category: string };
+
+export const ARTICLE_TEXT_EN: Record<string, ArticleText> = {
+  'biaya-pembuatan-website': {
+    category: 'Pricing',
+    title: 'Website Development Cost in 2026: A Full Price Breakdown',
+    description:
+      'How much does a website cost in 2026? A breakdown of prices for landing pages, company profiles, online stores, and apps, plus the yearly costs people forget.',
+    h1: 'Website development cost in 2026: a full breakdown and how to calculate it',
+    lead: 'Website development can cost anywhere from one million to tens of millions of rupiah. The gap is not random. This article explains where those numbers come from, so you can set a sensible budget and avoid surprises along the way.',
+    keywords: ['website development cost', 'website price', 'web design cost Indonesia', 'company profile website cost', 'online store cost'],
+    body: [
+      { type: 'h2', text: 'Cost ranges by type of website' },
+      { type: 'p', text: 'The biggest factor in the price is the type of website you need. The more pages and features to build, the longer the work takes and the higher the cost. Here are typical ranges in the Indonesian market for websites built by a professional studio rather than a ready-made template.' },
+      {
+        type: 'table',
+        head: ['Type of website', 'Typical range', 'Timeline', 'Best for'],
+        rows: [
+          ['Landing page', 'Rp 1.5 to 5 million', '1 to 2 weeks', 'Promoting one product, ads, launches'],
+          ['Company profile', 'Rp 3 to 10 million', '2 to 3 weeks', 'Companies, professional services, small businesses that want to look credible'],
+          ['Online store', 'Rp 6 to 25 million', '4 to 6 weeks', 'Businesses that want to take their own orders and payments'],
+          ['Web app or system', 'From Rp 12 million', '1 to 3 months', 'Point of sale, HRIS, CRM, dashboards, and internal processes'],
+        ],
+      },
+      { type: 'p', text: 'At Queensdev, the [landing page](/layanan/jasa-pembuatan-landing-page) plan starts at Rp 1.5 million, [company profile](/layanan/jasa-pembuatan-website-company-profile) at Rp 3.5 million, [online store](/layanan/jasa-pembuatan-toko-online) at Rp 6.5 million, and business apps from Rp 12 million. Every website plan includes a domain and hosting for the first year.' },
+      { type: 'h2', text: 'What makes up the price of a website' },
+      { type: 'p', text: 'A single quote is usually made up of several parts. Knowing them helps you compare quotes from different studios fairly.' },
+      {
+        type: 'list',
+        items: [
+          '**Domain**, the website address such as yourbusiness.com or yourbusiness.id. Paid yearly, usually a few hundred thousand rupiah.',
+          '**Hosting**, the server where the website lives. For a small business website, it costs a few hundred thousand to around a million a year.',
+          '**Design**, from the page structure and how it looks on phones and laptops to the colours and typography that suit your brand.',
+          '**Development**, building the website so it is fast, secure, and manageable. This is the largest share for online stores and apps.',
+          '**Content**, meaning text, photos, and video. If you don’t have it yet, content writing can be an extra cost.',
+          '**Maintenance**, such as updates, backups, and fixes after the website goes live.',
+        ],
+      },
+      { type: 'h2', text: 'What pushes the price up or down' },
+      { type: 'h3', text: '1. Number of pages' },
+      { type: 'p', text: 'A landing page is one long page, while a company profile usually has a home page, about us, services, portfolio, articles, and contact. Every extra page means extra design and content.' },
+      { type: 'h3', text: '2. Special features' },
+      { type: 'p', text: 'A simple form adds little to the cost. Online payments, automatic shipping rates, member logins, or integrations with other systems are different. Features like these take longer to build and test.' },
+      { type: 'h3', text: '3. Custom design or a template' },
+      { type: 'p', text: 'Templates are cheaper because the look is ready-made, but your site may resemble hundreds of others. A custom design is made for your brand, so it is easier for prospective customers to recognise and trust.' },
+      { type: 'h3', text: '4. Who prepares the content' },
+      { type: 'p', text: 'Projects are most often delayed while waiting for text and photos from the client. If the studio writes clear, SEO-friendly content for you, the cost goes up, but the website goes live sooner and is easier to find on Google.' },
+      { type: 'h2', text: 'Yearly costs after the website is live' },
+      { type: 'p', text: 'Many business owners only count the build cost and are surprised when the second-year bill arrives. Budget for:' },
+      {
+        type: 'list',
+        items: [
+          'Domain renewal every year.',
+          'Hosting renewal every year.',
+          'Monthly maintenance if you don’t have your own technical team. At Queensdev it costs Rp 350,000 a month for content updates, backups, monitoring, and small fixes.',
+        ],
+      },
+      { type: 'note', text: 'Make sure the domain is registered in your business’s name, not the developer’s. That way you stay in full control if you ever want to switch vendors.' },
+      { type: 'h2', text: 'How to save without cutting quality' },
+      {
+        type: 'list',
+        items: [
+          'Start with what you really need. Many businesses can begin with a landing page and move up to a company profile once it is clear what customers look for most.',
+          'Prepare content early: logo, product photos, list of services, and contact details. The project moves faster with fewer revisions.',
+          'Ask for the scope in writing. A clear quote prevents unexpected extra costs.',
+          'Compare what each package includes, not just the price. Warranty, revisions, domain, hosting, and admin training all have value.',
+        ],
+      },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'The cost of a website depends on its type, number of pages, features, design, and content. Count the yearly costs too so your budget holds. If you want an exact figure for your needs, see [Queensdev’s pricing](/#harga) or tell us what you need in a free consultation.' },
+    ],
+    faq: [
+      { q: 'How much does a simple website cost?', a: 'A simple website such as a landing page usually starts at Rp 1.5 million. At Queensdev that price already includes the domain and hosting for the first year.' },
+      { q: 'Why do website prices vary so much?', a: 'The difference comes from the number of pages, the features, custom design versus a template, who prepares the content, and the service after launch such as warranty and maintenance.' },
+      { q: 'Which costs do I pay every year?', a: 'Domain and hosting renewals. If you want the website kept up to date without the hassle, add a monthly maintenance fee.' },
+    ],
+  },
+  'cara-memilih-jasa-pembuatan-website': {
+    category: 'Guide',
+    title: 'How to Choose a Web Developer: 9 Things to Check',
+    description:
+      'A guide to choosing the right website developer: check the portfolio, clear pricing, domain ownership, warranty, and the red flags to avoid.',
+    h1: 'How to choose a web developer: 9 things to check before you pay',
+    lead: 'Choosing the wrong website developer can waste money, time, and your business’s reputation. Use these nine points as a checklist before you sign a quote or pay a deposit.',
+    keywords: ['website development services', 'how to choose a web developer', 'reliable web developer', 'tips for hiring a web developer'],
+    body: [
+      { type: 'h2', text: '1. A portfolio you can open, not just pictures' },
+      { type: 'p', text: 'Ask for examples of projects the studio actually built. Better still if you can try the app itself, like the [KASIRA case study](/portofolio/kasira) we built from scratch. Check whether the style suits your business and whether the website stays tidy on a phone.' },
+      { type: 'h2', text: '2. Price and scope in writing' },
+      { type: 'p', text: 'A good quote states the number of pages, features, revisions, the timeline, and what is not included. Avoid agreements made only in chat without details, because that is where extra costs tend to appear.' },
+      { type: 'h2', text: '3. The domain and access belong to you' },
+      { type: 'p', text: 'The domain should be registered in your business’s name. Make sure you also get admin access and, for a custom website, a copy of the source code. This protects you if you ever want to switch vendors.' },
+      { type: 'h2', text: '4. Mobile layout and speed' },
+      { type: 'p', text: 'Most visitors to business websites in Indonesia arrive on a phone. A website that is slow or messy on a small screen gets abandoned before visitors read your offer. Ask how the studio tests speed and layout across devices.' },
+      { type: 'h2', text: '5. Basic SEO is included' },
+      { type: 'p', text: 'A good website that doesn’t appear on Google loses many prospective customers. At a minimum, the studio should set up page titles and descriptions, a correct heading structure, a sitemap, structured data, and registration with Google Search Console.' },
+      { type: 'h2', text: '6. Clear warranty and revisions' },
+      { type: 'p', text: 'Ask how many revisions are included and how long the bug-fix warranty lasts after handover. At Queensdev, the bug-fix warranty covers 30 days for websites and 3 months for apps.' },
+      { type: 'h2', text: '7. Fast, clear communication' },
+      { type: 'p', text: 'Notice how they reply to your first message. A studio that explains things in plain language, gives a clear schedule, and reports progress regularly is usually more organised on the project too.' },
+      { type: 'h2', text: '8. A fair payment schedule' },
+      { type: 'p', text: 'The usual arrangement is a deposit up front and the balance once the website is finished and you approve it. Be careful if you are asked to pay in full before seeing any design or progress.' },
+      { type: 'h2', text: '9. Support after launch' },
+      { type: 'p', text: 'A website needs updating as the business grows. Ask whether monthly maintenance and admin training are available, and what it costs to add pages or features later.' },
+      { type: 'h2', text: 'Red flags to avoid' },
+      {
+        type: 'list',
+        items: [
+          'A very low price with no breakdown of what you get.',
+          'Promises of the first page of Google within days.',
+          'Unwilling to register the domain in your name.',
+          'No portfolio you can check.',
+          'No contract or written quote.',
+        ],
+      },
+      { type: 'h2', text: 'Questions to send a prospective vendor' },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          'What does this price include, and what doesn’t it include?',
+          'How long will it take, and how many revisions are included?',
+          'Whose name will the domain be registered in?',
+          'Does the website include basic SEO and Google registration?',
+          'How long is the warranty, and what happens if there is a bug after that?',
+        ],
+      },
+      { type: 'p', text: 'You can ask us all of the questions above too. See [Queensdev’s plans and what they include](/#harga), or start from the [list of services](/layanan) to see which fits best.' },
+    ],
+    faq: [
+      { q: 'Should I hire a web developer or build it myself with a template?', a: 'Templates are fine for trying things out or personal use. For a business that wants to look credible, be found on Google, and grow, a professional developer usually saves time and produces a cleaner result.' },
+      { q: 'Can a web developer guarantee the first page of Google?', a: 'Nobody can guarantee a specific Google ranking. What can be guaranteed is a sound SEO foundation: page structure, speed, relevant content, and registration with Google Search Console.' },
+    ],
+  },
+  'landing-page-vs-company-profile': {
+    category: 'Guide',
+    title: 'Landing Page vs Company Profile: Which Do You Need?',
+    description:
+      'What is the difference between a landing page and a company profile website? Compare goals, number of pages, price, and timeline, then pick the best fit for your business.',
+    h1: 'Landing page vs company profile website: the difference and which one you need',
+    lead: 'These are the two types of website business owners ask about most when they first go online. Both matter, but they serve different goals. Choosing the right one from the start makes your budget go further.',
+    keywords: ['what is a landing page', 'landing page vs website', 'company profile website', 'landing page vs company profile'],
+    body: [
+      { type: 'h2', text: 'What is a landing page?' },
+      { type: 'p', text: 'A landing page is a single page designed for one goal, such as getting visitors to contact you on WhatsApp, sign up for an event, or buy one product. Everything on the page leads to one action button, which makes it ideal for ads and promotional campaigns.' },
+      { type: 'h2', text: 'What is a company profile website?' },
+      { type: 'p', text: 'A company profile website has several pages that introduce the business in full: who you are, the services you offer, proof of your work, articles, and how to get in touch. Its aim is to build trust, especially with prospective clients who compare several providers before deciding.' },
+      { type: 'h2', text: 'A quick comparison' },
+      {
+        type: 'table',
+        head: ['', 'Landing page', 'Company profile'],
+        rows: [
+          ['Main goal', 'One action: chat, sign up, or buy', 'Build trust and explain the business'],
+          ['Number of pages', 'One long page', 'Several pages, usually 5 to 8'],
+          ['Best for', 'Ads, promotions, product launches', 'Companies, professional services, tenders, partnerships'],
+          ['Reach on Google', 'Limited to one topic', 'Wider, thanks to more pages and articles'],
+          ['Price at Queensdev', 'Rp 1.5 million', 'Rp 3.5 million'],
+          ['Timeline', '5 to 7 working days', '10 to 14 working days'],
+        ],
+      },
+      { type: 'h2', text: 'When to choose a landing page' },
+      {
+        type: 'list',
+        items: [
+          'You are about to run Meta, TikTok, or Google ads for one product or promotion.',
+          'Your business is new and wants to get online quickly on a limited budget.',
+          'You need a sign-up page for an event, a class, or a pre-order.',
+        ],
+      },
+      { type: 'h2', text: 'When to choose a company profile' },
+      {
+        type: 'list',
+        items: [
+          'Your prospective clients are companies that check credibility before working together.',
+          'You offer several services that each need explaining.',
+          'You want visitors from Google through articles and service pages.',
+          'You need to show a portfolio, certificates, or a client list.',
+        ],
+      },
+      { type: 'note', text: 'You don’t have to choose forever. Many of our clients start with a landing page and add more pages as the business grows.' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'Choose a landing page if you need quick results from one offer. Choose a company profile if you want to be trusted and found over the long term. The features of each are on our [landing page development](/layanan/jasa-pembuatan-landing-page) and [company profile website development](/layanan/jasa-pembuatan-website-company-profile) pages.' },
+    ],
+    faq: [
+      { q: 'Can a landing page show up on Google?', a: 'Yes, especially for very specific keywords that match its content. To reach more searches, a website with several pages and articles is usually more effective.' },
+      { q: 'Can a landing page become a company profile later?', a: 'Yes. The same design and domain are kept, and new pages are added as needed.' },
+    ],
+  },
+  'aplikasi-kasir-untuk-umkm': {
+    category: 'Business apps',
+    title: 'Point of Sale Apps for Small Businesses: Must-Have Features and Cost',
+    description:
+      'The must-have features of a point of sale app for small businesses, subscription apps versus custom apps, and when your business should build its own.',
+    h1: 'Point of sale apps for small businesses: must-have features, options, and cost',
+    lead: 'Recording sales in a notebook or spreadsheet works while the shop is small. Once transactions grow, cash discrepancies, mismatched stock, and late reports start eating your time. That is where a point of sale app helps.',
+    keywords: ['point of sale app small business', 'online pos app', 'pos app', 'pos app development', 'pos app price'],
+    body: [
+      { type: 'h2', text: 'Why small businesses need a point of sale app' },
+      {
+        type: 'list',
+        items: [
+          '**Faster checkout.** Items are simply scanned, and the total and change are calculated automatically.',
+          '**Stock always current.** Every sale reduces stock straight away, so you know when to restock.',
+          '**Reports without manual tallying.** Daily revenue, best sellers, and gross profit are available at any time.',
+          '**Safer.** Every transaction is recorded under the cashier who served it, so cash discrepancies are easy to trace.',
+        ],
+      },
+      { type: 'h2', text: 'Must-have features' },
+      {
+        type: 'list',
+        items: [
+          'Product barcode or QR scanning, plus quick search by name or SKU.',
+          'Receipt printing on a thermal printer and digital receipts.',
+          'Several payment methods: cash, QRIS, bank transfer, and card.',
+          'Product management with categories, variants, prices, and stock.',
+          'A searchable, filterable transaction history.',
+          'Daily, weekly, and monthly sales reports that can be exported.',
+          'Different access for owners, admins, and cashiers.',
+          'Comfortable on phones and tablets, not just computers.',
+        ],
+      },
+      { type: 'h2', text: 'Subscription app or custom app?' },
+      {
+        type: 'table',
+        head: ['', 'Subscription app', 'Custom app'],
+        rows: [
+          ['Upfront cost', 'Low', 'Higher, from Rp 12 million at Queensdev'],
+          ['Monthly cost', 'Yes, often per cashier or per outlet', 'Only the server and maintenance'],
+          ['Workflow', 'Follows the app', 'Follows the way your shop works'],
+          ['Look and brand', 'The app provider’s brand', 'Your own business brand'],
+          ['Integrations', 'Limited to what is offered', 'Can connect to other systems as needed'],
+          ['Data ownership', 'Stored with the provider', 'Entirely yours'],
+        ],
+      },
+      { type: 'h2', text: 'When a custom point of sale app makes sense' },
+      {
+        type: 'list',
+        items: [
+          'Your business has special rules, such as tiered wholesale prices, bundles, or consignment.',
+          'You have several branches and want reports combined in one dashboard.',
+          'Subscription fees per cashier or per outlet are starting to hurt.',
+          'You want the point of sale app connected to an online store, a warehouse, or accounting.',
+        ],
+      },
+      { type: 'h2', text: 'A real example: KASIRA' },
+      { type: 'p', text: 'KASIRA is a point of sale app we designed and built from scratch for modern shops. It has a cashier screen with barcode scanning, a cart, thermal receipts, product management, transaction history, and a sales summary dashboard. See it in the [KASIRA case study](/portofolio/kasira).' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'For a shop that is just starting, a subscription app is often enough. As transactions, branches, and reporting needs grow, a custom point of sale app gives you full control over the workflow, the data, and long-term costs. If you are considering one, read about our [point of sale app development](/layanan/jasa-pembuatan-aplikasi-kasir).' },
+    ],
+    faq: [
+      { q: 'Can a point of sale app be used on a phone?', a: 'Yes. A web-based point of sale app opens on phones, tablets, and laptops without installing anything, as long as there is an internet connection.' },
+      { q: 'How much does it cost to build my own point of sale app?', a: 'At Queensdev, business apps including point of sale start at Rp 12 million. The final price depends on the modules, such as multiple branches, a warehouse, or an online store integration.' },
+    ],
+  },
+  'berapa-lama-membuat-website': {
+    category: 'Guide',
+    title: 'How Long Does It Take to Build a Website? Stages and Estimates',
+    description:
+      'Estimated timelines for landing pages, company profiles, online stores, and apps, with the stages of the work and tips to get your website online faster.',
+    h1: 'How long does it take to build a website? Stages and time estimates',
+    lead: 'The answer could be one week or two months. It all depends on the type of website, how ready the content is, and how quickly decisions are made. Here is a realistic picture so you can plan your launch calmly.',
+    keywords: ['how long to build a website', 'website development timeline', 'website development stages', 'website development process'],
+    body: [
+      { type: 'h2', text: 'Estimated time by type of website' },
+      {
+        type: 'table',
+        head: ['Type of website', 'Estimate at Queensdev'],
+        rows: [
+          ['Landing page', '5 to 7 working days'],
+          ['Company profile', '10 to 14 working days'],
+          ['Online store', '21 to 30 working days'],
+          ['Business app', '30 to 60 working days, depending on the modules'],
+        ],
+      },
+      { type: 'p', text: 'These times count from when the brief is agreed and the main content is available. National holidays are not counted as working days.' },
+      { type: 'h2', text: 'The stages of building a website' },
+      {
+        type: 'list',
+        ordered: true,
+        items: [
+          '**Consultation and brief.** We learn your goals, target customers, and the websites you like.',
+          '**Structure and design.** The page layout and look come first, so you can give feedback before development.',
+          '**Development.** The approved design is built into a website that is fast and tidy on phones and laptops.',
+          '**Content and SEO.** Text, photos, page titles, and structured data are added so the site is easy to find on Google.',
+          '**Revisions and testing.** You try the website, we fix what is needed, and it is tested across devices and browsers.',
+          '**Launch and handover.** The website is connected to your domain, registered with Google Search Console, and you receive access and an admin guide.',
+        ],
+      },
+      { type: 'h2', text: 'What most often delays a project' },
+      {
+        type: 'list',
+        items: [
+          'Content such as service descriptions, product photos, or the logo is not ready.',
+          'Feedback is collected from too many people, so decisions are slow.',
+          'Big changes midway, such as adding payments after the design is approved.',
+          'Access to an old domain or third-party accounts is hard to get.',
+        ],
+      },
+      { type: 'h2', text: 'Tips to get your website online faster' },
+      {
+        type: 'list',
+        items: [
+          'Appoint one person on your side to make decisions.',
+          'Gather the logo, photos, list of services, and contact details before the project starts.',
+          'Send two or three websites you like as a style reference.',
+          'Focus on a solid first version, then add features in the next stage.',
+        ],
+      },
+      { type: 'note', text: 'Once the website is live, Google usually needs a few days to a few weeks to show it in search results. Submitting the sitemap to Google Search Console speeds this up.' },
+      { type: 'h2', text: 'Conclusion' },
+      { type: 'p', text: 'A landing page can be online in a week, a company profile in two to three weeks, and a business app in one to three months. Content readiness is the biggest factor. See [how we work](/#proses) or go straight to the [plan that fits](/#harga).' },
+    ],
+    faq: [
+      { q: 'Can a website be ready in 3 days?', a: 'For a simple landing page with complete content, it can be sped up. We still leave time for revisions and testing so the result is tidy.' },
+      { q: 'When will my website appear on Google?', a: 'Usually a few days to a few weeks after launch. We submit the sitemap to Google Search Console so the website is recognised sooner.' },
+    ],
+  },
+};

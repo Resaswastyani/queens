@@ -1,4 +1,5 @@
-import { COMPONENTS } from '@/lib/site';
+import type { Lang } from '@/lib/i18n';
+import { content } from '@/lib/site';
 import { Reveal } from './Reveal';
 import { Icon, SectionHead } from './ui';
 
@@ -24,28 +25,35 @@ function List({ title, tag, items, dark = false }: { title: string; tag: string;
   );
 }
 
-export function Includes() {
+const COPY = {
+  id: { label: 'Komponen', title: 'Apa saja yang Anda dapatkan', text: 'Komponen dipilih sesuai paket dan kebutuhan. Semua dijelaskan di penawaran sebelum pengerjaan dimulai.', web: 'Komponen website', webTag: 'Website', apps: 'Komponen aplikasi', appsTag: 'Aplikasi', always: 'Selalu termasuk di semua paket', tech: 'Teknologi yang kami pakai:' },
+  en: { label: 'What’s included', title: 'What you get', text: 'Components are chosen to match the plan and your needs. Everything is listed in the quote before work begins.', web: 'Website components', webTag: 'Website', apps: 'App components', appsTag: 'App', always: 'Always included in every plan', tech: 'Technology we use:' },
+};
+
+export function Includes({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
+  const COMPONENTS = content(lang).COMPONENTS;
   return (
     <section id="komponen" className="section bg-cream">
       <div className="container-x">
         <SectionHead
           center
-          label="Komponen"
-          title="Apa saja yang Anda dapatkan"
-          text="Komponen dipilih sesuai paket dan kebutuhan. Semua dijelaskan di penawaran sebelum pengerjaan dimulai."
+          label={c.label}
+          title={c.title}
+          text={c.text}
         />
 
         <div className="mt-12 grid gap-4 lg:grid-cols-2">
           <Reveal className="h-full">
-            <List title="Komponen website" tag="Website" items={COMPONENTS.website} />
+            <List title={c.web} tag={c.webTag} items={COMPONENTS.website} />
           </Reveal>
           <Reveal delay={0.06} className="h-full">
-            <List title="Komponen aplikasi" tag="Aplikasi" items={COMPONENTS.apps} dark />
+            <List title={c.apps} tag={c.appsTag} items={COMPONENTS.apps} dark />
           </Reveal>
         </div>
 
         <div className="mt-16">
-          <h3 className="text-center text-[22px] font-bold tracking-[-0.02em] sm:text-[24px]">Selalu termasuk di semua paket</h3>
+          <h3 className="text-center text-[22px] font-bold tracking-[-0.02em] sm:text-[24px]">{c.always}</h3>
           <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
             {COMPONENTS.always.map((a, i) => (
               <Reveal key={a.title} delay={(i % 3) * 0.05}>
@@ -64,7 +72,7 @@ export function Includes() {
         </div>
 
         <p className="mx-auto mt-14 max-w-3xl border-t border-line pt-8 text-center text-[14.5px] leading-relaxed text-muted">
-          <span className="font-semibold text-ink-2">Teknologi yang kami pakai:</span> {TECH.join(', ')}.
+          <span className="font-semibold text-ink-2">{c.tech}</span> {TECH.join(', ')}.
         </p>
       </div>
     </section>

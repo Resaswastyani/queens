@@ -137,7 +137,11 @@ export function Button({
   );
 }
 
-export function waConsult(topic?: string) {
+export function waConsult(topic?: string, lang: 'id' | 'en' = 'id') {
+  if (lang === 'en')
+    return waLink(
+      topic ? `Hi ${SITE.name}, I'm interested in ${topic}. Could we talk it through first?` : `Hi ${SITE.name}, I'd like to talk about building a website or app.`,
+    );
   return waLink(
     topic
       ? `Halo ${SITE.name}, saya tertarik dengan ${topic}. Boleh konsultasi dulu?`

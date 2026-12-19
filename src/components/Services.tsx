@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { serviceHref, servicesIn } from '@/lib/services';
+import { href, type Lang } from '@/lib/i18n';
+import { serviceHref, servicesInLang } from '@/lib/services';
 import { Reveal } from './Reveal';
 import { Icon, SectionHead } from './ui';
 
@@ -35,31 +36,37 @@ function GroupLabel({ n, title, text }: { n: string; title: string; text: string
   );
 }
 
-export function Services() {
+const COPY = {
+  id: { eyebrow: 'Layanan', title: 'Jasa website dan aplikasi untuk semua kebutuhan bisnis,', accent: 'dalam satu tim.', text: 'Mulai dari halaman promosi sederhana sampai sistem yang dipakai seluruh karyawan setiap hari. Klik layanan untuk melihat fitur, harga, dan contohnya.', web: 'Website', webText: 'Untuk tampil dan berjualan di internet', apps: 'Aplikasi bisnis', appsText: 'Untuk operasional yang lebih rapi' },
+  en: { eyebrow: 'Services', title: 'Websites and apps for every business need,', accent: 'from one team.', text: 'From a simple promo page to a system the whole team uses every day. Click a service to see its features, price, and examples.', web: 'Websites', webText: 'To show up and sell online', apps: 'Business apps', appsText: 'For tidier operations' },
+};
+
+export function Services({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
   return (
     <section id="layanan" className="bg-cream pb-24 sm:pb-32">
       <div className="container-x">
         <SectionHead
-          eyebrow="Layanan"
-          title="Jasa website dan aplikasi untuk semua kebutuhan bisnis,"
-          accent="dalam satu tim."
-          text="Mulai dari halaman promosi sederhana sampai sistem yang dipakai seluruh karyawan setiap hari. Klik layanan untuk melihat fitur, harga, dan contohnya."
+          eyebrow={c.eyebrow}
+          title={c.title}
+          accent={c.accent}
+          text={c.text}
         />
 
         <div className="mt-14 sm:mt-20">
-          <GroupLabel n="01" title="Website" text="Untuk tampil dan berjualan di internet" />
+          <GroupLabel n="01" title={c.web} text={c.webText} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {servicesIn('website').map((s, i) => (
-              <ServiceCard key={s.slug} icon={s.icon} title={s.name} text={s.short} href={serviceHref(s.slug)} i={i} />
+            {servicesInLang(lang, 'website').map((s, i) => (
+              <ServiceCard key={s.slug} icon={s.icon} title={s.name} text={s.short} href={href(lang, serviceHref(s.slug))} i={i} />
             ))}
           </div>
         </div>
 
         <div className="mt-14 sm:mt-16">
-          <GroupLabel n="02" title="Aplikasi bisnis" text="Untuk operasional yang lebih rapi" />
+          <GroupLabel n="02" title={c.apps} text={c.appsText} />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {servicesIn('aplikasi').map((s, i) => (
-              <ServiceCard key={s.slug} icon={s.icon} title={s.name} text={s.short} href={serviceHref(s.slug)} i={i} />
+            {servicesInLang(lang, 'aplikasi').map((s, i) => (
+              <ServiceCard key={s.slug} icon={s.icon} title={s.name} text={s.short} href={href(lang, serviceHref(s.slug))} i={i} />
             ))}
           </div>
         </div>

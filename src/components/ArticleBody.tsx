@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import { href, type Lang } from '@/lib/i18n';
 import type { ReactNode } from 'react';
 import type { Block } from '@/lib/articles';
 
 /** Mengubah [teks](/alamat) menjadi link dan **teks** menjadi tebal. */
-export function Rich({ text }: { text: string }) {
+export function Rich({ text, lang = 'id' }: { text: string; lang?: Lang }) {
   const out: ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;
@@ -13,7 +14,7 @@ export function Rich({ text }: { text: string }) {
     if (m.index > last) out.push(text.slice(last, m.index));
     if (m[1]) {
       out.push(
-        <Link key={k++} href={m[2]} className="font-semibold text-forest underline decoration-lime decoration-2 underline-offset-[3px] hover:decoration-forest">
+        <Link key={k++} href={href(lang, m[2])} className="font-semibold text-forest underline decoration-lime decoration-2 underline-offset-[3px] hover:decoration-forest">
           {m[1]}
         </Link>,
       );
@@ -31,7 +32,7 @@ export function Rich({ text }: { text: string }) {
 }
 
 /** Isi artikel dengan tipografi yang nyaman dibaca. */
-export function ArticleBody({ blocks }: { blocks: Block[] }) {
+export function ArticleBody({ blocks, lang = 'id' }: { blocks: Block[]; lang?: Lang }) {
   return (
     <div className="text-[17px] leading-[1.8] text-ink-2">
       {blocks.map((b, i) => {
@@ -51,7 +52,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           case 'p':
             return (
               <p key={i} className="mt-4">
-                <Rich text={b.text} />
+                <Rich text={b.text} lang={lang} />
               </p>
             );
           case 'list': {
@@ -61,7 +62,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
                 {b.items.map((it) => (
                   <li key={it} className={b.ordered ? 'pl-1.5' : 'relative pl-7'}>
                     {!b.ordered && <span aria-hidden="true" className="absolute left-1 top-[0.72em] h-2 w-2 rounded-full bg-lime ring-[3px] ring-lime/25" />}
-                    <Rich text={it} />
+                    <Rich text={it} lang={lang} />
                   </li>
                 ))}
               </Tag>
@@ -97,7 +98,7 @@ export function ArticleBody({ blocks }: { blocks: Block[] }) {
           case 'note':
             return (
               <p key={i} className="mt-7 rounded-2xl border-l-4 border-lime bg-lime/15 px-5 py-4 text-[16px] text-ink">
-                <Rich text={b.text} />
+                <Rich text={b.text} lang={lang} />
               </p>
             );
         }

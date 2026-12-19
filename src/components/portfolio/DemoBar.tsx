@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { CATEGORY_SHORT, PROJECTS, portfolioHref, type Project } from '@/lib/portfolio';
+import { href } from '@/lib/i18n';
 import { SITE, waLink } from '@/lib/site';
 import { LangSwitch, useLang } from './i18n';
 import { Ic } from './kit';
@@ -117,7 +118,7 @@ export function DemoBar({ project }: { project: Project }) {
                   <Ic n="arrow" size={17} stroke={2} />
                 </a>
                 <Link
-                  href={portfolioHref(next.slug)}
+                  href={href(lang, portfolioHref(next.slug))}
                   className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border border-black/15 bg-white px-5 text-[15px] font-semibold hover:border-black/30"
                 >
                   {t.next}: {next.name}
@@ -153,7 +154,7 @@ export function DemoBar({ project }: { project: Project }) {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="pointer-events-auto flex max-w-full items-center gap-1.5 rounded-full bg-[#0f1a13]/92 p-1.5 text-white shadow-[0_18px_40px_-12px_rgba(0,0,0,.55)] ring-1 ring-white/10 backdrop-blur-md"
             >
-              <Link href="/portofolio" className="flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white/80 hover:bg-white/10 hover:text-white" aria-label={t.back}>
+              <Link href={href(lang, '/portofolio')} className="flex h-10 items-center gap-1.5 rounded-full px-3 text-[13px] font-semibold text-white/80 hover:bg-white/10 hover:text-white" aria-label={t.back}>
                 <Ic n="arrowL" size={16} stroke={2} />
                 <span className="hidden sm:inline">{t.back}</span>
               </Link>

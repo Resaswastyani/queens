@@ -8,6 +8,9 @@
  * Harga dan durasi mengikuti PLANS di site.ts. Jika paket berubah, perbarui juga di sini.
  */
 
+import type { Lang } from './i18n';
+import { ARTICLE_TEXT_EN } from './articles-en';
+
 export type Block =
   | { type: 'h2'; text: string }
   | { type: 'h3'; text: string }
@@ -519,4 +522,24 @@ export const articlesFor = (serviceSlug: string) => ARTICLES.filter((a) => a.ser
 /** Tanggal dalam format Indonesia, misalnya 18 Desember 2026. */
 export function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00+07:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+}
+
+/* ---------- Dua bahasa ---------- */
+
+/** Artikel dengan label kategori yang sudah diterjemahkan. */
+export type LocalArticle = Omit<Article, 'category'> & { category: string };
+
+const ARTICLES_EN: LocalArticle[] = ARTICLES.map((a) => ({ ...a, ...ARTICLE_TEXT_EN[a.slug] }));
+
+export function articlesIn(lang: Lang): LocalArticle[] {
+  return lang === 'en' ? ARTICLES_EN : ARTICLES;
+}
+
+export function getArticleIn(lang: Lang, slug: string) {
+  return articlesIn(lang).find((a) => a.slug === slug);
+}
+
+/** Tanggal sesuai bahasa: 18 Desember 2026 atau 18 December 2026. */
+export function formatDateIn(lang: Lang, iso: string) {
+  return new Date(`${iso}T00:00:00+07:00`).toLocaleDateString(lang === 'en' ? 'en-GB' : 'id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
 }

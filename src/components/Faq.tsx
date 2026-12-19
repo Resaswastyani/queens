@@ -2,29 +2,37 @@
 
 import { AnimatePresence, motion } from 'motion/react';
 import { useState } from 'react';
-import { FAQ } from '@/lib/site';
+import type { Lang } from '@/lib/i18n';
+import { content } from '@/lib/site';
 import { Icon, PillLink, WhatsAppGlyph, waConsult } from './ui';
 
-export function Faq() {
+const COPY = {
+  id: { label: 'Pertanyaan umum', t1: 'Pertanyaan yang', t2: 'sering ditanyakan', more: 'Masih ada pertanyaan?', moreText: 'Tanyakan langsung ke tim kami lewat WhatsApp. Konsultasi gratis, tanpa komitmen.', chat: 'Chat sekarang' },
+  en: { label: 'FAQ', t1: 'Frequently', t2: 'asked questions', more: 'Still have questions?', moreText: 'Ask our team directly on WhatsApp. Free consultation, no commitment.', chat: 'Chat now' },
+};
+
+export function Faq({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
+  const FAQ = content(lang).FAQ;
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="bg-paper py-24 sm:py-32">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="t-label mb-3">
-            Pertanyaan umum
+            {c.label}
           </p>
           <h2 className="t-h2">
-            Pertanyaan yang <span className="hl">sering ditanyakan</span>
+            {c.t1} <span className="hl">{c.t2}</span>
           </h2>
           <div className="mt-10 rounded-[28px] bg-forest p-7 text-white sm:p-8">
             <span className="grid h-12 w-12 place-items-center rounded-full bg-[#25d366] text-white">
               <WhatsAppGlyph size={24} />
             </span>
-            <p className="mt-5 text-[22px] font-semibold tracking-[-0.03em]">Masih ada pertanyaan?</p>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">Tanyakan langsung ke tim kami lewat WhatsApp. Konsultasi gratis, tanpa komitmen.</p>
-            <PillLink href={waConsult()} external tone="lime" className="mt-6">
-              Chat sekarang
+            <p className="mt-5 text-[22px] font-semibold tracking-[-0.03em]">{c.more}</p>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-white/65">{c.moreText}</p>
+            <PillLink href={waConsult(undefined, lang)} external tone="lime" className="mt-6">
+              {c.chat}
             </PillLink>
           </div>
         </div>

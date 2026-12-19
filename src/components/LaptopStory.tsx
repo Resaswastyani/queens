@@ -38,7 +38,7 @@ type Stage = {
   Mobile: React.ComponentType;
 };
 
-const STAGES: Stage[] = [
+const STAGES_ID: Stage[] = [
   { group: 'Website', tab: 'Landing Page', h: ['LANDING', 'PAGE.'], note: 'Paket Starter mulai Rp 1,5 juta', Screen: LandingDesktop, Mobile: LandingMobile },
   { group: 'Website', tab: 'Company Profile', h: ['COMPANY', 'PROFILE.'], note: 'Paket Bisnis mulai Rp 3,5 juta', Screen: CompanyDesktop, Mobile: CompanyMobile },
   { group: 'Website', tab: 'Toko Online', h: ['TOKO', 'ONLINE.'], note: 'Paket Commerce mulai Rp 6,5 juta', Screen: ShopDesktop, Mobile: ShopMobile },
@@ -52,7 +52,23 @@ const STAGES: Stage[] = [
 
 const GROUPS: Group[] = ['Website', 'Aplikasi'];
 
-export function LaptopStory() {
+const EN: Record<string, { tab: string; h: [string, string]; note: string }> = {
+  'Landing Page': { tab: 'Landing Page', h: ['LANDING', 'PAGE.'], note: 'Starter plan from Rp 1.5 million' },
+  'Company Profile': { tab: 'Company Profile', h: ['COMPANY', 'PROFILE.'], note: 'Business plan from Rp 3.5 million' },
+  'Toko Online': { tab: 'Online Store', h: ['ONLINE', 'STORE.'], note: 'Commerce plan from Rp 6.5 million' },
+  'Reservasi Online': { tab: 'Online Booking', h: ['ONLINE', 'BOOKING.'], note: 'Appointments for clinics, salons, or repair shops' },
+  'Kasir (KASIRA)': { tab: 'POS (KASIRA)', h: ['POINT OF', 'SALE.'], note: 'KASIRA, designed and built by Queensdev' },
+  Dashboard: { tab: 'Dashboard', h: ['BUSINESS', 'DASHBOARD.'], note: 'Sales, products, and customers on one screen' },
+  'HRIS & Absensi': { tab: 'HRIS & Attendance', h: ['HRIS &', 'ATTENDANCE.'], note: 'Location check-in, leave, overtime, and payroll' },
+  CRM: { tab: 'CRM', h: ['SALES', 'CRM.'], note: 'Lead pipeline and sales team follow-ups' },
+  Inventori: { tab: 'Inventory', h: ['WAREHOUSE', 'INVENTORY.'], note: 'Stock, barcode scanning, and goods in and out' },
+};
+
+const GROUP_EN: Record<Group, string> = { Website: 'Websites', Aplikasi: 'Apps' };
+
+export function LaptopStory({ lang = 'id' }: { lang?: 'id' | 'en' }) {
+  const en = lang === 'en';
+  const STAGES = en ? STAGES_ID.map((s) => ({ ...s, ...EN[s.tab] })) : STAGES_ID;
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const [opened, setOpened] = useState(false);
@@ -82,7 +98,7 @@ export function LaptopStory() {
     <section
       id="karya"
       ref={ref}
-      aria-label="Contoh website dan aplikasi yang kami bangun"
+      aria-label={en ? 'Examples of websites and apps we build' : 'Contoh website dan aplikasi yang kami bangun'}
       className="relative overflow-hidden bg-[#0a0c0a] pb-14 pt-20 text-white sm:pb-16 sm:pt-24"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -114,11 +130,11 @@ export function LaptopStory() {
 
       {/* tab, dikelompokkan website dan aplikasi */}
       <div className="no-scrollbar relative mt-6 overflow-x-auto px-5">
-        <div className="mx-auto flex w-max items-center gap-1" role="tablist" aria-label="Pilih contoh">
+        <div className="mx-auto flex w-max items-center gap-1" role="tablist" aria-label={en ? 'Choose an example' : 'Pilih contoh'}>
           {GROUPS.map((g, gi) => (
             <div key={g} className="flex items-center gap-1">
               {gi > 0 && <span className="mx-3 h-6 w-px bg-white/15" />}
-              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-lime/80">{g}</span>
+              <span className="mr-1 text-[10px] font-bold uppercase tracking-[0.16em] text-lime/80">{en ? GROUP_EN[g] : g}</span>
               {STAGES.map((s, i) => {
                 if (s.group !== g) return null;
                 const active = i === idx;
@@ -200,7 +216,7 @@ export function LaptopStory() {
                 stage.real ? 'bg-lime text-forest' : 'bg-white/10 text-white/60'
               }`}
             >
-              {stage.real ? 'Proyek nyata' : 'Contoh desain'}
+              {stage.real ? (en ? 'Real project' : 'Proyek nyata') : en ? 'Design sample' : 'Contoh desain'}
             </span>
             {stage.note}
           </motion.p>

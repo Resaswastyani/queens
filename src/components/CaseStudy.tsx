@@ -6,27 +6,69 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Laptop, Phone } from './devices';
 import { KasiraDesktop, KasiraMobile } from './screens';
+import { href, type Lang } from '@/lib/i18n';
 import { Icon, PillLink, waConsult } from './ui';
 
-const FEATURES = ['Scan barcode', 'Cetak struk thermal', 'Stok otomatis', 'Laporan penjualan', 'Akses admin dan kasir', 'Nyaman di HP'];
+type Shot = { src: string; label: string };
 
-const GALLERY = [
-  { src: '/work/kasira3.webp', label: 'Kanvas kasir' },
-  { src: '/work/kasira4.webp', label: 'Detail produk' },
-  { src: '/work/kasira5.webp', label: 'Keranjang' },
-  { src: '/work/kasira6.webp', label: 'Manajemen produk' },
-  { src: '/work/kasira8.webp', label: 'Riwayat transaksi' },
-  { src: '/work/kasira9.webp', label: 'Struk pembayaran' },
-];
+const COPY = {
+  id: {
+    features: ['Scan barcode', 'Cetak struk thermal', 'Stok otomatis', 'Laporan penjualan', 'Akses admin dan kasir', 'Nyaman di HP'],
+    gallery: ['Kanvas kasir', 'Detail produk', 'Keranjang', 'Manajemen produk', 'Riwayat transaksi', 'Struk pembayaran'],
+    main: 'Tampilan utama',
+    dialog: 'Preview aplikasi KASIRA',
+    close: 'Tutup preview',
+    prev: 'Tampilan sebelumnya',
+    next: 'Tampilan berikutnya',
+    label: 'Portofolio: proyek nyata',
+    lead: 'Aplikasi kasir untuk toko modern, dari layar kasir sampai laporan.',
+    text: 'KASIRA kami rancang dan bangun dari nol. Kasir bisa melayani lebih cepat, pemilik toko bisa memantau penjualan dan stok dari mana saja.',
+    stack: 'Dibangun dengan Next.js, TypeScript, dan Tailwind CSS',
+    topic: 'aplikasi kasir seperti KASIRA',
+    cta: 'Buat aplikasi seperti ini',
+    preview: 'Lihat preview KASIRA',
+    study: 'Baca studi kasus',
+    more: 'Lihat 20 portofolio lainnya',
+    see: (l: string) => `Lihat preview ${l}`,
+  },
+  en: {
+    features: ['Barcode scan', 'Thermal receipt printing', 'Automatic stock', 'Sales reports', 'Admin and cashier access', 'Works well on phones'],
+    gallery: ['Cashier canvas', 'Product detail', 'Cart', 'Product management', 'Transaction history', 'Payment receipt'],
+    main: 'Main screen',
+    dialog: 'KASIRA app preview',
+    close: 'Close preview',
+    prev: 'Previous screen',
+    next: 'Next screen',
+    label: 'Portfolio: a real project',
+    lead: 'A point-of-sale app for modern shops, from the cashier screen to the reports.',
+    text: 'We designed and built KASIRA from scratch. Cashiers serve customers faster, and owners can track sales and stock from anywhere.',
+    stack: 'Built with Next.js, TypeScript, and Tailwind CSS',
+    topic: 'a point-of-sale app like KASIRA',
+    cta: 'Build an app like this',
+    preview: 'Preview KASIRA',
+    study: 'Read the case study',
+    more: 'See 20 more portfolio projects',
+    see: (l: string) => `Preview ${l}`,
+  },
+};
+
+const GALLERY_SRC = ['/work/kasira3.webp', '/work/kasira4.webp', '/work/kasira5.webp', '/work/kasira6.webp', '/work/kasira8.webp', '/work/kasira9.webp'];
+
+function shots(lang: Lang) {
+  const gallery: Shot[] = GALLERY_SRC.map((src, i) => ({ src, label: COPY[lang].gallery[i] }));
+  return { gallery, preview: [{ src: '/work/kasira2.webp', label: COPY[lang].main }, ...gallery] };
+}
 
 const PV = { maxWidth: 'min(64rem, calc((100svh - 240px) * 1.5))' };
 
-const PREVIEW = [{ src: '/work/kasira2.webp', label: 'Tampilan utama' }, ...GALLERY];
 
 /** Jendela preview tampilan KASIRA (tanpa membuka aplikasi aslinya). */
-function Preview({ start, onClose }: { start: number; onClose: () => void }) {
+function Preview({ start, onClose, lang }: { start: number; onClose: () => void; lang: Lang }) {
+  const PREVIEW = shots(lang).preview;
+  const c = COPY[lang];
+  const total = PREVIEW.length;
   const [i, setI] = useState(start);
-  const go = useCallback((d: number) => setI((v) => (v + d + PREVIEW.length) % PREVIEW.length), []);
+  const go = useCallback((d: number) => setI((v) => (v + d + total) % total), [total]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -53,7 +95,7 @@ function Preview({ start, onClose }: { start: number; onClose: () => void }) {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Preview aplikasi KASIRA"
+      aria-label={c.dialog}
     >
       <div className="flex w-full items-center justify-between pb-4 text-white" style={PV} onClick={(e) => e.stopPropagation()}>
         <p className="text-[14px] font-semibold">
@@ -62,7 +104,7 @@ function Preview({ start, onClose }: { start: number; onClose: () => void }) {
             {i + 1} / {PREVIEW.length}
           </span>
         </p>
-        <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20" aria-label="Tutup preview">
+        <button type="button" onClick={onClose} className="grid h-10 w-10 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20" aria-label={c.close}>
           <Icon name="close" size={18} stroke={2.2} />
         </button>
       </div>
@@ -87,7 +129,7 @@ function Preview({ start, onClose }: { start: number; onClose: () => void }) {
           type="button"
           onClick={() => go(-1)}
           className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest text-lime shadow-lg sm:-left-5"
-          aria-label="Tampilan sebelumnya"
+          aria-label={c.prev}
         >
           <Icon name="arrow" size={18} stroke={2.2} className="rotate-180" />
         </button>
@@ -95,7 +137,7 @@ function Preview({ start, onClose }: { start: number; onClose: () => void }) {
           type="button"
           onClick={() => go(1)}
           className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-forest text-lime shadow-lg sm:-right-5"
-          aria-label="Tampilan berikutnya"
+          aria-label={c.next}
         >
           <Icon name="arrow" size={18} stroke={2.2} />
         </button>
@@ -118,7 +160,9 @@ function Preview({ start, onClose }: { start: number; onClose: () => void }) {
   );
 }
 
-export function CaseStudy() {
+export function CaseStudy({ lang = 'id' }: { lang?: Lang }) {
+  const c = COPY[lang];
+  const GALLERY = shots(lang).gallery;
   const [preview, setPreview] = useState<number | null>(null);
 
   const rowRef = useRef<HTMLDivElement>(null);
@@ -131,26 +175,26 @@ export function CaseStudy() {
         <div className="relative overflow-hidden rounded-[32px] bg-forest text-white sm:rounded-[40px]">
           <div className="relative grid gap-12 p-7 pb-0 sm:p-12 sm:pb-0 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-6 lg:p-16 lg:pr-0">
             <div className="lg:pb-16">
-              <p className="t-label !text-lime">Portofolio: proyek nyata</p>
+              <p className="t-label !text-lime">{c.label}</p>
               <h2 className="display mt-6 text-[clamp(64px,10vw,150px)] text-lime">Kasira</h2>
               <p className="mt-4 max-w-md text-[clamp(22px,2.4vw,30px)] font-semibold leading-[1.15] tracking-[-0.03em]">
-                Aplikasi kasir untuk toko modern, dari layar kasir sampai laporan.
+                {c.lead}
               </p>
               <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/65">
-                KASIRA kami rancang dan bangun dari nol. Kasir bisa melayani lebih cepat, pemilik toko bisa memantau penjualan dan stok dari mana saja.
+                {c.text}
               </p>
               <ul className="mt-7 flex max-w-lg flex-wrap gap-2">
-                {FEATURES.map((f) => (
+                {c.features.map((f) => (
                   <li key={f} className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-medium text-white/85">
                     <Icon name="check" size={14} stroke={2.4} className="text-lime" />
                     {f}
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-[13px] text-white/45">Dibangun dengan Next.js, TypeScript, dan Tailwind CSS</p>
+              <p className="mt-6 text-[13px] text-white/45">{c.stack}</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <PillLink href={waConsult('aplikasi kasir seperti KASIRA')} external tone="lime">
-                  Buat aplikasi seperti ini
+                <PillLink href={waConsult(c.topic, lang)} external tone="lime">
+                  {c.cta}
                 </PillLink>
                 <button type="button" onClick={() => setPreview(0)} className="group inline-flex items-center gap-2 text-[14px] font-semibold text-white">
                   <span className="grid h-8 w-8 place-items-center rounded-full bg-white/10 transition-colors group-hover:bg-white/20">
@@ -158,13 +202,13 @@ export function CaseStudy() {
                       <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
                     </svg>
                   </span>
-                  Lihat preview KASIRA
+                  {c.preview}
                 </button>
-                <Link href="/portofolio/kasira" className="text-[14px] font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime">
-                  Baca studi kasus
+                <Link href={href(lang, '/portofolio/kasira')} className="text-[14px] font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime">
+                  {c.study}
                 </Link>
-                <Link href="/portofolio" className="text-[14px] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
-                  Lihat 20 portofolio lainnya
+                <Link href={href(lang, '/portofolio')} className="text-[14px] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  {c.more}
                 </Link>
               </div>
             </div>
@@ -205,7 +249,7 @@ export function CaseStudy() {
                   type="button"
                   onClick={() => setPreview(n + 1)}
                   className="group relative block aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-white ring-1 ring-line"
-                  aria-label={`Lihat preview ${g.label}`}
+                  aria-label={c.see(g.label)}
                 >
                   <Image
                     src={g.src}
@@ -225,7 +269,7 @@ export function CaseStudy() {
         </div>
       </div>
 
-      <AnimatePresence>{preview !== null && <Preview start={preview} onClose={() => setPreview(null)} />}</AnimatePresence>
+      <AnimatePresence>{preview !== null && <Preview start={preview} onClose={() => setPreview(null)} lang={lang} />}</AnimatePresence>
     </section>
   );
 }

@@ -4,12 +4,41 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { SERVICE_GROUPS, serviceHref, servicesIn } from '@/lib/services';
-import { NAV, SITE } from '@/lib/site';
+import { href, langOf, switchPath, toIdPath, type Lang } from '@/lib/i18n';
+import { serviceGroups, serviceHref, servicesInLang } from '@/lib/services';
+import { NAV, SITE, content } from '@/lib/site';
 import { Button, Icon, Logo, PillLink, WhatsAppGlyph, waConsult } from './ui';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SECTION_IDS = ['layanan', ...NAV.map((n) => n.href.split('#')[1]).filter(Boolean)];
+
+const T = {
+  id: { main: 'Navigasi utama', home: 'beranda', services: 'Layanan', unsure: 'Belum yakin butuh yang mana? Ceritakan kebutuhan Anda, kami bantu pilihkan.', all: 'Semua layanan', seeAll: 'Lihat semua layanan', consult: 'Konsultasi gratis', open: 'Buka menu', close: 'Tutup menu', terms: 'Ketentuan', lang: 'Bahasa' },
+  en: { main: 'Main navigation', home: 'home', services: 'Services', unsure: 'Not sure which one you need? Tell us about your business and we will help you choose.', all: 'All services', seeAll: 'See all services', consult: 'Free consultation', open: 'Open menu', close: 'Close menu', terms: 'Terms', lang: 'Language' },
+};
+
+/** Tombol ID / EN: membuka halaman yang sama dalam bahasa lain. */
+export function LangToggle({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+  const pathname = usePathname();
+  const lang = langOf(pathname);
+  return (
+    <div role="group" aria-label={T[lang].lang} className={`inline-flex h-10 items-center rounded-full p-1 text-[13px] font-bold ${dark ? 'bg-white/10' : 'bg-cream'} ${className}`}>
+      {(['id', 'en'] as Lang[]).map((l) => (
+        <Link
+          key={l}
+          href={switchPath(pathname, l)}
+          hrefLang={l}
+          aria-current={l === lang ? 'true' : undefined}
+          className={`grid h-8 min-w-[38px] place-items-center rounded-full px-2 uppercase transition-colors ${
+            l === lang ? (dark ? 'bg-lime text-forest' : 'bg-forest text-white') : dark ? 'text-white/70 hover:text-white' : 'text-ink-2 hover:text-ink'
+          }`}
+        >
+          {l}
+        </Link>
+      ))}
+    </div>
+  );
+}
 
 /** Menandai section yang sedang terlihat di beranda, untuk menyorot menu yang aktif. */
 function useActiveSection(enabled: boolean) {
@@ -35,16 +64,16 @@ function useActiveSection(enabled: boolean) {
 }
 
 /** Isi dropdown "Layanan" di desktop. */
-function ServicesMenu({ onNavigate }: { onNavigate: () => void }) {
+function ServicesMenu({ onNavigate, lang }: { onNavigate: () => void; lang: Lang }) {
   return (
     <div className="grid gap-x-2 gap-y-6 p-3 lg:grid-cols-[1fr_2fr]">
-      {SERVICE_GROUPS.map((g) => (
+      {serviceGroups(lang).map((g) => (
         <div key={g.id}>
           <p className="px-3 pb-2 pt-1 text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{g.label}</p>
           <ul className={`grid gap-0.5 ${g.id === 'aplikasi' ? 'lg:grid-cols-2' : ''}`}>
-            {servicesIn(g.id).map((s) => (
+            {servicesInLang(lang, g.id).map((s) => (
               <li key={s.slug}>
-                <Link href={serviceHref(s.slug)} onClick={onNavigate} className="group flex gap-3 rounded-2xl p-3 transition-colors hover:bg-cream">
+                <Link href={href(lang, serviceHref(s.slug))} onClick={onNavigate} className="group flex gap-3 rounded-2xl p-3 transition-colors hover:bg-cream">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-cream text-forest transition-colors group-hover:bg-lime">
                     <Icon name={s.icon} size={19} />
                   </span>
@@ -64,7 +93,10 @@ function ServicesMenu({ onNavigate }: { onNavigate: () => void }) {
 
 export function Nav() {
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const lang = langOf(pathname);
+  const t = T[lang];
+  const idPath = toIdPath(pathname);
+  const isHome = idPath === '/';
   const active = useActiveSection(isHome);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -120,13 +152,13 @@ export function Nav() {
     setOpen(false);
   }, []);
 
-  const servicesActive = pathname.startsWith('/layanan') || active === 'layanan';
+  const servicesActive = idPath.startsWith('/layanan') || active === 'layanan';
   const linkClass = (on: boolean) =>
     `inline-flex h-10 items-center gap-1 rounded-full px-4 text-[14.5px] font-medium transition-colors ${
       on ? 'bg-forest text-white' : 'text-ink-2 hover:bg-cream hover:text-ink'
     }`;
 
-  const mobileLinks = [...NAV, { href: '/#ketentuan', label: 'Ketentuan' }];
+  const mobileLinks = [...content(lang).NAV, { href: '/#ketentuan', label: t.terms }];
 
   return (
     <>
@@ -139,10 +171,10 @@ export function Nav() {
         }`}
       >
         <div className="container-x relative">
-          <nav aria-label="Navigasi utama" className="flex h-[68px] items-center justify-between gap-4 lg:h-[76px]">
+          <nav aria-label={t.main} className="flex h-[68px] items-center justify-between gap-4 lg:h-[76px]">
             <Link
-              href="/"
-              aria-label={`${SITE.name}, beranda`}
+              href={href(lang, '/')}
+              aria-label={`${SITE.name}, ${t.home}`}
               className="shrink-0"
               onClick={() => isHome && window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
@@ -163,7 +195,7 @@ export function Nav() {
                   }}
                   className={linkClass(servicesActive)}
                 >
-                  Layanan
+                  {t.services}
                   <Icon name="chevron" size={16} stroke={2} className={`transition-transform duration-300 ${menu ? 'rotate-180' : ''}`} />
                 </button>
                 <AnimatePresence>
@@ -177,15 +209,15 @@ export function Nav() {
                       className="absolute inset-x-5 top-full pt-2 sm:inset-x-8 lg:inset-x-12"
                     >
                       <div className="overflow-hidden rounded-[24px] border border-line bg-white shadow-[0_30px_70px_-30px_rgba(16,20,15,.4)]">
-                        <ServicesMenu onNavigate={closeAll} />
+                        <ServicesMenu onNavigate={closeAll} lang={lang} />
                         <div className="flex items-center justify-between gap-4 border-t border-line bg-cream/60 px-6 py-4">
-                          <p className="text-[14px] text-muted">Belum yakin butuh yang mana? Ceritakan kebutuhan Anda, kami bantu pilihkan.</p>
+                          <p className="text-[14px] text-muted">{t.unsure}</p>
                           <div className="flex shrink-0 items-center gap-5">
-                            <Link href="/layanan" onClick={closeAll} className="text-[14px] font-semibold text-forest hover:underline">
-                              Semua layanan
+                            <Link href={href(lang, '/layanan')} onClick={closeAll} className="text-[14px] font-semibold text-forest hover:underline">
+                              {t.all}
                             </Link>
-                            <Button href={waConsult()} external size="sm" icon="wa">
-                              Konsultasi gratis
+                            <Button href={waConsult(undefined, lang)} external size="sm" icon="wa">
+                              {t.consult}
                             </Button>
                           </div>
                         </div>
@@ -194,12 +226,12 @@ export function Nav() {
                   )}
                 </AnimatePresence>
               </li>
-              {NAV.map((n) => {
+              {content(lang).NAV.map((n) => {
                 const id = n.href.split('#')[1];
-                const on = id ? active === id : pathname.startsWith(n.href);
+                const on = id ? active === id : idPath.startsWith(n.href);
                 return (
                   <li key={n.href}>
-                    <Link href={n.href} className={linkClass(on)} aria-current={on ? 'true' : undefined}>
+                    <Link href={href(lang, n.href)} className={linkClass(on)} aria-current={on ? 'true' : undefined}>
                       {n.label}
                     </Link>
                   </li>
@@ -208,8 +240,9 @@ export function Nav() {
             </ul>
 
             <div className="flex items-center gap-3">
+              <LangToggle className="hidden sm:inline-flex" />
               <a
-                href={waConsult()}
+                href={waConsult(undefined, lang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden items-center gap-2 text-[14px] font-semibold text-ink-2 transition-colors hover:text-forest xl:inline-flex"
@@ -218,14 +251,14 @@ export function Nav() {
                 {SITE.waDisplay}
               </a>
               <span className="hidden sm:block">
-                <PillLink href={waConsult()} external>
-                  Konsultasi gratis
+                <PillLink href={waConsult(undefined, lang)} external>
+                  {t.consult}
                 </PillLink>
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(true)}
-                aria-label="Buka menu"
+                aria-label={t.open}
                 aria-expanded={open}
                 aria-controls="menu-mobile"
                 className="grid h-11 w-11 place-items-center rounded-full bg-cream text-ink transition-colors hover:bg-[#ece8dc] lg:hidden"
@@ -240,7 +273,7 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div className="fixed inset-0 z-[60] lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <button aria-label="Tutup menu" className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
+            <button aria-label={t.close} className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={() => setOpen(false)} />
             <motion.div
               id="menu-mobile"
               role="dialog"
@@ -259,7 +292,7 @@ export function Nav() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Tutup menu"
+                  aria-label={t.close}
                   className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/15"
                 >
                   <Icon name="close" size={20} stroke={2} />
@@ -279,7 +312,7 @@ export function Nav() {
                     aria-expanded={mobileServices}
                     className="flex w-full items-center justify-between py-4 text-left text-[22px] font-semibold tracking-[-0.02em]"
                   >
-                    Layanan
+                    {t.services}
                     <span className="grid h-9 w-9 place-items-center rounded-full bg-white/5 text-lime">
                       <Icon name="chevron" size={17} stroke={2} className={`transition-transform duration-300 ${mobileServices ? 'rotate-180' : ''}`} />
                     </span>
@@ -294,13 +327,13 @@ export function Nav() {
                         className="overflow-hidden"
                       >
                         <div className="grid gap-4 pb-4 sm:grid-cols-2">
-                          {SERVICE_GROUPS.map((g) => (
+                          {serviceGroups(lang).map((g) => (
                             <div key={g.id}>
                               <p className="pb-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-lime/80">{g.label}</p>
-                              {servicesIn(g.id).map((s) => (
+                              {servicesInLang(lang, g.id).map((s) => (
                                 <Link
                                   key={s.slug}
-                                  href={serviceHref(s.slug)}
+                                  href={href(lang, serviceHref(s.slug))}
                                   onClick={closeAll}
                                   className="flex items-center gap-3 rounded-xl py-2 text-[15.5px] text-white/85 hover:text-white"
                                 >
@@ -311,8 +344,8 @@ export function Nav() {
                             </div>
                           ))}
                         </div>
-                        <Link href="/layanan" onClick={closeAll} className="mb-4 inline-block text-[14.5px] font-semibold text-lime">
-                          Lihat semua layanan
+                        <Link href={href(lang, '/layanan')} onClick={closeAll} className="mb-4 inline-block text-[14.5px] font-semibold text-lime">
+                          {t.seeAll}
                         </Link>
                       </motion.div>
                     )}
@@ -326,7 +359,7 @@ export function Nav() {
                     transition={{ delay: 0.17 + i * 0.05, duration: 0.5, ease: EASE }}
                   >
                     <Link
-                      href={n.href}
+                      href={href(lang, n.href)}
                       onClick={closeAll}
                       className="group flex items-center justify-between border-b border-white/10 py-4 text-[22px] font-semibold tracking-[-0.02em]"
                     >
@@ -339,14 +372,15 @@ export function Nav() {
                 ))}
               </ul>
               <div className="grid shrink-0 gap-3 p-5 sm:p-6">
+                <LangToggle dark className="mx-auto" />
                 <a
-                  href={waConsult()}
+                  href={waConsult(undefined, lang)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex h-14 items-center justify-center gap-2.5 rounded-full bg-lime text-[15px] font-bold text-forest"
                 >
                   <WhatsAppGlyph size={20} />
-                  Konsultasi gratis
+                  {t.consult}
                 </a>
                 <p className="text-center text-[13px] text-white/60">WhatsApp {SITE.waDisplay}</p>
               </div>

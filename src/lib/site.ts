@@ -1,5 +1,8 @@
 // Semua teks, harga, dan kontak Queensdev ada di satu tempat agar mudah diubah.
 
+import type { Lang } from './i18n';
+import { ADDONS_EN, COMPONENTS_EN, FAQ_EN, NAV_EN, PLANS_EN, SITE_EN, SLIDES_EN, STEPS_EN, TERMS_EN } from './site-en';
+
 export const SITE = {
   name: 'Queensdev',
   /** nama lain yang dipakai di domain dan logo, untuk data terstruktur */
@@ -281,3 +284,13 @@ export const FAQ = [
   { q: 'Apakah aplikasinya bisa dipakai di HP?', a: 'Semua aplikasi kami berbasis web dan responsif, jadi bisa dibuka di HP, tablet, dan laptop tanpa install. Versi Android bisa didiskusikan.' },
   { q: 'Bagaimana kalau ada error setelah selesai?', a: 'Selama masa garansi, perbaikan bug gratis. Setelah itu Anda bisa memilih paket perawatan bulanan.' },
 ];
+
+/* ---------- Dua bahasa ---------- */
+
+const ID = { SITE, NAV, SLIDES, PLANS, ADDONS, COMPONENTS, STEPS, TERMS, FAQ };
+const EN = { SITE: { ...SITE, ...SITE_EN }, NAV: NAV_EN, SLIDES: SLIDES_EN, PLANS: PLANS_EN, ADDONS: ADDONS_EN, COMPONENTS: COMPONENTS_EN, STEPS: STEPS_EN, TERMS: TERMS_EN, FAQ: FAQ_EN };
+
+/** Semua isi situs dalam bahasa yang diminta. Alamat di NAV tetap versi Indonesia, terjemahkan dengan href(). */
+export function content(lang: Lang) {
+  return lang === 'en' ? EN : ID;
+}
