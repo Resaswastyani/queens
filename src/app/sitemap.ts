@@ -5,7 +5,7 @@ import { SERVICE_PAGES, serviceHref } from '@/lib/services';
 
 // Tanggal ubah konten terakhir. Perbarui saat isi halaman berubah supaya
 // Google dan Bing tahu kapan perlu crawl ulang.
-const UPDATED = new Date('2026-12-18');
+const UPDATED = new Date('2026-12-19');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),
+    {
+      url: `${SITE_URL}/portofolio`,
+      lastModified: UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     {
       url: `${SITE_URL}/portofolio/kasira`,
       lastModified: UPDATED,

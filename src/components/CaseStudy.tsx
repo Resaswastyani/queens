@@ -163,6 +163,9 @@ export function CaseStudy() {
                 <Link href="/portofolio/kasira" className="text-[14px] font-semibold text-lime underline decoration-lime/40 underline-offset-4 hover:decoration-lime">
                   Baca studi kasus
                 </Link>
+                <Link href="/portofolio" className="text-[14px] font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+                  Lihat 20 portofolio lainnya
+                </Link>
               </div>
             </div>
 

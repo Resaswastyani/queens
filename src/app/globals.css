@@ -240,3 +240,52 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Animasi kecil untuk demo portofolio ---------- */
+@keyframes demo-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(calc(var(--r, 0deg) + 8deg));
+  }
+}
+.demo-float {
+  animation: demo-float var(--d, 6s) ease-in-out infinite;
+}
+@keyframes demo-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.demo-marquee {
+  animation: demo-marquee var(--d, 30s) linear infinite;
+}
+@keyframes demo-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.6);
+  }
+}
+.demo-pulse {
+  animation: demo-pulse 2s ease-in-out infinite;
+}
+@keyframes demo-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.demo-rise {
+  animation: demo-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}

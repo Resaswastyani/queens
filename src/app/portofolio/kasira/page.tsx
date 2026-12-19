@@ -82,7 +82,7 @@ export default function KasiraCaseStudy() {
         {/* pembuka */}
         <section className="overflow-hidden bg-cream pb-16 pt-[100px] sm:pb-20 sm:pt-[116px]">
           <div className="container-x">
-            <Breadcrumb items={[{ name: 'Beranda', href: '/' }, { name: 'Portofolio', href: '/#portofolio' }, { name: 'KASIRA' }]} />
+            <Breadcrumb items={[{ name: 'Beranda', href: '/' }, { name: 'Portofolio', href: '/portofolio' }, { name: 'KASIRA' }]} />
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
               <div>
                 <p className="t-label mb-3">Studi kasus</p>

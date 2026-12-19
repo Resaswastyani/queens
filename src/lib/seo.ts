@@ -331,7 +331,7 @@ export function kasiraJsonLd() {
       },
       breadcrumb([
         { name: 'Beranda', path: '/' },
-        { name: 'Portofolio', path: '/#portofolio' },
+        { name: 'Portofolio', path: '/portofolio' },
         { name: 'KASIRA', path },
       ]),
     ],
