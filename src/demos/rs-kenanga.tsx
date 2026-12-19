@@ -23,7 +23,7 @@ const PATIENTS: Pt[] = [
 ];
 
 const DOCS: { n: string; k: PhotoKey; sp: { id: string; en: string }; room: string; seen: number; quota: number }[] = [
-  { n: 'dr. Rina Kusuma, Sp.PD', k: 'doctorGlasses', sp: { id: 'Penyakit dalam', en: 'Internal medicine' }, room: 'Poli 1', seen: 18, quota: 30 },
+  { n: 'dr. Arief Wicaksono, Sp.PD', k: 'doctorGlasses', sp: { id: 'Penyakit dalam', en: 'Internal medicine' }, room: 'Poli 1', seen: 18, quota: 30 },
   { n: 'dr. Andi Pratama, Sp.JP', k: 'doctorScrubs', sp: { id: 'Jantung', en: 'Cardiology' }, room: 'Poli 4', seen: 9, quota: 20 },
   { n: 'dr. Maya Anggraini, Sp.OG', k: 'doctorGarden', sp: { id: 'Kandungan', en: 'Obstetrics' }, room: 'Poli 6', seen: 14, quota: 25 },
   { n: 'dr. Reza Mahendra, Sp.A', k: 'doctorPhone', sp: { id: 'Anak', en: 'Paediatrics' }, room: 'Poli 2', seen: 21, quota: 30 },

@@ -14,7 +14,7 @@ const INK = '#0a2a52';
 
 type Doc = { id: string; n: string; k: PhotoKey; sp: { id: string; en: string }; yrs: number; rate: number; rev: number; p: number; online: boolean; hosp: string };
 const DOCS: Doc[] = [
-  { id: 'a', n: 'dr. Rina Kusuma, Sp.PD', k: 'doctorGlasses', sp: { id: 'Penyakit dalam', en: 'Internal medicine' }, yrs: 12, rate: 4.9, rev: 1240, p: 85000, online: true, hosp: 'RS Kenanga Medika' },
+  { id: 'a', n: 'dr. Arief Wicaksono, Sp.PD', k: 'doctorGlasses', sp: { id: 'Penyakit dalam', en: 'Internal medicine' }, yrs: 12, rate: 4.9, rev: 1240, p: 85000, online: true, hosp: 'RS Kenanga Medika' },
   { id: 'b', n: 'dr. Andi Pratama, Sp.A', k: 'doctorScrubs', sp: { id: 'Anak', en: 'Paediatrics' }, yrs: 9, rate: 4.8, rev: 860, p: 75000, online: true, hosp: 'Klinik Tumbuh Kembang' },
   { id: 'c', n: 'dr. Maya Anggraini, Sp.KK', k: 'doctorGarden', sp: { id: 'Kulit & kelamin', en: 'Dermatology' }, yrs: 7, rate: 4.9, rev: 1530, p: 95000, online: false, hosp: 'Derma Clinic Bandung' },
   { id: 'd', n: 'dr. Reza Mahendra', k: 'doctorPhone', sp: { id: 'Dokter umum', en: 'General practitioner' }, yrs: 5, rate: 4.7, rev: 2210, p: 35000, online: true, hosp: 'Medira 24 jam' },
@@ -62,7 +62,7 @@ const C = {
     start: 'Mulai konsultasi',
     started: 'Dokter sudah bergabung di ruang konsultasi',
     msgs: [
-      ['doc', 'Selamat siang, Bu Indah. Saya dr. Rina. Keluhannya sejak kapan?'],
+      ['doc', 'Selamat siang, Bu Indah. Saya dr. Arief. Keluhannya sejak kapan?'],
       ['me', 'Sejak 3 hari, Dok. Pusing di belakang kepala dan tengkuk terasa kaku.'],
       ['doc', 'Apakah sempat mengukur tekanan darah? Ada riwayat hipertensi di keluarga?'],
       ['me', 'Tadi pagi 150/95. Ibu saya punya darah tinggi.'],
@@ -71,7 +71,7 @@ const C = {
     typing: 'mengetik…',
     msgPh: 'Tulis pesan',
     rx: 'Resep digital',
-    rxFrom: 'dari dr. Rina Kusuma · berlaku 30 hari',
+    rxFrom: 'dari dr. Arief Wicaksono · berlaku 30 hari',
     drugs: [
       ['Amlodipine 5 mg', '1 × sehari, pagi · 30 tablet', 42000],
       ['Paracetamol 500 mg', 'bila pusing · 10 tablet', 9500],
@@ -126,7 +126,7 @@ const C = {
     start: 'Start consultation',
     started: 'The doctor has joined the consultation room',
     msgs: [
-      ['doc', 'Good afternoon, Ms Indah. I’m Dr Rina. How long have you had the symptoms?'],
+      ['doc', 'Good afternoon, Ms Indah. I’m Dr Arief. How long have you had the symptoms?'],
       ['me', 'Three days, doctor. A headache at the back of my head and a stiff neck.'],
       ['doc', 'Have you measured your blood pressure? Any family history of hypertension?'],
       ['me', 'It was 150/95 this morning. My mother has high blood pressure.'],
@@ -135,7 +135,7 @@ const C = {
     typing: 'typing…',
     msgPh: 'Write a message',
     rx: 'Digital prescription',
-    rxFrom: 'from Dr Rina Kusuma · valid for 30 days',
+    rxFrom: 'from Dr Arief Wicaksono · valid for 30 days',
     drugs: [
       ['Amlodipine 5 mg', 'once daily, morning · 30 tablets', 42000],
       ['Paracetamol 500 mg', 'when needed for headache · 10 tablets', 9500],
